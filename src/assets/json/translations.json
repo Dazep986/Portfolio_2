@@ -1,0 +1,54 @@
+{
+  "fr": {
+    "loadingtext_01": "Chargement...",
+    "loadingtext_02": "Établissement d'une connexion sécurisée...",
+    "loadingtext_03": "Connexion établie.",
+    "loadingtext_04": "Téléchargement des ressources...",
+    "loadingtext_05": "Ressources téléchargées.",
+    "loadingtext_06": "Initialisation des modules...",
+    "loadingtext_07": "Modules initialisés.",
+    "loadingtext_08": "Système prêt.",
+
+    "secondarytitle": "En bref",
+
+    "projectsmenutitle": "Voyager à travers les systèmes",
+
+    "welcomewindowtitle": "Bienvenue à bord !",
+    "welcomewindowtext_01": "Bienvenue dans mon portfolio interactif !",
+    "welcomewindowtext_02": "Les differents systèmes représentent mes centres d'interêt. Cliquez sur les planètes pour découvrir mes projets.",
+    "welcomewindowtext_03": "Utilisez <img src='/ui/ZQSD_Touches.svg' style='width: 50px; height: 50px; display: inline-block; margin-left: 4px; margin-right: 4px'/> ou <img src='/ui/Mouse_click.svg' style='width: 30px; height: 50px; display: inline-block; margin-left: 4px; margin-right: 4px'/> pour naviguer dans l'espace. La molette permet également de zoomer.",
+    "welcomewindowtext_04": "Enfin, utilisez le panneau de navigation à votre droite pour changer de système.",
+
+    "carouselview": "En quelques images...",
+
+    "contactbutton": "Contact",
+    "honeypot": "[!] S'il vous plait, appuyez sur tab une fois de plus. C'est un piège anti-spam.",
+    "showcode": "Voir le code du portfolio"
+  },
+  "en": {
+    "loadingtext_01": "loading...",
+    "loadingtext_02": "Establishing secure connection...",
+    "loadingtext_03": "Connection established.",
+    "loadingtext_04": "Downloading assets...",
+    "loadingtext_05": "Assets downloaded.",
+    "loadingtext_06": "Initializing modules...",
+    "loadingtext_07": "Modules initialized.",
+    "loadingtext_08": "System ready.",
+
+    "secondarytitle": "In a nutchell",
+
+    "projectsmenutitle": "Travel through systems",
+
+    "welcomewindowtitle": "Welcome aboard!",
+    "welcomewindowtext_01": "Welcome to my interactive portfolio!",
+    "welcomewindowtext_02": "The different systems represent my areas of interest. Click on the planets to discover my projects.",
+    "welcomewindowtext_03": "Use <img src='/ui/ZQSD_Touches.svg' style='width: 50px; height: 50px; display: inline-block; margin-left: 4px; margin-right: 4px'/> or <img src='/ui/Mouse_click.svg' style='width: 30px; height: 50px; display: inline-block; margin-left: 4px; margin-right: 4px'/> to navigate through space. The mouse wheel also allows you to zoom.",
+    "welcomewindowtext_04": "Finally, use the navigation panel on your right to switch between systems.",
+
+    "carouselview": "in some images...",
+
+    "contactbutton": "Let's get in touch",
+    "honeypot": "[!] Spam trap, please use tab one more time to start writting",
+    "showcode": "Show portfolio code"
+  }
+}

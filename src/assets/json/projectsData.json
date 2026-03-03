@@ -1,0 +1,157 @@
+{
+  "fr": {
+    "categories": [
+      {
+        "slug": "anim",
+        "name": "Animation",
+        "description": "Les planètes de ce système représentent les projets d'animation 2D/3D, incluant des courts métrages, des animations web et des effets visuels.",
+        "images": [],
+        "carousel": [],
+        "projects": [
+          {
+            "slug": "estive",
+            "name": "Estive [WIP]",
+            "category": "anim",
+            "description": "<strong>[WIP] Page de test, en travaux ! [WIP]</strong>",
+            "images": ["", ""],
+            "carousel": [],
+            "displaytext": "",
+            "endlinks": [{ "thumbnail": "", "url": "" }]
+          },
+          {
+            "slug": "ne-tire-pas-sur-le-pianiste",
+            "name": "Ne tire pas sur le pianiste [WIP]",
+            "category": "anim",
+            "description": "<strong>[WIP] Page de test, en travaux ! [WIP]</strong>",
+            "images": ["", ""],
+            "carousel": [],
+            "displaytext": "",
+            "endlinks": [{ "thumbnail": "", "url": "" }]
+          }
+        ]
+      },
+      {
+        "slug": "app",
+        "name": "Applications",
+        "description": "Les planètes de ce système représentent les projets d'applications que j'ai pu réaliser.",
+        "images": [],
+        "projects": [
+          {
+            "slug": "dvdcollectionapp",
+            "name": "Application collection DVD",
+            "category": "app",
+            "tags": ["2025", "flutter.webp", "dart.png"],
+            "description": "Application multiplateforme de gestion de collection de DVD, avec un focus principal sur Android.",
+            "images": [
+              "Movie_Collection_App_0.png",
+              "Movie_Collection_App_1.png",
+              "Movie_Collection_App_2.png",
+              "Movie_Collection_App_3.png",
+              "Movie_Collection_App_4.png"
+            ],
+            "carousel": [],
+            "displaytext": "@DvdCollectionAppLayout",
+            "endlinks": [{ "thumbnail": "", "url": "" }]
+          }
+        ]
+      },
+      {
+        "slug": "games",
+        "name": "Jeux",
+        "description": "Les planètes de ce système représentent les projets liés aux jeux, incluant des jeux vidéo, des applications interactives et des outils de développement.",
+        "images": [],
+        "projects": [
+          {
+            "slug": "plantgenerator",
+            "name": "Générateur de Plantes [WIP]",
+            "category": "games",
+            "tags": ["2025", "Processing", "JS", "github.svg"],
+            "description": "<strong>[WIP] Page de test, en travaux ! [WIP]</strong> </br></br> J'ai créé ce projet sur mon temps libre. Il permet de faire pousser des plantes avec des essences générées procéduralement. Il est possible de croiser leur ADN et de les tailler. Cette petite simulation a été programmé en Javascript avec la librairie q5.js, globalement une version plus optimisée de p5.js.",
+            "images": ["Plants_garden.png", "Plants_garden_03.png"],
+            "carousel": [],
+            "displaytext": "@PlantGeneratorLayout",
+            "endlinks": [{ "thumbnail": "", "url": "" }]
+          }
+        ]
+      }
+    ]
+  },
+
+  "en": {
+    "categories": [
+      {
+        "slug": "anim",
+        "name": "Animation",
+        "description": "The planets in this system represent 2D/3D animation projects, including short films, web animations, and visual effects.",
+        "images": [],
+        "carousel": [],
+        "projects": [
+          {
+            "slug": "estive",
+            "name": "Estive [WIP]",
+            "category": "anim",
+            "description": "<strong>[WIP] Test page, work in progress! [WIP]</strong>",
+            "images": ["", ""],
+            "carousel": [],
+            "displaytext": "",
+            "endlinks": [{ "thumbnail": "", "url": "" }]
+          },
+          {
+            "slug": "ne-tire-pas-sur-le-pianiste",
+            "name": "Don't Shoot the Pianist [WIP]",
+            "category": "anim",
+            "description": "<strong>[WIP] Test page, work in progress! [WIP]</strong>",
+            "images": ["", ""],
+            "carousel": [],
+            "displaytext": "",
+            "endlinks": [{ "thumbnail": "", "url": "" }]
+          }
+        ]
+      },
+      {
+        "slug": "app",
+        "name": "Applications",
+        "description": "The planets in this system represent application projects I have created.",
+        "images": [],
+        "projects": [
+          {
+            "slug": "dvdcollectionapp",
+            "name": "DVD Collection Application",
+            "category": "app",
+            "tags": ["2025", "flutter.webp", "dart.png"],
+            "description": "Cross-platform DVD collection management application, with a primary focus on Android.",
+            "images": [
+              "Movie_Collection_App_0.png",
+              "Movie_Collection_App_1.png",
+              "Movie_Collection_App_2.png",
+              "Movie_Collection_App_3.png",
+              "Movie_Collection_App_4.png"
+            ],
+            "carousel": [],
+            "displaytext": "@DvdCollectionAppLayout",
+            "endlinks": [{ "thumbnail": "", "url": "" }]
+          }
+        ]
+      },
+      {
+        "slug": "games",
+        "name": "Games",
+        "description": "The planets in this system represent game-related projects, including video games, interactive applications, and development tools.",
+        "images": [],
+        "projects": [
+          {
+            "slug": "plantgenerator",
+            "name": "Plant Generator [WIP]",
+            "category": "games",
+            "tags": ["2025", "Processing", "JS", "github.svg"],
+            "description": "<strong>[WIP] Test page, work in progress! [WIP]</strong> </br></br> I created this project in my free time. It allows plants to grow using procedurally generated species. It is possible to cross their DNA and prune them. This small simulation was programmed in JavaScript using the q5.js library, which is generally a more optimized version of p5.js.",
+            "images": ["Plants_garden.png", "Plants_garden_03.png"],
+            "carousel": [],
+            "displaytext": "@PlantGeneratorLayout",
+            "endlinks": [{ "thumbnail": "", "url": "" }]
+          }
+        ]
+      }
+    ]
+  }
+}
