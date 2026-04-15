@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import dataLoader from '@/assets/space/dataLoader'
+import { LocalTranslator } from '@/composables/UseLocalTranslator'
 import FakeCode from '@/components/FakeCode.vue'
 import TextWritter from '@/components/TextWritter.vue'
 
@@ -7,14 +7,14 @@ import { useDevice, MediaQuery } from '@/composables/UseMediaQueries'
 const device = useDevice()
 
 const textForLoader = [
-  dataLoader.getLT('loadingtext_01'),
-  dataLoader.getLT('loadingtext_02'),
-  dataLoader.getLT('loadingtext_03'),
-  dataLoader.getLT('loadingtext_04'),
-  dataLoader.getLT('loadingtext_05'),
-  dataLoader.getLT('loadingtext_06'),
-  dataLoader.getLT('loadingtext_07'),
-  dataLoader.getLT('loadingtext_08'),
+  LocalTranslator.getLT('loadingtext_01'),
+  LocalTranslator.getLT('loadingtext_02'),
+  LocalTranslator.getLT('loadingtext_03'),
+  /*LocalTranslator.getLT('loadingtext_04'),
+  LocalTranslator.getLT('loadingtext_05'),*/
+  LocalTranslator.getLT('loadingtext_06'),
+  LocalTranslator.getLT('loadingtext_07'),
+  LocalTranslator.getLT('loadingtext_08'),
 ]
 </script>
 

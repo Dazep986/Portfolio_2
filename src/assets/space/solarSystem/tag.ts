@@ -1,17 +1,19 @@
 import p5 from 'p5'
 import { SpaceObject } from './spaceObject'
+import type Context from '../Context'
 
 export class Tag extends SpaceObject {
   text: string
   size: number
   onClick: (() => void) | null
-  font: p5.Font | undefined
   color: p5.Color
 
-  p: p5
+  private font: p5.Font | undefined
+  private p: p5
+  private ctx: Context
 
   constructor(param: {
-    p: p5
+    ctx: Context
     text: string
     size: number
     color?: p5.Color
@@ -34,7 +36,8 @@ export class Tag extends SpaceObject {
     this.text = param.text
     this.size = param.size
     this.onClick = param.callback ?? null
-    this.p = param.p
+    this.p = param.ctx.p
+    this.ctx = param.ctx
     this.color = param.color ?? this.p.color(255)
     this._loadFont()
   }

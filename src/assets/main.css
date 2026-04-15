@@ -25,6 +25,21 @@
   font-style: light;
 }
 
+.title {
+  font-size: 1.5rem;
+  font-family: 'Orbitron', sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+}
+.title-2 {
+  font-size: 1.2rem;
+  font-family: 'Funnel Display', sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+}
+
 /* ---------------------------------------------------------------------------------- General styles */
 
 #app {

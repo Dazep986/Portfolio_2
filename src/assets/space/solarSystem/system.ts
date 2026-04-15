@@ -7,6 +7,7 @@ import { Tag } from './tag'
 import { Poline, positionFunctions } from 'poline'
 import { StarCloud } from './starCloud'
 import convert from 'color-convert'
+import type Context from '../Context'
 
 export class System {
   planets?: Planet[] = []
@@ -18,28 +19,37 @@ export class System {
   color: p5.Color
   colorPalette: string[] = []
 
-  p: p5
+  private p: p5
+  private ctx: Context
 
-  constructor(index: number = 0, p: p5, name: string = 'Sun') {
-    this.p = p
+  constructor(index: number = 0, ctx: Context, name: string = 'Sun') {
+    this.p = ctx.p
+    this.ctx = ctx
 
-    this.color = p.color(Math.random() * 255, Math.random() * 255, Math.random() * 255)
+    this.color = this.p.color(Math.random() * 255, Math.random() * 255, Math.random() * 255)
 
     const angle = Math.random() * 3.14 * 2
     const coordX = 0 + Math.cos(angle) * (1000 * index)
     const coordY = 0 + Math.sin(angle) * (1000 * index)
 
-    this.sun = new Sun(name, 30, p.width / 2 + coordX, p.height / 2 + coordY, this.color)
+    this.sun = new Sun(
+      name,
+      30,
+      this.p.width / 2 + coordX,
+      this.p.height / 2 + coordY,
+      this.color,
+      ctx,
+    )
 
     this.tag = new Tag({
-      p: p,
+      ctx: this.ctx,
       text: this.sun.name,
       size: 10,
       toFollow: this.sun,
       color: this.color,
     })
 
-    this.starCloud = new StarCloud(this.sun.x, this.sun.y, this.sun.z, 500, 2000, p)
+    this.starCloud = new StarCloud(this.sun.x, this.sun.y, this.sun.z, 500, 2000, ctx)
   }
 
   set(sun: Sun, planets: Planet[]): void {
@@ -56,17 +66,17 @@ export class System {
   draw(selector: Selector): void {
     if (this.sun) {
       if (selector.selectedObject == this.sun || selector.preselectedObject == this.sun) {
-        this.sun.draw(this.p, 5, true)
+        this.sun.draw(5, true)
       } else {
-        this.sun.draw(this.p)
+        this.sun.draw()
       }
     }
 
     this.planets?.forEach((planet) => {
       if (selector.selectedObject == planet || selector.preselectedObject == planet) {
-        planet.draw(this.p, 5, true)
+        planet.draw(5, true)
       } else {
-        planet.draw(this.p)
+        planet.draw()
       }
     })
 
@@ -88,12 +98,13 @@ export class System {
       this.planets = []
     }
     if (this.sun === undefined) {
+      alert('Cannot add planet to system without sun')
       return
     }
 
     const distanceFromSun = 150 + (this.planets.length + 1) * 70 + Math.random() * 30
     const planet = new Planet(
-      this.p,
+      this.ctx,
       planetData?.name ?? `Planet ${this.planets.length + 1}`,
       10 + Math.random() * 15,
       0.01 + Math.random() * 0.1,
@@ -110,16 +121,7 @@ export class System {
 
     this.planets.push(planet)
 
-    this.colorPalette = this._generateColorPalette(
-      '#' +
-        convert.hsl.hex(
-          this.p.hue(this.color),
-          this.p.saturation(this.color) / 100,
-          this.p.lightness(this.color) / 100,
-        ),
-      this.planets.length + 1,
-    )
-    this._dispachColorsToSystem()
+    this._RegenerateSystemColors()
   }
 
   //Set the sun data
@@ -128,8 +130,6 @@ export class System {
   }
 
   private _generateColorPalette(baseColor?: string, nbOfColors: number = 10): string[] {
-    console.log('baseColor = ', baseColor)
-
     if (!baseColor) {
       const poline = new Poline({ numPoints: nbOfColors })
       // On veut une palette HSL CSS (hsl(...))
@@ -160,6 +160,21 @@ export class System {
     )
   }
 
+  private _RegenerateSystemColors() {
+    if (!this.planets) return
+
+    this.colorPalette = this._generateColorPalette(
+      '#' +
+        convert.hsl.hex(
+          this.p.hue(this.color),
+          this.p.saturation(this.color) / 100,
+          this.p.lightness(this.color) / 100,
+        ),
+      this.planets.length,
+    )
+    this._dispachColorsToSystem()
+  }
+
   private _dispachColorsToSystem() {
     if (this.sun) this.sun.color = this.p.color(this.colorPalette[0] ?? '#FFFFFF')
     if (this.tag) this.tag.color = this.p.color(this.colorPalette[0] ?? '#FFFFFF')
@@ -171,8 +186,6 @@ export class System {
 
   setColor(color: string) {
     this.color = this.p.color(color)
-
-    console.log('Setting system color to ', color)
 
     if (this.planets) this.colorPalette = this._generateColorPalette(color, this.planets.length + 1)
     this._dispachColorsToSystem()

@@ -1,6 +1,8 @@
 import { SpaceObject } from './spaceObject'
 import p5 from 'p5'
 import { Planet } from './planet'
+import type Context from '../Context'
+import PerformanceWatcher from '../PerformanceWatcher'
 
 export enum SpaceShipBehavior {
   GoToPlanet,
@@ -35,7 +37,7 @@ export class SpaceShip extends SpaceObject {
   private font?: p5.Font
 
   constructor(
-    p: p5,
+    ctx: Context,
     name: string,
     size: number,
     x: number,
@@ -44,16 +46,18 @@ export class SpaceShip extends SpaceObject {
     behavior?: SpaceShipBehavior[],
   ) {
     super(name, size, x, y, z)
-    this.p = p
+    this.p = ctx.p
     this.behavior = behavior ?? []
     this.activeBehavior = this._setRandomActiveBehavior()
     this._loadFont()
   }
 
-  draw(p: p5) {
-    p.push()
+  draw() {
+    if (PerformanceWatcher.quality < 0.3) return
 
-    p.translate(this.x, this.y, this.z)
+    this.p.push()
+
+    this.p.translate(this.x, this.y, this.z)
 
     if (this.font) {
       this.p.fill(255)
@@ -61,76 +65,63 @@ export class SpaceShip extends SpaceObject {
       this.p.textFont(this.font)
 
       if (this.activeBehavior == SpaceShipBehavior.FollowMouse) {
-        p.rotateX(-45)
-        p.text('?', 0, 0)
-        p.rotateX(45)
+        /*this.p.rotateX(-45)
+        this.p.text('?', 0, 0)
+        this.p.rotateX(45)*/
+        this.p.stroke(200, 200, 255)
+        this.p.strokeWeight(1)
+        const mousePos = this.p.screenToWorld(this.p.mouseX, this.p.mouseY, 0.8)
+        const dist = p5.Vector.dist(new p5.Vector(0, 0, 0), mousePos)
+        const norm = p5.Vector.normalize(p5.Vector.sub(mousePos, new p5.Vector(0, 0, 0)))
+        const t =
+          ((this.p.millis() + this.yaw * this.pitch * this.roll) % (500 / dist)) / (500 / dist)
+        const missilePos = p5.Vector.mult(norm, t * dist)
+        this.p.line(
+          missilePos.x - 5 * norm.x,
+          missilePos.y - 5 * norm.y,
+          missilePos.z - 5 * norm.z, // optionnel pour largeur
+          missilePos.x + 5 * norm.x,
+          missilePos.y + 5 * norm.y,
+          missilePos.z + 5 * norm.z,
+        )
       }
     }
 
-    p.rotateY(this.yaw)
-    p.rotateX(this.pitch)
-    p.rotateZ(this.roll)
+    this.p.rotateY(this.yaw)
+    this.p.rotateX(this.pitch)
+    this.p.rotateZ(this.roll)
 
-    p.noStroke()
-    p.scale(this.size / 50)
+    this.p.noStroke()
+    this.p.scale(this.size / 50)
     //p.fill(255, 0, 0)
     //console.log('this.shipShader', this.shipShader)
 
     if (this.shipShader && this.shipModel && this.shipTexture) {
-      p.shader(this.shipShader)
-      this.shipShader.setUniform('uTime', p.millis() / 1000.0)
+      this.p.shader(this.shipShader)
+      this.shipShader.setUniform('uTime', this.p.millis() / 1000.0)
       this.shipShader.setUniform('uTexture', this.shipTexture)
       this.shipShader.setUniform('uGlitchScale', 10.0)
-      p.texture(this.shipTexture)
-      p.model(this.shipModel)
-      //  p.resetShader()
+      this.p.texture(this.shipTexture)
+      this.p.model(this.shipModel)
+      // this.p.resetShader()
     }
 
-    p.pop()
+    this.p.pop()
   }
 
   async _loadFont() {
     this.font = await this.p.loadFont('/fonts/Doto-Black.ttf')
   }
 
-  update(p: p5) {
-    /*
-    const isArrived = this.targetPlanet ? this.isArrived(this.targetPlanet.size + 10) : 10
-
-    //N'est pas arrivé, se dirige vers une planete
-    if (!isArrived && this.targetPlanet && this.goToPlanet) {
-
-      this.setDirectionToTarget()
-      this.moveForward(p)
-
-    } 
-    //Est arrivé, décide de la suite
-    else if (this.targetPos && isArrived && this.targetPlanet && this.goToPlanet) {
-
-      this.goToPlanet = Math.random() > 0.5
-      this.targetPlanet = this.getRandomPlanet()
-
-    } 
-    //Se rend dans une direction au pif
-    else if (!this.goToPlanet && p.millis() - this.lastDirChange > 1000) {
-      
-      this.lastDirChange = p.millis() + Math.random() * 5000
-      this.goToPlanet = Math.random() < 0.9
-      this.choseRandomDirection()
-      this.moveForward(p)
-
-    } else {
-
-      this.moveForward(p)
-
-    }*/
+  update() {
+    if (PerformanceWatcher.quality < 0.3) return
 
     // GoToPlanet : travel from one planet to another one
     // FreeFlight : choose a random direction every x second and go forward
     // Follow the mouse cursor
-    const worldPos = p.screenToWorld(p.mouseX, p.mouseY, 0.9)
+    const worldPos = this.p.screenToWorld(this.p.mouseX, this.p.mouseY, 0.8)
     const distToMouse = p5.Vector.dist(new p5.Vector(this.x, this.y, this.z), worldPos)
-    if (distToMouse < 200) {
+    if (distToMouse < 100) {
       this.activeBehavior = SpaceShipBehavior.FollowMouse
     } else if (this.activeBehavior === SpaceShipBehavior.FollowMouse && distToMouse > 300) {
       this._setRandomActiveBehavior()
@@ -147,17 +138,17 @@ export class SpaceShip extends SpaceObject {
           this.moveForward()
         } else if (this.targetPos && isArrived && this.targetPlanet) {
           this._setRandomActiveBehavior()
-          this.targetPlanet = this.getRandomPlanet()
+          this.targetPlanet = this._getRandomPlanet()
         }
 
         break
 
       case SpaceShipBehavior.FreeFlight:
-        if (p.millis() - this.lastDirChange > 1000) {
-          this.lastDirChange = p.millis() + Math.random() * 5000
+        if (this.p.millis() - this.lastDirChange > 1000) {
+          this.lastDirChange = this.p.millis() + Math.random() * 5000
           this.choseRandomDirection()
           this.moveForward()
-          if (Math.random() < 0.9) this._setRandomActiveBehavior()
+          if (Math.random() < 0.8) this._setRandomActiveBehavior()
         } else {
           this.moveForward()
         }
@@ -204,22 +195,32 @@ export class SpaceShip extends SpaceObject {
     this.z += this.velocity.z * dt
 
     //friction
-    this.velocity.mult(0.99)
+    this.velocity.mult(0.89)
   }
 
   private _setRandomActiveBehavior() {
-    return (this.activeBehavior = this.behavior
-      .filter((v) => v !== SpaceShipBehavior.All)
-      .filter((v) => v !== SpaceShipBehavior.FollowMouse)[
-      Math.floor(Math.random() * (this.behavior.length - 1))
-    ])
+    const choices = this.behavior.filter(
+      (v) => v !== SpaceShipBehavior.All && v !== SpaceShipBehavior.FollowMouse,
+    )
+    if (choices.length === 0) return this.activeBehavior // rien à changer
+    return (this.activeBehavior = choices[Math.floor(Math.random() * choices.length)])
   }
 
-  getRandomPlanet() {
+  _getRandomPlanet() {
     if (this.planetList) {
       return this.planetList[Math.floor(Math.random() * this.planetList.length)]
     }
     return undefined
+  }
+
+  targetToRandomPlanet() {
+    this.targetPlanet = this._getRandomPlanet()
+    if (this.targetPlanet) {
+      this.setDirectionToTarget(
+        new p5.Vector(this.targetPlanet.x, this.targetPlanet.y, this.targetPlanet.z),
+      )
+      this.moveForward()
+    }
   }
 
   choseRandomDirection() {

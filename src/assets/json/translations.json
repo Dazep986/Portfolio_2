@@ -19,11 +19,18 @@
     "welcomewindowtext_03": "Utilisez <img src='/ui/ZQSD_Touches.svg' style='width: 50px; height: 50px; display: inline-block; margin-left: 4px; margin-right: 4px'/> ou <img src='/ui/Mouse_click.svg' style='width: 30px; height: 50px; display: inline-block; margin-left: 4px; margin-right: 4px'/> pour naviguer dans l'espace. La molette permet également de zoomer.",
     "welcomewindowtext_04": "Enfin, utilisez le panneau de navigation à votre droite pour changer de système.",
 
-    "carouselview": "En quelques images...",
+    "carouselview": "Gallerie du projet",
 
     "contactbutton": "Contact",
     "honeypot": "[!] S'il vous plait, appuyez sur tab une fois de plus. C'est un piège anti-spam.",
-    "showcode": "Voir le code du portfolio"
+    "showcode": "Voir le code du portfolio",
+    "messagesent": "Message envoyé ✅",
+    "errorretry": "Erreur, réessayez ❌",
+    "sending": "Envoi...",
+    "send": "Envoyer",
+
+    "techStack": "Tech Stack",
+    "library": "Bibliothèques"
   },
   "en": {
     "loadingtext_01": "loading...",
@@ -35,7 +42,7 @@
     "loadingtext_07": "Modules initialized.",
     "loadingtext_08": "System ready.",
 
-    "secondarytitle": "In a nutchell",
+    "secondarytitle": "In a nutshell",
 
     "projectsmenutitle": "Travel through systems",
 
@@ -45,10 +52,13 @@
     "welcomewindowtext_03": "Use <img src='/ui/ZQSD_Touches.svg' style='width: 50px; height: 50px; display: inline-block; margin-left: 4px; margin-right: 4px'/> or <img src='/ui/Mouse_click.svg' style='width: 30px; height: 50px; display: inline-block; margin-left: 4px; margin-right: 4px'/> to navigate through space. The mouse wheel also allows you to zoom.",
     "welcomewindowtext_04": "Finally, use the navigation panel on your right to switch between systems.",
 
-    "carouselview": "in some images...",
+    "carouselview": "Project gallery",
 
     "contactbutton": "Let's get in touch",
     "honeypot": "[!] Spam trap, please use tab one more time to start writting",
-    "showcode": "Show portfolio code"
+    "showcode": "Show portfolio code",
+
+    "techStack": "Tech Stack",
+    "library": "Libraries"
   }
 }

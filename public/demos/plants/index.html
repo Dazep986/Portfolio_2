@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <link rel="stylesheet" type="text/css" href="./assets/css/style.css">
+    <meta charset="utf-8" />
+    <title>Plant Creator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  </head>
+  <body>
+    
+
+    <main>
+    </main>
+
+    <div id="slider">
+      <div class="bolaMov1"></div>
+      <div class="bolaMov2"></div>
+      <div class="bolaMov3"></div>
+      <div class="bolaMov4"></div>
+      <div class="bolaMov5"></div>
+    </div>
+
+    <div id="menu" class="d-flex flex-column">
+      <button class="custom-btn btn-2" onclick="showShop()">Shop</button>
+      <button class="custom-btn btn-2 mt-2" onclick="showInventory()">Inventaire</button>
+      <div class="custom-btn mt-2 p-1 d-flex justify-content-center align-items-center"><span>Money : <span id="moneyCount"></span></span></div>
+      <span id="stopUseItem" class="closeRed mt-2 d-none"></span>
+    </div>
+
+    <div id="seedShop" class="custommodal">
+
+      <!-- Modal content -->
+      <div class="custommodal-content d-flex flex-column">
+        <div class="align-text-top d-flex flex-row justify-content-between align-items-start">
+          <h2>SHOP</h2>
+          <span id="closeShop" class="close fs-1"></span>
+        </div>
+        <div class="h-75 m-auto">
+          <div class="d-flex p-2 flex-row flex-wrap justify-content-center align-items-center overflow-auto scroll1 h-100" id="storeInterface">
+
+            
+            <!-- ITEMS DU SHOP -->
+            
+
+          </div>
+        </div>
+      </div>
+    
+    </div>
+
+    <div id="inventory" class="custommodal">
+
+      <!-- Modal content -->
+      <div class="custommodal-content d-flex flex-column">
+        <div class="align-text-top d-flex flex-row justify-content-between align-items-start">
+          <h2>Inventory</h2>
+          <span id="closeInventory" class="close"></span>
+        </div>
+        <div class="h-75 m-auto">
+          <div class="d-flex p-2 flex-row flex-wrap justify-content-center align-items-center overflow-auto scroll1 h-100" id="inventoryInterface">
+
+            
+            <!-- ITEMS DE L'INVENTAIRE -->
+            
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--<span id="stopUseItem" class="closeRed position-fixed top-0 end-0 m-5 d-none"></span>-->
+
+    <div id="templates" class="invisible">
+
+      <div id="shopItems">
+        <div id="20-seed-store-item">
+          <div class="article m-1 p-2">
+            <img class="w-100" src="https://static.vecteezy.com/system/resources/thumbnails/040/549/715/small/seed-3d-icon-illustration-png.png" />
+            <p class="mt-auto">Seeds</p>
+            <p class="overflow-auto scroll1 article-description m-0">Use those seeds to plant another plant</p>
+            <button class="custom-btn btn-2 mt-2" onclick="buySeed()">Buy (20)</button>
+          </div>
+        </div>
+        <div id="40-secator">
+          <div class="article m-1 p-2">
+            <img class="w-100" src="https://png.pngtree.com/png-vector/20220712/ourmid/pngtree-illustration-of-garden-secateurs-png-image_5934332.png" />
+            <p class="mt-auto">Secator</p>
+            <p class="overflow-auto scroll1 article-description m-0">Use this tool to trim a branch</p>
+            <button class="custom-btn btn-2 mt-2" onclick="buySecator()">Buy (40)</button>
+          </div>
+        </div>
+        <div id="80-seedfusion-store-item">
+          <div class="article m-1 p-2">
+            <img class="w-100" src="https://cdn-icons-png.flaticon.com/512/4710/4710071.png" />
+            <p class="mt-auto">Seed fusion</p>
+            <p class="overflow-auto scroll1 article-description m-0">Fusion 2 plants to get a new seed from those plants</p>
+            <button class="custom-btn btn-2 mt-2" onclick="buyFusion()">Buy (80)</button>
+          </div>
+        </div>
+      </div>
+      
+      <div id="shopItemsLocked">
+        <div id="20-seed-store-item">
+          <div class="article m-1 p-2">
+            <img class="w-100" src="https://static.vecteezy.com/system/resources/thumbnails/040/549/715/small/seed-3d-icon-illustration-png.png" />
+            <p class="mt-auto">Seeds</p>
+            <p class="overflow-auto scroll1 article-description m-0">Use those seeds to plant another plant</p>
+            <button class="mt-2 locked">Buy (20)</button>
+          </div>
+        </div>
+        <div id="40-secator">
+          <div class="article m-1 p-2">
+            <img class="w-100" src="https://png.pngtree.com/png-vector/20220712/ourmid/pngtree-illustration-of-garden-secateurs-png-image_5934332.png" />
+            <p class="mt-auto">Secator</p>
+            <p class="overflow-auto scroll1 article-description m-0">Use this tool to trim a branch</p>
+            <button class="mt-2 locked">Buy (40)</button>
+          </div>
+        </div>
+        <div id="80-seedfusion-store-item">
+          <div class="article m-1 p-2">
+            <img class="w-100" src="https://cdn-icons-png.flaticon.com/512/4710/4710071.png" />
+            <p class="mt-auto">Seed fusion</p>
+            <p class="overflow-auto scroll1 article-description m-0">Fusion 2 plants to get a new seed from those plants</p>
+            <button class="mt-2 locked">Buy (80)</button>
+          </div>
+        </div>
+      </div>
+      <div id="inventoryItems">
+        <div id="secatorItem">
+          <div class="article m-1 p-2">
+            <img class="w-100" src="https://png.pngtree.com/png-vector/20220712/ourmid/pngtree-illustration-of-garden-secateurs-png-image_5934332.png" />
+            <p class="mt-auto">Secator</p>
+            <p class="overflow-auto scroll1 article-description m-0">Use this tool to trim a branch</p>
+            <button class="custom-btn btn-2 mt-2" onclick="useSecatorFromInventory()">Use</button>
+          </div>
+        </div>
+        <div id="fusionItem">
+          <div class="article m-1 p-2">
+            <img class="w-100" src="https://cdn-icons-png.flaticon.com/512/4710/4710071.png" />
+            <p class="mt-auto">Seed Fusion</p>
+            <p class="overflow-auto scroll1 article-description m-0">Fusion 2 plants to get a new seed from those plants</p>
+            <button class="custom-btn btn-2 mt-2" onclick="useSeedFusionFromInventory()">Use</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://q5js.org/q5.js"></script>
+    <script src="https://unpkg.com/p5.fillgradient"></script>
+    <script src="./assets/js/sketch.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  </body>
+</html>

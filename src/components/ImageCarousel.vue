@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import FullscreenableImage from '@/components/FullscreenableImage.vue'
 
 const props = defineProps<{
   images: string[]
@@ -16,13 +17,11 @@ const previousSlide = () => {
   currentIndex.value = (currentIndex.value - 1 + props.images.length) % props.images.length
 }
 
-const toggleFullScreen = () => {
-  const imgElement = document.querySelector('.carousel-slide img')
-  if (!document.fullscreenElement) {
-    imgElement?.requestFullscreen()
-  } else {
-    document.exitFullscreen()
-  }
+const isVertical = ref(false)
+
+const onImgLoad = (e: Event) => {
+  const img = e.target as HTMLImageElement
+  isVertical.value = img.naturalHeight > img.naturalWidth
 }
 </script>
 
@@ -31,10 +30,11 @@ const toggleFullScreen = () => {
     <button @click="previousSlide" class="carousel-button prev">❮</button>
 
     <div class="carousel-slide">
-      <img
+      <FullscreenableImage
         :src="'project_images/' + path + images[currentIndex]"
         :alt="`Slide ${currentIndex + 1}`"
-        @click="toggleFullScreen"
+        @load="onImgLoad"
+        :class="isVertical ? 'vertical' : 'horizontal'"
       />
     </div>
 
@@ -65,11 +65,21 @@ const toggleFullScreen = () => {
   max-width: 600px;
 }
 
-.carousel-slide img {
+.carousel-slide img.horizontal {
   width: 100%;
   height: auto;
+  max-width: 800px;
   border-radius: 8px;
   cursor: pointer;
+}
+
+.carousel-slide img.vertical {
+  width: auto;
+  height: 100%;
+  max-height: 500px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: auto;
 }
 
 .carousel-button {

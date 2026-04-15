@@ -1,48 +1,79 @@
-# Portfolio_2
+## Portfolio V02
 
-This template should help get you started developing with Vue 3 in Vite.
+[![fr](https://img.shields.io/badge/lang-fr-red.svg)](https://github.com/Dazep986/Portfolio_2/blob/public_main/README.fr.md)
 
-## Recommended IDE Setup
+![Portfolio picture](https://github.com/Dazep986/Portfolio_2/blob/public_main/assets/Portfolio.jpeg)
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+[![See the site](https://img.shields.io/badge/[_View_website_]-grey?style=flat-square)](https://allanpinot.kesug.com/)
 
-## Recommended Browser Setup
+Experimental interactive portfolio built as a data-driven rendering system using Vue 3 and p5.js.
+Custom rendering system, JSON-driven architecture, and handcrafted translation system.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Tech stack
 
-## Type Support for `.vue` Imports in TS
+- Vue 3
+- p5.js
+- TailwindCSS
+- TypeScript
+- Pinia
+- Vue Router V4
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## Libraries :
 
-## Customize configuration
+- [P5.js](https://github.com/processing/p5.js)
+- [Poline](https://github.com/meodai/poline)
+- [Color-convert](https://github.com/Qix-/color-convert)
+- [EmailJS](https://www.npmjs.com/package/@emailjs/browser)
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+## Key technical decisions
 
-## Project Setup
+- Data-driven architecture
+- Custom JSON project architecture
+- Handcrafted translation system
+- EmailJS contact form with honeypot
+- Fully static architecture (no backend)
+- Path generation for image serving
+- Data-driven color palette generation
 
-```sh
+## Project setup
+
+_This project requires Vue 3._
+
+### Run the following to retrieve the project's dependencies :
+
+```
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+### Compile and hot reload for development
 
-```sh
+```
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+## Technical choices
 
-```sh
-npm run build
-```
+### Translation system
 
-### Lint with [ESLint](https://eslint.org/)
+Custom lightweight localization system designed to integrate directly with the project data structure.
 
-```sh
-npm run lint
-```
+I primarily thought about using an i18n library. But since I have to manage projects that are registered in a JSON file, I decided it would be easier to manage all the translations in this same file rather than using keys everywhere in the project. I decided to build my own little translation system to better suit the project structure I wanted.
+
+### Contact Form
+
+The contact form sends me a direct e-mail, so I can notice faster.
+The choice of the EmailJS library was to make it simpler to put in place than a more complex tech stack which would require a backend for the secret key.
+
+I added a "honeypot" to prevent spamming from bots for now, considering adding a captcha verification if the traffic gets more important.
+
+### Project data structure
+
+I decided to go with a static **JSON-based structure** for my **projects data**. I built pre-made **components** to put in the project's window (like tags, description, images, links) and a **content object** which can accept _HTML ready-to-render_ or a _link_ to a project's specific component. The choice of the components in the content page is to make it easier to write logic, re-use components through projects, see syntax, and use the dev tools like Tailwind / Prettier or ESLint to build the project page. I wanted a flexible architecture to adapt to each project's needs.
+
+### No backend
+
+The last portfolio I did had a PHP backend with a page to add projects, an authentication system and admin access to see the messages.
+
+**So why not this one?**
+
+I wanted the portfolio to be flexible for the project data. I write them directly in JSON, which makes it easy to translate and frees me from modifying a whole architecture just to add a data type. Prioritizing maintainability, fast iteration, and simple deployment. So I can adjust it in the future easily to add new project structures.

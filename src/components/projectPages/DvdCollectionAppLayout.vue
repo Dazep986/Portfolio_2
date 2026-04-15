@@ -1,71 +1,34 @@
 <script setup lang="ts">
-import { path } from '@/composables/usePublicImagePath'
-import GlassButton from '../GlassButton.vue'
-import FullscreenableImage from '../FullscreenableImage.vue'
+import { LocalTranslator } from '@/composables/UseLocalTranslator'
+import type { ObjectData } from '@/types/objectData'
+import TextWritter from '../TextWritter.vue'
 
-const githubPath = import.meta.env.VITE_GITHUB_PATH
+const props = defineProps<{
+  data: ObjectData
+}>()
+
+const t = (s: string) => LocalTranslator.getLT(s, props.data.slug)
 </script>
 
 <template>
   <section class="p-5">
-    <div class="content">
-      <FullscreenableImage
-        :src="path() + 'Movie_Collection_App_0.png'"
-        alt="Movie Collection App"
-        class="project-image"
-      />
+    <div class="project-description">
+      <h2 class="title">{{ t('inShort') }}</h2>
+      <TextWritter
+        class="funnel-text"
+        :datatext="t('inShortContent')"
+        style="white-space: unset"
+        :showCursor="true"
+        :timedelay="500"
+      ></TextWritter>
 
-      <div class="project-description">
-        <p class="funnel-text">
-          Application permettant de <strong>scanner des codes-barres</strong> afin de rechercher
-          automatiquement des films édités en <strong>DVD</strong> et les ajouter à une
-          <strong>bibliothèque personnelle</strong>.
-        </p>
+      <p class="note funnel-text italic">{{ t('note') }}</p>
 
-        <p class="funnel-text">
-          En cas d’échec de l’API, une recherche manuelle est disponible ainsi qu’un mode hors ligne
-          permettant d’ajouter un film via son titre et une photo de jaquette.
-        </p>
-
-        <p class="funnel-text">
-          Les images sont compressées et optimisées pour limiter l’espace de stockage, et un moteur
-          de recherche intelligent basé sur des mots-clés permet de retrouver rapidement un titre.
-        </p>
-
-        <p class="note funnel-text italic">Images disponibles dans le Dock.</p>
-
-        <div class="tech-stack doto-text">
-          <div>
-            <h3>Technologies</h3>
-            <div class="flex">
-              <img style="width: 20px; height: 20px" src="/public/tags/flutter.webp" class="mr-5" />
-              <p>Flutter · API DVDfr</p>
-            </div>
-          </div>
-
-          <div>
-            <h3>Langage</h3>
-            <div class="flex">
-              <img style="width: 20px; height: 20px" src="/public/tags/dart.png" class="mr-5" />
-              <p>Dart</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="actions">
-          <a
-            class="space-button glass-effect"
-            style="padding: 0 0.5rem; display: flex; align-items: center"
-            target="blank"
-            :href="githubPath + 'movie_collection_app'"
-          >
-            <img style="width: 40px; height: 40px" src="/public/tags/github.svg"
-          /></a>
-
-          <a href="/public/download/movie_collection_app.apk" download="movie_collection_app.apk"
-            ><GlassButton class="p-5 w-max">Télécharger l'apk</GlassButton></a
-          >
-        </div>
+      <h2 class="title">{{ t('keyTechniqueChoices') }}</h2>
+      <p class="funnel-text" v-html="t('keyTechniqueChoicesContent')"></p>
+      <div class="actions">
+        <a href="/public/download/movie_collection_app.apk" download="movie_collection_app.apk">
+        </a>
       </div>
     </div>
   </section>
@@ -82,13 +45,6 @@ strong {
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
-}
-
-.content {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  align-items: flex-start;
 }
 
 .project-image {

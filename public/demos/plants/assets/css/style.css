@@ -1,0 +1,334 @@
+
+body{
+    width: auto;
+    height: auto;
+    overflow: hidden;
+    position: relative; 
+    margin: 0;
+    background-color: #8BC6EC;
+    background-image: linear-gradient(to top, #161f28, #283e49, #3b6069, #528487, #70a9a1);
+}
+
+html, body {
+    display: flex;
+    justify-content: left;
+}
+canvas {
+    display: block;
+    position: fixed;
+    z-index: 1;
+    top: 0; 
+    left: 0; 
+}
+
+#menu {
+    margin-top: 10%;
+    margin-left: 10%;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "Comfortaa", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.noScrollBar::-webkit-scrollbar {
+    display: none;
+  }
+  
+/* Hide scrollbar for IE, Edge and Firefox */
+.noScrollBar {
+-ms-overflow-style: none;  /* IE and Edge */
+scrollbar-width: none;  /* Firefox */
+}
+
+.scroll1::-webkit-scrollbar {
+    width: 5px;
+}
+
+.scroll1::-webkit-scrollbar-track {
+    background: #161f28;
+}
+
+.scroll1::-webkit-scrollbar-thumb {
+    background: #ffffff; 
+}
+
+
+
+
+.article{
+    background: #CFD7C7; 
+    display: block;
+    border-radius: 10px;
+    width: 200px;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.article-description{
+    background-color: #b9c0b1;
+    min-height: 50px;
+    border-radius: 10px;
+}
+
+
+  #slider {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    background: linear-gradient(300deg, #5fb0db 0%, #17b598 60%, #86e9a4 100%);
+    background-image: linear-gradient(300deg, #161f28 0%, #283e49, #3b6069 60%, #528487, #70a9a1 100%);
+    min-height: 100vh;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+  .bolaMov1 {
+    background-color: #70A9A1;
+    opacity: 70%;
+    filter: blur(100px);
+    width: 480px;
+    height: 350px;
+    border-radius: 50%;
+    position: absolute;
+    left: -10px;
+    bottom: 40px;
+    z-index: 4;
+    animation: rotar 32s infinite ease-in-out;
+    transform-origin: 50% -100%;
+  }
+  .bolaMov2 {
+    background-color: #40798C;
+    opacity: 60%;
+    filter: blur(60px);
+    width: 300px;
+    height: 320px;
+    border-radius: 50%;
+    position: absolute;
+    top: 130px;
+    right: 20%;
+    z-index: 5;
+    animation: gradient 24s infinite;
+  }
+  .bolaMov3 {
+    background-color: #589197;
+    filter: blur(40px);
+    width: 400px;
+    height: 320px;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    z-index: 8;
+    animation: rotar 48s infinite ease-in-out;
+    transform-origin: -50% 100%;
+  }
+  .bolaMov4 {
+    background-color: #3191c6;
+    opacity: 90%;
+    filter: blur(100px);
+    width: 360px;
+    height: 600px;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -30%;
+    right: -30%;
+    z-index: 1;
+    animation: gradient 28s infinite;
+  }
+  .bolaMov5 {
+    background-color: #40798C;
+    opacity: 70%;
+    filter: blur(50px);
+    width: 200px;
+    height: 90px;
+    border-radius: 50%;
+    position: absolute;
+    top: 55%;
+    left: 55%;
+    z-index: 6;
+    animation: rotar 20s infinite;
+    transform-origin: -100% -120%;
+  }
+  
+  @keyframes rotar {
+    0% {
+      transform: rotate(0deg);
+      opacity: 0.5;
+    }
+    50% {
+      transform: rotate(50deg) scale(0.5);
+      opacity: 0.9;
+    }
+    100% {
+      transform: rotate(0deg);
+      opacity: 0.5;
+    }
+  }
+  
+  @keyframes gradient {
+    60% {
+      transform: scale(1.5) translate(-70%, -20%);
+    }
+  }
+
+
+
+  /*Buttons*/
+
+
+
+  .custom-btn {
+    width: 130px;
+    height: 40px;
+    color: #fff;
+    border-radius: 5px;
+    padding: 10px 25px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    display: inline-block;
+     box-shadow:inset 2px 2px 2px 0px rgba(255,255,255,.5),
+     7px 7px 20px 0px rgba(0,0,0,.1),
+     4px 4px 5px 0px rgba(0,0,0,.1);
+    outline: none;
+    z-index: 2;
+  }
+
+  .btn-2 {
+    color: #161f28;
+    background: #F6F1D1;
+    background: linear-gradient(0deg, #CFD7C7 0%, #F6F1D1 100%);
+    border: none;
+    
+  }
+  .btn-2:before {
+    height: 0%;
+    width: 2px;
+  }
+  .btn-2:hover {
+    box-shadow:  4px 4px 6px 0 rgba(255,255,255,.5),
+                -4px -4px 6px 0 rgba(116, 125, 136, .5), 
+      inset -4px -4px 6px 0 rgba(255,255,255,.2),
+      inset 4px 4px 6px 0 rgba(0, 0, 0, .4);
+  }
+
+  .locked{
+    width: 130px;
+    height: 40px;
+    border-radius: 5px;
+    padding: 10px 25px;
+    background: #b1b1b1;
+    cursor : not-allowed !important;
+    position: relative;
+    display: inline-block;
+    outline: none;
+    border: none;
+    z-index: 2;
+  }
+
+
+  .close {
+    z-index: 2;
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    width: 32px;
+    height: 32px;
+    opacity: 0.4;
+  }
+  .close:hover,
+  .close:focus {
+    color: #dddbdb;
+    opacity: 1;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .close:before, .close:after {
+    position: absolute;
+    left: 15px;
+    content: ' ';
+    height: 33px;
+    width: 2px;
+    background-color: #202020;
+  }
+  .close:before {
+    transform: rotate(45deg);
+  }
+  .close:after {
+    transform: rotate(-45deg);
+  }
+
+    
+  .closeRed {
+    z-index: 2;
+    position: relative;
+    width: 32px;
+    height: 32px;
+    opacity: 0.4;
+  }
+  .closeRed:hover,
+  .closeRed:focus {
+    color: #dddbdb;
+    opacity: 1;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .closeRed:before, .closeRed:after {
+    position: absolute;
+    left: 15px;
+    content: ' ';
+    height: 33px;
+    width: 2px;
+    background-color: #f30e0e;
+  }
+  .closeRed:before {
+    transform: rotate(45deg);
+  }
+  .closeRed:after {
+    transform: rotate(-45deg);
+  }
+
+  /* The Modal (background) */
+.custommodal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 4; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgb(0,0,0); /* Fallback color */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+  }
+  
+  /* Modal Content/Box */
+  .custommodal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -ms-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+
+    border-radius: 25px;
+    background-color: #fefefe;
+    background-color: rgba(207,215,199,0.48);
+    margin: auto auto; /* 15% from the top and centered */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Could be more or less, depending on screen size */
+    height: 60%;
+    text-align: center;
+  }
+  
+

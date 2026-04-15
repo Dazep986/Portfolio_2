@@ -2,75 +2,514 @@
   "fr": {
     "categories": [
       {
+        "slug": "interactive-and-ui",
+        "name": "Interaction et UI",
+        "description": "Les planètes de ce système représentent les projets d'animation 2D/3D, incluant des courts métrages, des animations web et des effets visuels.",
+        "images": [],
+        "carousel": [],
+        "projects": [
+          {
+            "slug": "portfolio",
+            "name": "Portfolio interactif",
+            "date": "2026",
+            "description": "Je vous partage ici quelques détails techniques sur la conception de ce portfolio. Le code complet est disponible sur github.",
+            "images": [],
+            "carousel": [],
+            "displaytext": "@PortfolioLayout",
+            "tags": ["Vuejs.svg", "p5js.png"],
+            "pages": [
+              {
+                "slug": "translations",
+                "title": "Systeme de traduction",
+                "content": "@SimplePageTemplate"
+              },
+              {
+                "slug": "performancewatcher",
+                "title": "Analyseur de performance",
+                "content": "@PortfolioPerformanceWatcherLayout"
+              }
+            ],
+            "thumbnails": ["Image_Portfolio.jpeg"],
+            "techstack": [
+              {
+                "thumbnail": "Vuejs.svg",
+                "name": "Vue 3"
+              },
+              {
+                "thumbnail": "Vuejs.svg",
+                "name": "Vue Router V4"
+              },
+              {
+                "thumbnail": "p5js.png",
+                "name": "P5.js"
+              },
+              {
+                "thumbnail": "tailwind.png",
+                "name": "TailwindCSS"
+              },
+              {
+                "thumbnail": "Typescript.svg",
+                "name": "TypeScript"
+              },
+              {
+                "thumbnail": "pinia_logo.png",
+                "name": "Pinia"
+              }
+            ],
+            "libraries": [
+              {
+                "thumbnail": "p5js.png",
+                "name": "P5.js",
+                "url": "https://github.com/processing/p5.js"
+              },
+              {
+                "thumbnail": "Poline.webp",
+                "name": "Poline",
+                "url": "https://github.com/meodai/poline"
+              },
+              {
+                "thumbnail": "color-convert.png",
+                "name": "Color-convert",
+                "url": "https://github.com/Qix-/color-convert"
+              },
+              {
+                "thumbnail": "Emailjs.png",
+                "name": "EmailJS",
+                "url": "https://www.npmjs.com/package/@emailjs/browser"
+              },
+              {
+                "thumbnail": "Highlightjs.png",
+                "name": "Highlightjs",
+                "url": "https://highlightjs.org/"
+              }
+            ],
+            "endlinks": [
+              { "thumbnail": "github.svg", "url": "https://github.com/Dazep986/Portfolio_2" }
+            ]
+          },
+          {
+            "slug": "portfolio2021",
+            "name": "Ancien Portfolio",
+            "date": "2021",
+            "description": "Mon ancien portfolio, réalisé avec vuejs 2.7 (VUE CLI)",
+            "images": [],
+            "carousel": [
+              "Portfolio.jpg",
+              "Portfolio_00.jpg",
+              "Portfolio_01.jpg",
+              "Portfolio_02.jpg",
+              "Portfolio_03.jpg"
+            ],
+            "displaytext": "@SimplePageTemplate",
+            "tags": ["Vuejs.svg", "gsap_logo.png"],
+            "thumbnails": ["Portfolio.jpg"],
+            "techstack": [
+              {
+                "thumbnail": "Vuejs.svg",
+                "name": "Vue 2"
+              },
+              {
+                "thumbnail": "Vuejs.svg",
+                "name": "Vue CLI V4"
+              },
+              {
+                "thumbnail": "Bootstrap_logo.svg",
+                "name": "BootstrapVue"
+              },
+              {
+                "thumbnail": "Axios.webp",
+                "name": "Axios"
+              },
+              {
+                "thumbnail": "pwa.png",
+                "name": "PWA"
+              }
+            ],
+            "libraries": [
+              {
+                "thumbnail": "gsap_logo.png",
+                "name": "GSAP",
+                "url": "https://greensock.com/gsap/"
+              }
+            ],
+            "endlinks": [
+              {
+                "thumbnail": "github.svg",
+                "url": "https://github.com/Dazep986/OldPortfolio?tab=readme-ov-file"
+              },
+              { "thumbnail": "Voir le site", "url": "/demos/portfolio" }
+            ]
+          },
+          {
+            "slug": "boss",
+            "name": "Boss",
+            "date": "2021",
+            "description": "Site web vitrine réalisé sur 2 jours comprennant maquetage et integration sur Vuejs.",
+            "images": [],
+            "carousel": [
+              "Accueil-desktop.jpg",
+              "Accueil-desktop-1.jpg",
+              "Accueil-mobile.jpg",
+              "Accueil-menu.jpg",
+              "Bonnie_and_Clyde-desktop.jpg",
+              "Bonnie_and_Clyde-mobile-1.jpg",
+              "Bonnie_and_Clyde-mobile-2.jpg",
+              "Filmographie-desktop.jpg"
+            ],
+            "displaytext": "@SimplePageTemplate",
+            "tags": ["Vuejs.svg"],
+            "pages": [
+              {
+                "slug": "integration",
+                "title": "Intégration du site",
+                "content": "@SimplePageTemplate"
+              }
+            ],
+            "thumbnails": ["Bonnie_and_Clyde.jpg"],
+            "techstack": [
+              {
+                "thumbnail": "Vuejs.svg",
+                "name": "Vue 2"
+              },
+              {
+                "thumbnail": "Bootstrap_logo.svg",
+                "name": "Bootstrap"
+              }
+            ],
+
+            "endlinks": [
+              { "thumbnail": "github.svg", "url": "https://github.com/Dazep986/Portfolio_2" },
+              { "thumbnail": "Voir le site", "url": "/demos/bandc/" }
+            ]
+          }
+        ]
+      },
+
+      {
         "slug": "anim",
-        "name": "Animation",
+        "name": "Animation & Mouvement",
         "description": "Les planètes de ce système représentent les projets d'animation 2D/3D, incluant des courts métrages, des animations web et des effets visuels.",
         "images": [],
         "carousel": [],
         "projects": [
           {
             "slug": "estive",
-            "name": "Estive [WIP]",
-            "category": "anim",
-            "description": "<strong>[WIP] Page de test, en travaux ! [WIP]</strong>",
-            "images": ["", ""],
-            "carousel": [],
-            "displaytext": "",
-            "endlinks": [{ "thumbnail": "", "url": "" }]
+            "name": "Estive",
+            "date": "2024",
+            "description": "Court métrage d'animation de 5 min. Sélectionné dans 15 festivals internationaux, a remporté le <strong>prix du public</strong> au festival international du film d'animation de Melbourne (MIAF).",
+            "thumbnails": ["Keyshot_SHOT029.jpg", "Affiche_ESTIVE.jpg"],
+            "images": [],
+            "tags": ["Harmony.png", "after-effects.png", "photoshop.png"],
+            "carousel": [
+              "Keyshot_SHOT02.jpg",
+              "Keyshot_SHOT09.jpg",
+              "Keyshot_SHOT015.jpg",
+              "Keyshot_SHOT028.jpg"
+            ],
+            "pages": [
+              {
+                "slug": "compositing",
+                "title": "Compositing",
+                "content": "@EstiveCompositingLayout"
+              }
+            ],
+            "techstack": [
+              {
+                "thumbnail": "Harmony.png",
+                "name": "Harmony"
+              },
+              {
+                "thumbnail": "after-effects.png",
+                "name": "After Effect"
+              },
+              {
+                "thumbnail": "photoshop.png",
+                "name": "Photoshop"
+              },
+              {
+                "thumbnail": "premiere-pro.png",
+                "name": "Premiere Pro"
+              },
+              {
+                "thumbnail": "miro.png",
+                "name": "Miro"
+              },
+              {
+                "thumbnail": "sheet.webp",
+                "name": "Google sheets"
+              }
+            ],
+            "displaytext": "@EstiveLayout",
+            "endlinks": [
+              {
+                "thumbnail": "youtube.png",
+                "url": "https://www.youtube.com/watch?v=3RXlBouHftk&t=21s"
+              }
+            ]
           },
           {
             "slug": "ne-tire-pas-sur-le-pianiste",
-            "name": "Ne tire pas sur le pianiste [WIP]",
-            "category": "anim",
-            "description": "<strong>[WIP] Page de test, en travaux ! [WIP]</strong>",
-            "images": ["", ""],
+            "name": "Ne tirez pas sur le pianiste",
+            "description": "Court-métrage hybride 2D/3D réalisé en 1 mois, basé sur un shader toon dynamique piloté par la lumière.",
+            "date": "2022",
+            "tags": ["blender.png", "animate.png"],
+            "images": [],
             "carousel": [],
-            "displaytext": "",
-            "endlinks": [{ "thumbnail": "", "url": "" }]
+            "thumbnails": ["dstp.jpg"],
+            "displaytext": "@DontShootThePianistLayout",
+            "pages": [
+              {
+                "slug": "technicalaspect",
+                "title": "Aspect Technique",
+                "content": "@dstpTechnicalAspectLayout"
+              },
+              {
+                "slug": "graphic",
+                "title": "Aspect Graphique",
+                "content": "@SimplePageTemplate"
+              }
+            ],
+            "techstack": [
+              {
+                "thumbnail": "animate.png",
+                "name": "Animate"
+              },
+              {
+                "thumbnail": "blender.png",
+                "name": "Blender"
+              },
+              {
+                "thumbnail": "photoshop.png",
+                "name": "Photoshop"
+              },
+              {
+                "thumbnail": "premiere-pro.png",
+                "name": "Premiere Pro"
+              }
+            ]
           }
         ]
       },
       {
         "slug": "app",
-        "name": "Applications",
+        "name": "Applications & Outils",
         "description": "Les planètes de ce système représentent les projets d'applications que j'ai pu réaliser.",
         "images": [],
         "projects": [
           {
             "slug": "dvdcollectionapp",
             "name": "Application collection DVD",
-            "category": "app",
-            "tags": ["2025", "flutter.webp", "dart.png"],
-            "description": "Application multiplateforme de gestion de collection de DVD, avec un focus principal sur Android.",
-            "images": [
-              "Movie_Collection_App_0.png",
-              "Movie_Collection_App_1.png",
-              "Movie_Collection_App_2.png",
-              "Movie_Collection_App_3.png",
-              "Movie_Collection_App_4.png"
+            "date": "2026",
+            "tags": ["flutter.webp", "dart.png"],
+            "thumbnails": ["Movie_Collection_App_0.jpg"],
+            "description": "Application multiplateforme de collection de DVD",
+            "images": [],
+            "carousel": [
+              "Movie_Collection_App_0.jpg",
+              "Movie_Collection_App_1.jpg",
+              "Movie_Collection_App_2.jpg",
+              "Movie_Collection_App_3.jpg",
+              "Movie_Collection_App_4.jpg"
             ],
-            "carousel": [],
             "displaytext": "@DvdCollectionAppLayout",
-            "endlinks": [{ "thumbnail": "", "url": "" }]
+            "techstack": [
+              {
+                "thumbnail": "flutter.webp",
+                "name": "Flutter"
+              }
+            ],
+            "libraries": [
+              {
+                "thumbnail": "dvd-fr.jpg",
+                "name": "API DVDfr",
+                "url": "https://dvdfr.com/api/"
+              },
+              {
+                "thumbnail": "dart.png",
+                "name": "mobile_scanner: 7.2.0",
+                "url": "https://pub.dev/packages/mobile_scanner"
+              }
+            ],
+            "endlinks": [
+              {
+                "thumbnail": "github.svg",
+                "url": "https://github.com/Dazep986/movie_collection_app"
+              },
+              {
+                "thumbnail": "Télécharger l'apk",
+                "url": "https://drive.google.com/uc?export=download&id=1B3nZGFbOmEMoLLQFVQPM-NzRavVlBqcd"
+              }
+            ]
           }
         ]
       },
       {
         "slug": "games",
-        "name": "Jeux",
+        "name": "Systèmes de Gameplay",
         "description": "Les planètes de ce système représentent les projets liés aux jeux, incluant des jeux vidéo, des applications interactives et des outils de développement.",
         "images": [],
         "projects": [
           {
+            "slug": "deskat",
+            "name": "Deskat",
+            "date": "2022",
+            "description": "Deskat est une application de bureau conçue comme un compagnon virtuel destiné à rendre les sessions de travail plus agréables, à la manière d’un tamagotchi.",
+            "images": [],
+            "carousel": ["Deskat.gif", "Deskat_02.gif", "Deskat_03.gif", "Deskat_04.gif"],
+            "displaytext": "@DeskatLayout",
+            "tags": ["Deskat_Logo.png", "Unity.png"],
+
+            "thumbnails": ["Deskat.gif"],
+            "techstack": [
+              {
+                "thumbnail": "Unity.png",
+                "name": "Unity"
+              },
+              {
+                "thumbnail": "photoshop.png",
+                "name": "Photoshop"
+              }
+            ],
+            "endlinks": [
+              {
+                "thumbnail": "drive.png",
+                "url": "https://drive.google.com/uc?export=download&id=1ZxeIExCVDwRZEKR9nfur3-XmxaCwcDiT"
+              }
+            ]
+          },
+          {
+            "slug": "karna",
+            "name": "Karna",
+            "date": "2018-2019",
+            "description": "Développement d’un moteur de jeu 2D en C++ avec gestion des collisions, de la physique et du rendu via SFML. Editeur de niveau intégré.",
+            "images": [],
+            "carousel": ["Karna_play.gif", "editeur.gif", "karna.gif"],
+            "displaytext": "@SimplePageTemplate",
+            "tags": ["Unity.png"],
+            "pages": [
+              {
+                "slug": "engine",
+                "title": "Moteur de jeu",
+                "content": "@SimplePageTemplate"
+              },
+              {
+                "slug": "editor",
+                "title": "Éditeur de niveau",
+                "content": "@SimplePageTemplate"
+              },
+              {
+                "slug": "data",
+                "title": "Système de sauvegarde",
+                "content": "@SimplePageTemplate"
+              }
+            ],
+            "thumbnails": ["karna.gif"],
+            "techstack": [
+              {
+                "thumbnail": "cpp_logo.png",
+                "name": "C++"
+              }
+            ],
+            "libraries": [
+              {
+                "thumbnail": "sfml-icon.svg",
+                "name": "SFML",
+                "url": "https://www.sfml-dev.org/"
+              }
+            ],
+            "endlinks": [{ "thumbnail": "drive.png", "url": "https://drive.google.com/" }]
+          },
+          {
             "slug": "plantgenerator",
-            "name": "Générateur de Plantes [WIP]",
-            "category": "games",
-            "tags": ["2025", "Processing", "JS", "github.svg"],
-            "description": "<strong>[WIP] Page de test, en travaux ! [WIP]</strong> </br></br> J'ai créé ce projet sur mon temps libre. Il permet de faire pousser des plantes avec des essences générées procéduralement. Il est possible de croiser leur ADN et de les tailler. Cette petite simulation a été programmé en Javascript avec la librairie q5.js, globalement une version plus optimisée de p5.js.",
-            "images": ["Plants_garden.png", "Plants_garden_03.png"],
+            "name": "Générateur de Plantes",
+            "date": "2025",
+            "tags": ["Web", "q5js.jpg"],
+            "thumbnails": ["plant_generator.gif"],
+            "description": "Simulation de plantes génératives développée en JavaScript, basée sur des essences procédurales.<br/>Le projet permet de croiser l’ADN et de tailler les plantes pour faire émerger des variations uniques.<br/><br/>Réalisé avec q5.js, une alternative optimisée à p5.js, afin de garantir de meilleures performances en temps réel.",
+            "images": [],
+            "carousel": ["plant_generator_fusion.gif"],
+            "pages": [
+              {
+                "slug": "tools",
+                "title": "Utilisation des outils",
+                "content": "@SimplePageTemplate"
+              }
+            ],
+            "displaytext": "@SimplePageTemplate",
+            "endlinks": [{ "thumbnail": "Tester le projet", "url": "/demos/plants" }]
+          }
+        ]
+      },
+      {
+        "slug": "me",
+        "name": "À propos de moi",
+        "description": "Les planètes de ce système représentent les projets ",
+        "projects": [
+          {
+            "slug": "aboutme",
+            "name": "À propos de moi",
+            "date": "2026",
+            "description": "Plus d'informations sur mon parcours et mes compétences.",
+            "images": [],
             "carousel": [],
-            "displaytext": "@PlantGeneratorLayout",
-            "endlinks": [{ "thumbnail": "", "url": "" }]
+            "thumbnails": ["Official_Pict.jpg"],
+            "displaytext": "@SimplePageTemplate",
+            "endlinks": [
+              {
+                "thumbnail": "Télécharger le CV",
+                "url": "/download/CV_Allan_Pinot.pdf"
+              }
+            ],
+            "techstack": [
+              {
+                "thumbnail": "Vuejs.svg",
+                "name": "Vue 3"
+              },
+              {
+                "thumbnail": "Unity.png",
+                "name": "Unity"
+              },
+              {
+                "thumbnail": "blender.png",
+                "name": "Blender"
+              },
+              {
+                "thumbnail": "Harmony.png",
+                "name": "Toonboom Harmony"
+              },
+              {
+                "thumbnail": "storyboardpro.png",
+                "name": "Storyboard pro"
+              },
+              {
+                "thumbnail": "photoshop.png",
+                "name": "Photoshop"
+              },
+              {
+                "thumbnail": "after-effects.png",
+                "name": "After Effect"
+              },
+              {
+                "thumbnail": "premiere-pro.png",
+                "name": "Premiere Pro"
+              },
+              {
+                "thumbnail": "substance.png",
+                "name": "Substance Painter"
+              },
+              {
+                "thumbnail": "animate.png",
+                "name": "Animate"
+              },
+              {
+                "thumbnail": "p5js.png",
+                "name": "P5.js"
+              },
+              {
+                "thumbnail": "sheet.webp",
+                "name": "Google sheets"
+              }
+            ]
           }
         ]
       }
@@ -80,75 +519,352 @@
   "en": {
     "categories": [
       {
-        "slug": "anim",
-        "name": "Animation",
-        "description": "The planets in this system represent 2D/3D animation projects, including short films, web animations, and visual effects.",
+        "slug": "interactive-and-ui",
+        "name": "Interaction & UI",
+        "description": "The planets in this system represent interactive and UI projects, including web experiences, tools, and creative coding experiments.",
         "images": [],
         "carousel": [],
         "projects": [
           {
-            "slug": "estive",
-            "name": "Estive [WIP]",
-            "category": "anim",
-            "description": "<strong>[WIP] Test page, work in progress! [WIP]</strong>",
-            "images": ["", ""],
+            "slug": "portfolio",
+            "name": "Interactive Portfolio",
+            "date": "2026",
+            "description": "Here are some technical insights into the design and development of this portfolio. The full source code is available on GitHub.",
+            "images": [],
             "carousel": [],
-            "displaytext": "",
-            "endlinks": [{ "thumbnail": "", "url": "" }]
+            "displaytext": "@PortfolioLayout",
+            "tags": ["Vuejs.svg", "p5js.png"],
+            "pages": [
+              {
+                "slug": "translations",
+                "title": "Translation System",
+                "content": "@SimplePageTemplate"
+              },
+              {
+                "slug": "performancewatcher",
+                "title": "Performance Analyzer",
+                "content": "@PortfolioPerformanceWatcherLayout"
+              }
+            ],
+            "thumbnails": ["Image_Portfolio.jpeg"],
+            "techstack": [
+              { "thumbnail": "Vuejs.svg", "name": "Vue 3" },
+              { "thumbnail": "Vuejs.svg", "name": "Vue Router v4" },
+              { "thumbnail": "p5js.png", "name": "p5.js" },
+              { "thumbnail": "tailwind.png", "name": "Tailwind CSS" },
+              { "thumbnail": "Typescript.svg", "name": "TypeScript" },
+              { "thumbnail": "pinia_logo.png", "name": "Pinia" }
+            ],
+            "libraries": [
+              {
+                "thumbnail": "p5js.png",
+                "name": "p5.js",
+                "url": "https://github.com/processing/p5.js"
+              },
+              {
+                "thumbnail": "Poline.webp",
+                "name": "Poline",
+                "url": "https://github.com/meodai/poline"
+              },
+              {
+                "thumbnail": "color-convert.png",
+                "name": "color-convert",
+                "url": "https://github.com/Qix-/color-convert"
+              },
+              {
+                "thumbnail": "Emailjs.png",
+                "name": "EmailJS",
+                "url": "https://www.npmjs.com/package/@emailjs/browser"
+              },
+              {
+                "thumbnail": "Highlightjs.png",
+                "name": "Highlight.js",
+                "url": "https://highlightjs.org/"
+              }
+            ],
+            "endlinks": [
+              { "thumbnail": "github.svg", "url": "https://github.com/Dazep986/Portfolio_2" }
+            ]
+          },
+          {
+            "slug": "portfolio2021",
+            "name": "Previous Portfolio",
+            "date": "2021",
+            "description": "My previous portfolio, built with Vue.js 2.7 (Vue CLI).",
+            "images": [],
+            "carousel": [
+              "Portfolio.jpg",
+              "Portfolio_00.jpg",
+              "Portfolio_01.jpg",
+              "Portfolio_02.jpg",
+              "Portfolio_03.jpg"
+            ],
+            "displaytext": "@SimplePageTemplate",
+            "tags": ["Vuejs.svg", "gsap_logo.png"],
+            "thumbnails": ["Portfolio.jpg"],
+            "techstack": [
+              { "thumbnail": "Vuejs.svg", "name": "Vue 2" },
+              { "thumbnail": "Vuejs.svg", "name": "Vue CLI v4" },
+              { "thumbnail": "Bootstrap_logo.svg", "name": "BootstrapVue" },
+              { "thumbnail": "Axios.webp", "name": "Axios" },
+              { "thumbnail": "pwa.png", "name": "PWA" }
+            ],
+            "libraries": [
+              {
+                "thumbnail": "gsap_logo.png",
+                "name": "GSAP",
+                "url": "https://greensock.com/gsap/"
+              }
+            ],
+            "endlinks": [
+              {
+                "thumbnail": "github.svg",
+                "url": "https://github.com/Dazep986/OldPortfolio?tab=readme-ov-file"
+              },
+              { "thumbnail": "View website", "url": "/demos/portfolio" }
+            ]
+          },
+          {
+            "slug": "boss",
+            "name": "Boss",
+            "date": "2021",
+            "description": "Showcase website created in 2 days, including design and Vue.js integration.",
+            "images": [],
+            "carousel": [
+              "Accueil-desktop.jpg",
+              "Accueil-desktop-1.jpg",
+              "Accueil-mobile.jpg",
+              "Accueil-menu.jpg",
+              "Bonnie_and_Clyde-desktop.jpg",
+              "Bonnie_and_Clyde-mobile-1.jpg",
+              "Bonnie_and_Clyde-mobile-2.jpg",
+              "Filmographie-desktop.jpg"
+            ],
+            "displaytext": "@SimplePageTemplate",
+            "tags": ["Vuejs.svg"],
+            "pages": [
+              {
+                "slug": "integration",
+                "title": "Website Integration",
+                "content": "@SimplePageTemplate"
+              }
+            ],
+            "thumbnails": ["Bonnie_and_Clyde.jpg"],
+            "techstack": [
+              { "thumbnail": "Vuejs.svg", "name": "Vue 2" },
+              { "thumbnail": "Bootstrap_logo.svg", "name": "Bootstrap" }
+            ],
+            "endlinks": [
+              { "thumbnail": "github.svg", "url": "https://github.com/Dazep986/Portfolio_2" },
+              { "thumbnail": "View website", "url": "/demos/bandc/" }
+            ]
+          }
+        ]
+      },
+
+      {
+        "slug": "anim",
+        "name": "Animation & Motion",
+        "description": "The planets in this system represent 2D/3D animation projects, including short films, web animations, and visual effects.",
+        "projects": [
+          {
+            "slug": "estive",
+            "name": "Estive",
+            "date": "2024",
+            "description": "5-minute animated short film. Selected in 15 international festivals and awarded the <strong>Audience Award</strong> at the Melbourne International Animation Festival (MIAF).",
+            "thumbnails": ["Keyshot_SHOT029.jpg", "Affiche_ESTIVE.jpg"],
+            "carousel": [
+              "Keyshot_SHOT02.jpg",
+              "Keyshot_SHOT09.jpg",
+              "Keyshot_SHOT015.jpg",
+              "Keyshot_SHOT028.jpg"
+            ],
+            "pages": [
+              {
+                "slug": "compositing",
+                "title": "Compositing",
+                "content": "@EstiveCompositingLayout"
+              }
+            ],
+            "displaytext": "@EstiveLayout",
+            "endlinks": [
+              {
+                "thumbnail": "youtube.png",
+                "url": "https://www.youtube.com/watch?v=3RXlBouHftk&t=21s"
+              }
+            ]
           },
           {
             "slug": "ne-tire-pas-sur-le-pianiste",
-            "name": "Don't Shoot the Pianist [WIP]",
-            "category": "anim",
-            "description": "<strong>[WIP] Test page, work in progress! [WIP]</strong>",
-            "images": ["", ""],
-            "carousel": [],
-            "displaytext": "",
-            "endlinks": [{ "thumbnail": "", "url": "" }]
+            "name": "Don't Shoot the Pianist",
+            "description": "Hybrid 2D/3D short film produced in one month, based on a dynamic light-driven toon shader.",
+            "date": "2022",
+            "tags": ["blender.png", "animate.png"],
+            "thumbnails": ["dstp.jpg"],
+            "displaytext": "@DontShootThePianistLayout",
+            "pages": [
+              {
+                "slug": "technicalaspect",
+                "title": "Technical Overview",
+                "content": "@dstpTechnicalAspectLayout"
+              },
+              {
+                "slug": "graphic",
+                "title": "Art Direction",
+                "content": "@SimplePageTemplate"
+              }
+            ]
           }
         ]
       },
+
       {
         "slug": "app",
-        "name": "Applications",
-        "description": "The planets in this system represent application projects I have created.",
-        "images": [],
+        "name": "Applications & Tools",
+        "description": "The planets in this system represent application projects I have developed.",
         "projects": [
           {
             "slug": "dvdcollectionapp",
-            "name": "DVD Collection Application",
-            "category": "app",
-            "tags": ["2025", "flutter.webp", "dart.png"],
-            "description": "Cross-platform DVD collection management application, with a primary focus on Android.",
-            "images": [
-              "Movie_Collection_App_0.png",
-              "Movie_Collection_App_1.png",
-              "Movie_Collection_App_2.png",
-              "Movie_Collection_App_3.png",
-              "Movie_Collection_App_4.png"
+            "name": "DVD Collection App",
+            "date": "2026",
+            "tags": ["flutter.webp", "dart.png"],
+            "thumbnails": ["Movie_Collection_App_0.jpg"],
+            "description": "Cross-platform DVD collection management application.",
+            "carousel": [
+              "Movie_Collection_App_0.jpg",
+              "Movie_Collection_App_1.jpg",
+              "Movie_Collection_App_2.jpg",
+              "Movie_Collection_App_3.jpg",
+              "Movie_Collection_App_4.jpg"
             ],
-            "carousel": [],
             "displaytext": "@DvdCollectionAppLayout",
-            "endlinks": [{ "thumbnail": "", "url": "" }]
+            "endlinks": [
+              {
+                "thumbnail": "github.svg",
+                "url": "https://github.com/Dazep986/movie_collection_app"
+              },
+              {
+                "thumbnail": "Download APK",
+                "url": "https://drive.google.com/uc?export=download&id=1B3nZGFbOmEMoLLQFVQPM-NzRavVlBqcd"
+              }
+            ]
           }
         ]
       },
+
       {
         "slug": "games",
-        "name": "Games",
+        "name": "Gameplay Systems",
         "description": "The planets in this system represent game-related projects, including video games, interactive applications, and development tools.",
-        "images": [],
         "projects": [
           {
+            "slug": "deskat",
+            "name": "Deskat",
+            "date": "2022",
+            "description": "Desktop application designed as a virtual companion to make work sessions more engaging, inspired by tamagotchi-like interactions.",
+            "carousel": ["Deskat.gif", "Deskat_02.gif", "Deskat_03.gif", "Deskat_04.gif"],
+            "displaytext": "@DeskatLayout",
+            "tags": ["Deskat_Logo.png", "Unity.png"],
+
+            "thumbnails": ["Deskat.gif"],
+            "techstack": [
+              {
+                "thumbnail": "Unity.png",
+                "name": "Unity"
+              },
+              {
+                "thumbnail": "photoshop.png",
+                "name": "Photoshop"
+              }
+            ],
+            "endlinks": [
+              {
+                "thumbnail": "drive.png",
+                "url": "https://drive.google.com/uc?export=download&id=1ZxeIExCVDwRZEKR9nfur3-XmxaCwcDiT"
+              }
+            ]
+          },
+          {
+            "slug": "karna",
+            "name": "Karna",
+            "date": "2018-2019",
+            "description": "Development of a 2D game engine in C++ with collision handling, physics simulation, and SFML-based rendering. Includes a built-in level editor.",
+            "carousel": ["Karna_play.gif", "editeur.gif", "karna.gif"],
+            "displaytext": "@SimplePageTemplate",
+            "tags": ["Deskat_Logo.png", "Unity.png"],
+            "pages": [
+              {
+                "slug": "engine",
+                "title": "Game engine",
+                "content": "@SimplePageTemplate"
+              },
+              {
+                "slug": "editor",
+                "title": "Level editor",
+                "content": "@SimplePageTemplate"
+              },
+              {
+                "slug": "data",
+                "title": "Save system",
+                "content": "@SimplePageTemplate"
+              }
+            ],
+            "thumbnails": ["karna.gif"],
+            "techstack": [
+              {
+                "thumbnail": "cpp_logo.png",
+                "name": "C++"
+              }
+            ],
+            "libraries": [
+              {
+                "thumbnail": "sfml-icon.svg",
+                "name": "SFML",
+                "url": "https://www.sfml-dev.org/"
+              }
+            ],
+            "endlinks": [{ "thumbnail": "drive.png", "url": "https://drive.google.com/" }]
+          },
+          {
             "slug": "plantgenerator",
-            "name": "Plant Generator [WIP]",
-            "category": "games",
-            "tags": ["2025", "Processing", "JS", "github.svg"],
-            "description": "<strong>[WIP] Test page, work in progress! [WIP]</strong> </br></br> I created this project in my free time. It allows plants to grow using procedurally generated species. It is possible to cross their DNA and prune them. This small simulation was programmed in JavaScript using the q5.js library, which is generally a more optimized version of p5.js.",
-            "images": ["Plants_garden.png", "Plants_garden_03.png"],
-            "carousel": [],
-            "displaytext": "@PlantGeneratorLayout",
-            "endlinks": [{ "thumbnail": "", "url": "" }]
+            "name": "Plant Generator",
+            "date": "2025",
+            "tags": ["Web", "q5js.jpg"],
+            "description": "Generative plant simulation developed in JavaScript using procedural systems.<br/>The project allows DNA mixing and pruning to generate unique variations.<br/><br/>Built with q5.js, an optimized alternative to p5.js for better real-time performance.",
+            "carousel": ["plant_generator_fusion.gif"],
+
+            "thumbnails": ["plant_generator.gif"],
+            "pages": [
+              {
+                "slug": "tools",
+                "title": "Utilisation des outils",
+                "content": "@SimplePageTemplate"
+              }
+            ],
+            "displaytext": "@SimplePageTemplate",
+            "endlinks": [{ "thumbnail": "Try projet", "url": "/demos/plants" }]
+          }
+        ]
+      },
+
+      {
+        "slug": "me",
+        "name": "About Me",
+        "description": "Overview of my background and skills.",
+        "projects": [
+          {
+            "slug": "aboutme",
+            "name": "About Me",
+            "date": "2026",
+            "description": "More information about my background and skills.",
+            "thumbnails": ["Official_Pict.jpg"],
+            "displaytext": "@SimplePageTemplate",
+            "endlinks": [
+              {
+                "thumbnail": "Download CV",
+                "url": "/download/CV_Allan_Pinot.pdf"
+              }
+            ]
           }
         ]
       }

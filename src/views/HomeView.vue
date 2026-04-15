@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { onMounted, ref, onBeforeUnmount, watch } from 'vue'
 import { sketch } from '@/assets/space/sketch.js'
-import { sketch2 } from '@/assets/space/sketch2.js'
+//import { sketch2 } from '@/assets/space/sketch2.js'
 import FakeCode from '@/components/FakeCode.vue'
 import DraggableWindow from '@/components/DraggableWindow.vue'
 import TextWritter from '@/components/TextWritter.vue'
 import mousePointer from '@/components/MousePointer.vue'
 import { selectorUpdated, selector, resetStore, middleMouseclickAppened } from '@/stores/spaceStore'
-import dataLoader from '@/assets/space/dataLoader'
+import { LocalTranslator } from '@/composables/UseLocalTranslator'
 import { useRandomToggle } from '@/composables/UseRandomToggle'
 import DraggableImageGallery from '@/components/DraggableImageGallery.vue'
 import { useP5Canvas } from '@/composables/UseP5Canvas'
@@ -18,11 +18,13 @@ import ContactForm from '@/components/ContactForm.vue'
 import draggableWindowDocker from '@/components/DraggableWindowDocker.vue'
 import ProjectView from '@/views/ProjectView.vue'
 import NavMenu from '@/components/NavMenu.vue'
+import ProjectsPagesViewer from '@/components/ProjectsPagesViewer.vue'
+import PerformancePanel from '../components/PerformancePanel.vue'
 
 const device = useDevice()
 
 const canvasContainer = ref<HTMLDivElement | null>(null)
-const canvasContainer2 = ref<HTMLDivElement | null>(null)
+//const canvasContainer2 = ref<HTMLDivElement | null>(null)
 
 const showInfoModal = ref(false)
 
@@ -43,7 +45,7 @@ watch(selectorUpdated, () => {
 })
 
 useP5Canvas(canvasContainer, sketch)
-useP5Canvas(canvasContainer2, sketch2)
+//useP5Canvas(canvasContainer2, sketch2)
 
 onMounted(() => {
   // Crée une instance p5 et l’attache au conteneur
@@ -59,7 +61,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <main class="relative z-0 overflow-hidden">
+  <main class="relative z-0 overflow-hidden h-full">
     <div class="fixed block h-full w-full pointer-events-none left-0 right-0 top-0">
       <div class="grid-render w-full h-full fixed -z-10 flickAtStart-2"></div>
       <div class="grid-better w-full h-full fixed -z-10 flickAtStart-2"></div>
@@ -72,15 +74,18 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="grid grid-cols-12 grid-rows-12 fixed left-0 top-0 w-full h-full">
-      <div class="col-start-11 col-end-13 row-start-1 row-end-3 p-5 mr-10 mt-10">
+      <div
+        class="col-start-11 col-end-13 row-start-1 row-end-3 p-5 mr-10 mt-10 justify-end items-end"
+      >
         <TextWritter
           v-if="device.size > MediaQuery.sm"
-          datatext="C://SYSTEMS_FILES</br>/PORTFOLIO.EXE</br>LOADING... 100%</br>///PROTOCOL CHECKED</br>--ACCESS GRANTED--"
+          datatext="C://SYSTEMS_FILES/IO/</br>/PORTFOLIO.EXE</br>///PROTOCOL CHECKED</br>--ACCESS GRANTED--"
           :showCursor="true"
-          :timedelay="5000"
+          :timedelay="1"
           :speed="50"
-          class="text-left text-white font-bold text-sm"
+          class="text-left text-white font-bold text-sm mb-2"
         ></TextWritter>
+        <PerformancePanel> </PerformancePanel>
       </div>
 
       <NavMenu />
@@ -91,12 +96,12 @@ onBeforeUnmount(() => {
           :class="{ calltoaction: isActiveGlitch }"
           @click="showContactForm = !showContactForm"
         >
-          {{ dataLoader.getLT('contactbutton') }}
+          {{ LocalTranslator.getLT('contactbutton') }}
         </button>
         <a
-          :href="githubLink"
+          :href="githubLink + 'Portfolio_2'"
           target="_blank"
-          @mouseover="mouseTag = dataLoader.getLT('showcode')"
+          @mouseover="mouseTag = LocalTranslator.getLT('showcode')"
           @mouseleave="mouseTag = ''"
           class="space-button min-h-[50px] block text-lg doto-text uppercase ml-5 p-2"
         >
@@ -148,8 +153,8 @@ onBeforeUnmount(() => {
       <span
         class="doto-text text-xl text-white"
         :class="{ dotoglitch: isActiveGlitch }"
-        :data-text="dataLoader.getLT('secondarytitle')"
-        >[ {{ dataLoader.getLT('secondarytitle') }} ]</span
+        :data-text="LocalTranslator.getLT('secondarytitle')"
+        >[ {{ LocalTranslator.getLT('secondarytitle') }} ]</span
       >
     </div>
 
@@ -159,69 +164,74 @@ onBeforeUnmount(() => {
       :images="selectedObject?.data?.images || []"
       :path="selectedObject?.data?.ressourcespath || ''"
       class="flickAtStart"
+      dissmissable
     ></DraggableImageGallery>
 
     <DraggableWindow
       id="carousel"
       v-if="selectedObject?.data?.carousel && selectedObject?.data?.carousel.length > 0"
-      :display-name="dataLoader.getLT('carouselview')"
+      :display-name="LocalTranslator.getLT('carouselview')"
       class="flickAtStart-3"
       docked
+      dissmissable
       dockable
     >
       <template v-slot:title
         ><h2 class="doto-text text-xl text-white text-center content-center h-1/6">
-          [ {{ dataLoader.getLT('carouselview') }} ]
+          [ {{ LocalTranslator.getLT('carouselview') }} ]
         </h2></template
       >
-      <ImageCarousel
-        :images="selectedObject.data.carousel"
-        :path="selectedObject.data.ressourcespath || ''"
-      >
-      </ImageCarousel>
+      <div class="p-5">
+        <ImageCarousel
+          :images="selectedObject.data.carousel"
+          :path="selectedObject.data.ressourcespath || ''"
+        >
+        </ImageCarousel>
+      </div>
     </DraggableWindow>
 
-    <ProjectView :selectedObject="selectedObject" v-if="selectedObject != null"></ProjectView>
+    <ProjectView :selectedObject="selectedObject" v-if="selectedObject"></ProjectView>
+    <ProjectsPagesViewer v-if="selectedObject?.data" :data="selectedObject?.data" />
 
     <DraggableWindow
       v-if="showInfoModal"
       class="flickAtStart"
       style="min-width: 200px; max-width: 800px"
       :onClose="() => (showInfoModal = false)"
-      :display-name="dataLoader.getLT('welcomewindowtitle')"
+      :display-name="LocalTranslator.getLT('welcomewindowtitle')"
       id="menu"
       center-at-start
       :fixed="device.size < MediaQuery.sm"
     >
       <template v-slot:title>
         <h2 class="doto-text text-xl text-white text-center content-center h-1/6">
-          [ {{ dataLoader.getLT('welcomewindowtitle') }} ]
+          [ {{ LocalTranslator.getLT('welcomewindowtitle') }} ]
         </h2>
       </template>
 
       <div class="p-5">
         <TextWritter
           class="pointer-events-none max-h-[200px] mx-5 m-2"
-          :datatext="dataLoader.getLT('welcomewindowtext_01')"
+          :datatext="LocalTranslator.getLT('welcomewindowtext_01')"
           :showCursor="false"
           :timedelay="500"
         ></TextWritter>
         <TextWritter
           class="pointer-events-none max-h-[200px] mx-5 m-2"
-          :datatext="dataLoader.getLT('welcomewindowtext_02')"
+          :datatext="LocalTranslator.getLT('welcomewindowtext_02')"
           :showCursor="false"
           :timedelay="1000"
         ></TextWritter>
         <TextWritter
           class="pointer-events-none max-h-[200px] mx-5 m-2"
-          :datatext="dataLoader.getLT('welcomewindowtext_03')"
+          :datatext="LocalTranslator.getLT('welcomewindowtext_03')"
           :showCursor="false"
           :timedelay="1500"
           v-if="device.size > MediaQuery.sm"
         ></TextWritter>
         <TextWritter
           class="pointer-events-none max-h-[200px] mx-5 m-2"
-          :datatext="dataLoader.getLT('welcomewindowtext_04')"
+          :datatext="LocalTranslator.getLT('welcomewindowtext_04')"
           :showCursor="true"
           :timedelay="2000"
           v-if="device.size > MediaQuery.sm"
@@ -245,6 +255,16 @@ onBeforeUnmount(() => {
       style="z-index: 10000"
       v-if="device.size > MediaQuery.sm"
       :label="mouseTag != '' ? mouseTag : preselectedObject ? preselectedObject?.name : null"
+      :description="preselectedObject?.data?.description"
+      :thumbnail="
+        preselectedObject?.data?.thumbnails && preselectedObject?.data?.thumbnails.length > 0
+          ? 'project_images/' +
+            preselectedObject?.data?.ressourcespath +
+            preselectedObject?.data?.thumbnails[0]
+          : undefined
+      "
+      :tags="preselectedObject?.data?.tags"
+      :date="preselectedObject?.data?.date"
     ></mousePointer>
     <div v-if="device.size > MediaQuery.sm" class="frame-cutout cutout-left"></div>
     <div v-if="device.size > MediaQuery.sm" class="frame-cutout cutout-right"></div>
@@ -413,7 +433,7 @@ button:hover {
   position: absolute;
 }
 .cutout-left {
-  background: url('ui/frame_border_Left.svg') no-repeat center center;
+  background: url('/public/ui/frame_border_Left.svg') no-repeat center center;
   top: 50%;
   left: 0;
   height: 40%;
@@ -421,7 +441,7 @@ button:hover {
   transform: translate(0, -50%);
 }
 .cutout-right {
-  background: url('ui/frame_border_Right.svg') no-repeat center center;
+  background: url('/public/ui/frame_border_Right.svg') no-repeat center center;
   top: 50%;
   right: 0;
   height: 40%;
@@ -429,7 +449,7 @@ button:hover {
   transform: translate(0, -50%);
 }
 .cutout-top {
-  background: url('ui/frame_border_Top.svg') no-repeat center center;
+  background: url('/public/ui/frame_border_Top.svg') no-repeat center center;
   top: 0%;
   left: 50%;
   height: 30px;
@@ -438,7 +458,7 @@ button:hover {
 }
 
 .cutout-bottom {
-  background: url('ui/frame_border_Bottom.svg') no-repeat center center;
+  background: url('/public/ui/frame_border_Bottom.svg') no-repeat center center;
   background-size: contain;
   width: 40vw;
   align-self: center;
@@ -447,7 +467,7 @@ button:hover {
   position: absolute;
   width: 40vw;
   left: 50%;
-  bottom: 0;
+  bottom: 10px;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
@@ -491,7 +511,7 @@ button:hover {
 }
 
 .cornerTL {
-  background: url('ui/corner_border_LT.svg') no-repeat center center;
+  background: url('/public/ui/corner_border_LT.svg') no-repeat center center;
   background-size: cover;
   top: 10px;
   left: 10px;
@@ -500,7 +520,7 @@ button:hover {
   position: absolute;
 }
 .cornerTR {
-  background: url('ui/corner_border_RT.svg') no-repeat center center;
+  background: url('/public/ui/corner_border_RT.svg') no-repeat center center;
   background-size: cover;
   top: 10px;
   right: 10px;
@@ -509,7 +529,7 @@ button:hover {
   position: absolute;
 }
 .cornerBL {
-  background: url('ui/corner_border_LB.svg') no-repeat center center;
+  background: url('/public/ui/corner_border_LB.svg') no-repeat center center;
   background-size: cover;
   bottom: 10px;
   left: 10px;
@@ -518,7 +538,7 @@ button:hover {
   position: absolute;
 }
 .cornerBR {
-  background: url('ui/corner_border_RB.svg') no-repeat center center;
+  background: url('/public/ui/corner_border_RB.svg') no-repeat center center;
   background-size: cover;
   bottom: 10px;
   right: 10px;
@@ -534,6 +554,7 @@ button:hover {
   color: black;
   border: none;
   transition: all 200ms;
+  position: relative;
 }
 .calltoaction {
   animation: pulse 5s 0s ease-in-out infinite;
@@ -603,27 +624,25 @@ button:hover {
   }
 }
 
-.contact-button::before {
-  width: 10px;
-  height: 10px;
-  top: 5px;
-  right: 5px;
-  content: '';
-  position: absolute;
-  border-top: black solid 2px;
-  border-right: black solid 2px;
-  transition: all 200ms;
-}
+.contact-button::before,
 .contact-button::after {
   width: 10px;
   height: 10px;
-  bottom: 5px;
-  left: 5px;
   content: '';
   position: absolute;
+  transition: all 200ms;
+}
+.contact-button::before {
+  top: 5px;
+  right: 5px;
+  border-top: black solid 2px;
+  border-right: black solid 2px;
+}
+.contact-button::after {
+  bottom: 5px;
+  left: 5px;
   border-bottom: black solid 2px;
   border-left: black solid 2px;
-  transition: all 200ms;
 }
 
 .contact-button:hover::before {

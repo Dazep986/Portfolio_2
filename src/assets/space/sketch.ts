@@ -14,6 +14,9 @@ import dataLoader from './dataLoader'
 import type { SpaceObject } from './solarSystem/spaceObject'
 import { Poline } from 'poline'
 import convert from 'color-convert'
+import { hasFocus } from '@/composables/UseP5Canvas'
+import type Context from './Context'
+import PerformanceWatcher from './PerformanceWatcher.ts'
 
 export const sketch = (p: p5) => {
   const systems: System[] = []
@@ -35,9 +38,21 @@ export const sketch = (p: p5) => {
   let bkg: p5.Image | undefined = undefined
   let bkg2: p5.Image | undefined = undefined
 
+  let ctx: Context
+
   p.setup = async () => {
     p.createCanvas(innerWidth, innerHeight, p.WEBGL)
-    p.frameRate(25)
+    p.frameRate(30.5)
+
+    cam = p.createCamera()
+    cam.setPosition(0, 1000, 500)
+    cam.lookAt(0, 0, 0)
+    p.setCamera(cam)
+
+    ctx = {
+      p: p,
+      camera: cam,
+    }
 
     const shader = await p.loadShader('/shaders/holographic.vert', '/shaders/holographic.frag')
     const shaderUnicolor = await p.loadShader(
@@ -48,20 +63,12 @@ export const sketch = (p: p5) => {
     const texture = await p.loadImage('/textures/ship_Texture.png')
 
     const dataLoaderInstance = new dataLoader()
-    dataLoaderInstance.generateSystemsFromData(systems, p)
+    dataLoaderInstance.generateSystemsFromData(systems, ctx)
 
-    /*const colorPaletteGenerator = new ColorPaletteGenerator()
-    const palette = colorPaletteGenerator.getDistributedPalette({
-      minBrightness: 80,
-      maxBrightness: 100,
-      length: systems.length,
-    })*/
-
-    const palette = new Poline({ numPoints: systems.length / 2 }).colors.map(
+    const palette = new Poline({ numPoints: systems.length }).colors.map(
       ([h, s, l]) => '#' + convert.hsl.hex(h, s * 100, l * 100),
     )
     systems.forEach((system, index) => {
-      console.log(clampHexColor(palette[index]!, 200, 255))
       if (palette[index]) system.setColor(clampHexColor(palette[index]!, 40, 80))
       if (system.sun) system.sun.sunShader = shaderUnicolor
       if (system.planets) {
@@ -82,27 +89,13 @@ export const sketch = (p: p5) => {
 
     for (let i = 0; i < planetList.length * 2; i++) {
       spaceShips.push(
-        new SpaceShip(p, 'Avator', 150, 0, 0, 0, [
+        new SpaceShip(ctx, 'Avator', 150, 0, 0, 0, [
           SpaceShipBehavior.FollowMouse,
           SpaceShipBehavior.FreeFlight,
           SpaceShipBehavior.GoToPlanet,
         ]),
       )
     }
-
-    /*const vertexShader = `
-      attribute vec3 aPosition;
-      varying vec2 vTexCoord;
-
-      void main() {
-          // Transformation de [-1,1] → [0,1] pour les coords de texture
-          vTexCoord = (aPosition.xy + 1.0) * 0.5;
-          gl_Position = vec4(aPosition, 1.0);
-      }
-    `
-    //glowShader = p.createFilterShader('/shaders/glow.glsl')
-
-    glowShader = await p.loadShader(vertexShader, '/shaders/glow.glsl')*/
 
     spaceShips.forEach((spaceShip) => {
       const planet = planetList[Math.floor(Math.random() * planetList.length)]
@@ -111,7 +104,7 @@ export const sketch = (p: p5) => {
       spaceShip.z = planet!.z
       spaceShip.planetList = planetList
 
-      if (systems) {
+      /*if (systems) {
         const rndSys = Math.floor(Math.random() * systems.length)
         if (systems[rndSys] && systems[rndSys].planets) {
           const rndPla = Math.floor(Math.random() * systems[rndSys].planets.length)
@@ -119,16 +112,12 @@ export const sketch = (p: p5) => {
             spaceShip.targetPlanet = systems[rndSys].planets[rndPla]
           }
         }
-      }
+      }*/
+      spaceShip.targetToRandomPlanet()
       spaceShip.shipShader = shader
       spaceShip.shipModel = model
       spaceShip.shipTexture = texture
     })
-
-    cam = p.createCamera()
-    cam.setPosition(0, 1000, 500)
-    cam.lookAt(0, 0, 0)
-    p.setCamera(cam)
 
     bkg = await p.loadImage('/textures/night_stars.png')
     bkg2 = await p.loadImage('/textures/nebula.png')
@@ -139,6 +128,13 @@ export const sketch = (p: p5) => {
   p.draw = () => {
     if (!ready) return
 
+    /*
+    Max framerate is 30 in the sketch,
+    but we want the quality degradation to only begin when the frame rate drops to 25 fps
+    that way, I'm aiming for a more stable adaptation when maximum quality is reached
+    */
+    PerformanceWatcher.adaptQuality(25)
+
     p.clear()
     p.fill(255)
 
@@ -146,7 +142,7 @@ export const sketch = (p: p5) => {
       system.tick(p.millis() / 1000)
     })
     spaceShips.forEach((spaceShip) => {
-      spaceShip.update(p)
+      spaceShip.update()
     })
 
     cam.setPosition(
@@ -166,66 +162,75 @@ export const sketch = (p: p5) => {
 
     if (bkg && bkg2) {
       let offset = 0.2
-      p.push()
-      p.translate(
-        offset * camPosX + 500,
-        offset * camPosY - 2500 * dist,
-        offset * camPosZ - 1500 * dist,
-      )
-      p.rotateX((3.14 / 6) * 5)
-      p.tint(255, 200, 200, 100)
-      p.texture(bkg2)
-      p.plane(nebulaSize + 500, nebulaSize)
-      p.pop()
+      if (PerformanceWatcher.quality > 0.1) {
+        const opacity =
+          PerformanceWatcher.quality < 0.2
+            ? ((PerformanceWatcher.quality - 0.1) / (0.3 - 0.1)) * 100
+            : 100
 
-      offset = 0
-      p.push()
-      p.translate(
-        offset * camPosX - 500,
-        offset * camPosY - 2500 * dist,
-        offset * camPosZ - 1500 * dist,
-      )
-      p.rotateY(0)
-      p.rotateX(90)
-      p.tint(255, 100)
-      p.scale(1, 1, 1)
-      p.texture(bkg2)
-      p.plane(nebulaSize + 500, nebulaSize)
-      p.pop()
+        p.push()
+        p.translate(
+          offset * camPosX + 500,
+          offset * camPosY - 2500 * dist,
+          offset * camPosZ - 1500 * dist,
+        )
+        p.rotateX((3.14 / 6) * 5)
+        p.tint(255, 200, 200, opacity)
+        p.texture(bkg2)
+        p.plane(nebulaSize + 500, nebulaSize)
+        p.pop()
+        offset = 0
+        p.push()
+        p.translate(
+          offset * camPosX - 500,
+          offset * camPosY - 2500 * dist,
+          offset * camPosZ - 1500 * dist,
+        )
+        p.rotateY(0)
+        p.rotateX(90)
 
-      offset = 0.1
-      p.push()
-      p.translate(
-        offset * camPosX - 1000,
-        offset * camPosY - 2500 * dist,
-        offset * camPosZ - 1500 * dist,
-      )
-      p.rotateY(0)
-      p.rotateX(3.14)
-      p.tint(255, 100)
-      p.scale(-1, 1, 1)
-      p.texture(bkg2)
-      p.plane(nebulaSize + 500, nebulaSize)
-      p.pop()
+        p.tint(255, opacity)
+        p.scale(1, 1, 1)
+        p.texture(bkg2)
+        p.plane(nebulaSize + 500, nebulaSize)
+        p.pop()
+        offset = 0.1
+        p.push()
+        p.translate(
+          offset * camPosX - 1000,
+          offset * camPosY - 2500 * dist,
+          offset * camPosZ - 1500 * dist,
+        )
+        p.rotateY(0)
+        p.rotateX(3.14)
 
-      offset = 0.5
-      p.push()
-      p.translate(offset * camPosX + 500, offset * camPosY - 2500, offset * camPosZ - 1500)
-      p.rotateX(90)
-      p.fill(255)
-      p.tint(255, 200)
-      p.texture(bkg)
-      p.plane(6000)
-      p.pop()
-      offset = 0.8
-      p.push()
-      p.translate(offset * camPosX + 500, offset * camPosY - 2500, offset * camPosZ - 1500)
-      p.rotateX(90)
-      p.fill(255)
-      p.tint(255, 200)
-      p.texture(bkg)
-      p.plane(6000)
-      p.pop()
+        p.tint(255, opacity)
+        p.scale(-1, 1, 1)
+        p.texture(bkg2)
+        p.plane(nebulaSize + 500, nebulaSize)
+        p.pop()
+      }
+
+      if (PerformanceWatcher.quality > 0) {
+        offset = 0.5
+        p.push()
+        p.translate(offset * camPosX + 500, offset * camPosY - 2500, offset * camPosZ - 1500)
+        p.rotateX(90)
+        p.fill(255)
+        p.tint(255, 200)
+        p.texture(bkg)
+        p.plane(6000)
+        p.pop()
+        offset = 0.8
+        p.push()
+        p.translate(offset * camPosX + 500, offset * camPosY - 2500, offset * camPosZ - 1500)
+        p.rotateX(90)
+        p.fill(255)
+        p.tint(255, 200)
+        p.texture(bkg)
+        p.plane(6000)
+        p.pop()
+      }
     }
 
     //@ts-expect-error - drawing context not in ts
@@ -238,35 +243,24 @@ export const sketch = (p: p5) => {
       system.draw(selector)
     })
     spaceShips.forEach((spaceShip) => {
-      spaceShip.draw(p)
+      spaceShip.draw()
     })
-  }
 
-  p.keyPressed = () => {
-    if (p.key === 'q' || p.key === 'a') {
-      camPosX -= 10
-    }
-    if (p.key === 'd') {
-      camPosX += 10
-    }
-    if (p.key === 'z' || p.key === 'w') {
-      camPosY -= 10
-    }
-    if (p.key === 's') {
-      camPosY += 10
-    }
+    moveCamOnKeyPressed()
   }
 
   p.mouseWheel = (event: WheelEvent) => {
-    selectedSystemRef.value = null
-    selectedSystem = null
-    // based on deltaY.
-    if (event.deltaY > 0) {
-      //camScale *= 0.9
-      camPosY += 100
-    } else if (event.deltaY < 0) {
-      //camScale *= 1.1
-      camPosY -= 100
+    if (hasFocus) {
+      selectedSystemRef.value = null
+      selectedSystem = null
+      // based on deltaY.
+      if (event.deltaY > 0) {
+        //camScale *= 0.9
+        camPosY += 100
+      } else if (event.deltaY < 0) {
+        //camScale *= 1.1
+        camPosY -= 100
+      }
     }
   }
 
@@ -275,16 +269,20 @@ export const sketch = (p: p5) => {
   let lastMY = 0
 
   p.mousePressed = () => {
-    if (p.mouseButton.center) {
-      isMiddleDragging = true
-      lastMX = p.mouseX
-      lastMY = p.mouseY
+    if (hasFocus) {
+      if (p.mouseButton.center) {
+        isMiddleDragging = true
+        lastMX = p.mouseX
+        lastMY = p.mouseY
+      }
+      raycastClickOnElements()
     }
-    raycastClickOnElements()
   }
 
   p.mouseMoved = () => {
-    raycastClickOnElements()
+    if (hasFocus) {
+      raycastClickOnElements()
+    }
   }
 
   p.mouseReleased = () => {
@@ -311,9 +309,37 @@ export const sketch = (p: p5) => {
     }
   }
 
+  function moveCamOnKeyPressed() {
+    let moved = false
+
+    if (p.keyIsDown('q') || p.keyIsDown('a')) {
+      camPosX -= 15
+      moved = true
+    }
+    if (p.keyIsDown('d')) {
+      camPosX += 15
+      moved = true
+    }
+    if (p.keyIsDown('z') || p.keyIsDown('w')) {
+      camPosY -= 15
+      moved = true
+    }
+    if (p.keyIsDown('s')) {
+      camPosY += 15
+      moved = true
+    }
+
+    if (moved) {
+      if (selectedSystemRef.value !== null) {
+        selectedSystemRef.value = null
+        selectedSystem = null
+      }
+    }
+  }
+
   function updateCam() {
     if (selectedSystemRef) {
-      //Si le système sélectionné a changé, on recentre la caméra sur le soleil du nouveau système sélectionné
+      //if the selected system has changed, we recenter the camera on the sun of the new selected system
       if (selectedSystemRef.value != selectedSystem) {
         if (selectedSystemRef.value) {
           const speed = (0.2 * 10) / p.frameRate()
@@ -325,24 +351,25 @@ export const sketch = (p: p5) => {
         }
       }
 
-      //si le système sélectionné n'est pas encore arrivé à destination, on continue de le déplacer
+      //if the selected system has not yet reached the destination, we continue to move it
       if (
         selectedSystemRef.value &&
         selectedSystemRef.value.sun &&
-        p5.Vector.dist(
+        distSq(
           new p5.Vector(
             selectedSystemRef.value.sun.x,
             selectedSystemRef.value.sun.y + 1000,
             selectedSystemRef.value.sun.z,
           ),
           new p5.Vector(camPosX, camPosY, camPosZ),
-        ) < 10
+        ) <
+          10 ** 2
       ) {
         selectedSystem = selectedSystemRef.value
         camInMovement = false
       }
 
-      //Si le système sélectionné a changé, on recentre la caméra sur le soleil du nouveau système sélectionné
+      //If the selected system has changed, we recenter the camera on the sun of the new selected system
       if (selectedSystemRef.value && selectedSystemRef.value == selectedSystem && camInMovement) {
         const speed = (0.2 * 10) / p.frameRate()
         camPosX = p.lerp(camPosX, selectedSystemRef.value.sun!.x, speed)
@@ -351,14 +378,15 @@ export const sketch = (p: p5) => {
         if (
           selectedSystemRef.value &&
           selectedSystemRef.value.sun &&
-          p5.Vector.dist(
+          distSq(
             new p5.Vector(
               selectedSystemRef.value.sun.x,
               selectedSystemRef.value.sun.y + 1000,
               selectedSystemRef.value.sun.z,
             ),
             new p5.Vector(camPosX, camPosY, camPosZ),
-          ) < 10
+          ) <
+            10 ** 2
         ) {
           camInMovement = false
         }
@@ -366,31 +394,22 @@ export const sketch = (p: p5) => {
     }
   }
 
-  /*
-  function drawGrid() {
-    const gridSize = 1000
-    const step = 10
-
-    for (let x = 0; x <= gridSize; x += step) {
-      for (let z = 0; z <= gridSize; z += step) {
-        p.stroke(255)
-        p.line(x, z, 0, x, z + step, 0)
-        p.line(x, z, 0, x + step, z, 0)
-      }
-    }
-  }*/
+  //Optimizing performances by using squared distances
+  function distSq(a: p5.Vector, b: p5.Vector) {
+    const dx = a.x - b.x
+    const dy = a.y - b.y
+    return dx * dx + dy * dy
+  }
 
   function raycastClickOnElements() {
     let hovered: SpaceObject | null = null
     let clicked: SpaceObject | null = null
 
     const objectClicked = (obj: SpaceObject) => {
+      const screenPos = p.worldToScreen(obj.x, obj.y, 0)
       return (
-        p5.Vector.dist(p.worldToScreen(obj.x, obj.y, 0), new p5.Vector(p.mouseX, p.mouseY, 0)) <
-        p5.Vector.dist(
-          p.worldToScreen(obj.x, obj.y, 0),
-          p.worldToScreen(obj.x + obj.size, obj.y, 0),
-        )
+        distSq(screenPos, new p5.Vector(p.mouseX, p.mouseY, 0)) <
+        distSq(screenPos, p.worldToScreen(obj.x + obj.size, obj.y, 0))
       )
     }
 

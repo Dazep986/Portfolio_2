@@ -30,11 +30,6 @@ const winY = window.innerHeight
           [ {{ value.replaceAll('_', ' ').slice(0, value.indexOf('.')) }} ]
         </h2>
       </template>
-      <!--<img
-        :src="'project_images/' + props.path + value"
-        alt="Project Image"
-        class="max-w-full max-h-96 mx-auto my-4"
-      />-->
       <FullscreenableImage
         :src="'project_images/' + props.path + value"
         alt="Project Image"

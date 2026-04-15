@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import emailjs from '@emailjs/browser'
 import DraggableWindow from '@/components/DraggableWindow.vue'
-import dataLoader from '@/assets/space/dataLoader'
+import { LocalTranslator } from '@/composables/UseLocalTranslator'
 
 const props = defineProps<{
   onClose?: () => void
@@ -50,6 +50,8 @@ const sendEmail = async () => {
     loading.value = false
   }
 }
+
+const t = (s: string) => LocalTranslator.getLT(s)
 </script>
 
 <template>
@@ -57,13 +59,13 @@ const sendEmail = async () => {
     class="w-2/3 max-h-[80vh] flickAtStart"
     :onClose="props.onClose"
     id="contactWindow"
-    :display-name="dataLoader.getLT('contactbutton')"
+    :display-name="t('contactbutton')"
     center-at-start
     dockable
   >
     <template v-slot:title>
       <h2 class="doto-text text-xl text-white text-center content-center max-h-[20vh]">
-        {{ dataLoader.getLT('contactbutton') }}
+        {{ t('contactbutton') }}
       </h2>
     </template>
     <div class="p-8 overflow-y-auto space-scrollbar max-h-[60vh]">
@@ -88,13 +90,13 @@ const sendEmail = async () => {
         <textarea v-model="form.message" placeholder="Message" required />
 
         <button class="space-button h-12 w-min px-3 self-end doto-text" :disabled="loading">
-          {{ loading ? 'Envoi...' : 'Envoyer' }}
+          {{ loading ? t('sending') : t('send') }}
         </button>
 
-        <p class="doto-text" v-if="success">Message envoyé ✅</p>
-        <p class="doto-text" v-if="error">Erreur, réessaie ❌</p>
+        <p class="doto-text" v-if="success">{{ t('messagesent') }}</p>
+        <p class="doto-text" v-if="error">{{ t('errorretry') }}</p>
         <p class="doto-text" v-if="telUserItHoneyPot">
-          {{ dataLoader.getLT('honeypot') }}
+          {{ t('honeypot') }}
         </p>
       </form>
     </div>

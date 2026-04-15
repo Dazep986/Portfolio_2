@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { systemsRef, p5Ready, selectedSystemRef } from '@/stores/spaceStore'
-import dataLoader from '@/assets/space/dataLoader'
 import { useDevice, MediaQuery } from '@/composables/UseMediaQueries'
 import { useWindowZIndexStore } from '@/stores/draggableWindowsStore'
 import draggableWindowDocker from '@/components/DraggableWindowDocker.vue'
+import { LocalTranslator } from '@/composables/UseLocalTranslator'
+
+const t = (key: string) => LocalTranslator.getLT(key)
 
 const device = useDevice()
 </script>
@@ -24,16 +26,16 @@ const device = useDevice()
       >
         <h3
           class="doto-text text-xl text-white text-center content-center h-1/6"
-          :data-text="dataLoader.getLT('projectsmenutitle')"
+          :data-text="t('projectsmenutitle')"
         >
-          [ {{ dataLoader.getLT('projectsmenutitle') }} ]
+          [ {{ t('projectsmenutitle') }} ]
         </h3>
 
         <div class="flex flex-col w-full h-5/6 gap-2 p-4" v-if="p5Ready">
           <button
             v-for="(system, index) in systemsRef"
             :key="index"
-            class="doto-text text-white w-full h-full glass-effect p-6"
+            class="doto-text text-white w-full h-full glass-effect px-6 py-2"
             v-on:click="() => (selectedSystemRef = system)"
             :class="{
               selectedButton: system === selectedSystemRef,
@@ -77,12 +79,12 @@ button:hover {
   bottom: 0;
 }
 .cutout-left {
-  background: url('ui/frame_border_Left.svg') no-repeat center center;
+  background: url('/public/ui/frame_border_Left.svg') no-repeat center center;
   background-size: cover;
   right: -10px;
 }
 .cutout-right {
-  background: url('ui/frame_border_Right.svg') no-repeat center center;
+  background: url('/public/ui/frame_border_Right.svg') no-repeat center center;
   background-size: cover;
   left: -10px;
 }

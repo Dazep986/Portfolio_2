@@ -1,48 +1,47 @@
 import data from '@/assets/json/projectsData.json'
 import { System } from './solarSystem/system'
-import p5 from 'p5'
 import type { ObjectData } from '@/types/objectData'
-import translations from '@/assets/json/translations.json'
+import { LocalTranslator } from '@/composables/UseLocalTranslator'
+import { type Project } from '@/types/category'
+import type Context from './Context'
 
-type Locale = 'fr' | 'en'
-
+type ProjectTranslations = Record<string, Project>
 //load data from json and translate to locale
 
 export default class dataLoader {
-  locale: Locale = navigator.language == 'fr-FR' ? 'fr' : 'en'
+  locale = LocalTranslator.locale
 
   // Generate systems from projects data (json)
   // Looping from categories to systems and projects to planets
 
-  generateSystemsFromData(systems: System[], p: p5): System[] {
-    for (let i = 0; i < data[this.locale].categories.length; i++) {
-      const system = new System(i, p, data[this.locale].categories[i]?.name)
-      system.name = data[this.locale].categories[i]?.name || 'Error while loading category name'
+  generateSystemsFromData(systems: System[], ctx: Context): System[] {
+    const _data = data as ProjectTranslations
+    const localeData = _data[this.locale]
 
-      if (
-        data &&
-        data[this.locale].categories[i] != undefined &&
-        data[this.locale].categories[i]?.projects != undefined
-      ) {
-        for (const projData of Object.values(data[this.locale].categories[i]!.projects)) {
+    if (!localeData) return systems // TypeScript sait que localeData existe
+
+    for (let i = 0; i < localeData.categories.length; i++) {
+      const category = localeData.categories[i]
+      if (!category) continue // TS sait que category existe ensuite
+
+      const system = new System(i, ctx, category.name)
+      system.name = category.name || 'Error while loading category name'
+
+      if (category.projects) {
+        for (const projData of Object.values(category.projects)) {
           const castedData = projData as ObjectData
-          castedData.ressourcespath =
-            data[this.locale]!.categories[i]!.slug + '/' + projData.slug + '/'
+          castedData.ressourcespath = `${category.slug}/${castedData.slug}/`
           system.push(castedData)
         }
       }
-      const castedSunData = data[this.locale].categories[i] as ObjectData
-      castedSunData.ressourcespath = data[this.locale]!.categories[i]!.slug + '/'
+
+      const castedSunData = category as ObjectData
+      castedSunData.ressourcespath = `${category.slug}/`
       system.setSunData(castedSunData)
 
       systems.push(system)
     }
-    return systems
-  }
 
-  //Get localized text from translations json
-  static getLT(key: string): string {
-    const locale: Locale = navigator.language == 'fr-FR' ? 'fr' : 'en'
-    return (translations[locale] as Record<string, string>)[key] || key
+    return systems
   }
 }
