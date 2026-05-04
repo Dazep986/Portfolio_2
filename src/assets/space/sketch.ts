@@ -17,12 +17,15 @@ import convert from 'color-convert'
 import { hasFocus } from '@/composables/UseP5Canvas'
 import type Context from './Context'
 import PerformanceWatcher from './PerformanceWatcher.ts'
+import { useDevice, MediaQuery } from '@/composables/UseMediaQueries.ts'
 
 export const sketch = (p: p5) => {
   const systems: System[] = []
+  const MAX_SHIPS = 50
   let camPosX = 0
   let camPosY = 0
   let camPosZ = 0
+  const camDist = useDevice().size < MediaQuery.sm ? 500 : 1
   let selectedSystem: System | null = null
   let planetList: Planet[] = []
 
@@ -38,10 +41,17 @@ export const sketch = (p: p5) => {
   let bkg: p5.Image | undefined = undefined
   let bkg2: p5.Image | undefined = undefined
 
+  let canvas: p5.Renderer | undefined = undefined
+
   let ctx: Context
 
   p.setup = async () => {
-    p.createCanvas(innerWidth, innerHeight, p.WEBGL)
+    console.log('P5 setup called')
+    dropPreviousSetup()
+    canvas = p.createCanvas(innerWidth, innerHeight, p.WEBGL)
+    //p.pixelDensity(1)
+    canvas.id('mainCanvas')
+
     p.frameRate(30.5)
 
     cam = p.createCamera()
@@ -88,13 +98,15 @@ export const sketch = (p: p5) => {
     }
 
     for (let i = 0; i < planetList.length * 2; i++) {
-      spaceShips.push(
-        new SpaceShip(ctx, 'Avator', 150, 0, 0, 0, [
-          SpaceShipBehavior.FollowMouse,
-          SpaceShipBehavior.FreeFlight,
-          SpaceShipBehavior.GoToPlanet,
-        ]),
-      )
+      if (spaceShips.length + 1 < MAX_SHIPS) {
+        spaceShips.push(
+          new SpaceShip(ctx, 'Avator', 150, 0, 0, 0, [
+            SpaceShipBehavior.FollowMouse,
+            SpaceShipBehavior.FreeFlight,
+            SpaceShipBehavior.GoToPlanet,
+          ]),
+        )
+      }
     }
 
     spaceShips.forEach((spaceShip) => {
@@ -125,8 +137,23 @@ export const sketch = (p: p5) => {
     ready = true
   }
 
+  function dropPreviousSetup() {
+    systems.length = 0
+    camPosX = 0
+    camPosY = 0
+    camPosZ = 0
+    selectedSystem = null
+    planetList = []
+    spaceShips.length = 0
+    camInMovement = false
+    ready = false
+    bkg = undefined
+    bkg2 = undefined
+    if (canvas) canvas.remove()
+  }
+
   p.draw = () => {
-    if (!ready) return
+    if (!ready || (useDevice().size < MediaQuery.sm && selector.selectedObject != null)) return
 
     /*
     Max framerate is 30 in the sketch,
@@ -141,9 +168,10 @@ export const sketch = (p: p5) => {
     systems.forEach((system) => {
       system.tick(p.millis() / 1000)
     })
-    spaceShips.forEach((spaceShip) => {
-      spaceShip.update()
-    })
+    const spaceShipsToRender = PerformanceWatcher.quality * spaceShips.length
+    for (let i = 0; i < spaceShipsToRender; i++) {
+      spaceShips[i]?.update()
+    }
 
     cam.setPosition(
       camPosX + (p.mouseX - p.width / 2) / 50,
@@ -156,7 +184,7 @@ export const sketch = (p: p5) => {
     p.drawingContext.disable(p.drawingContext.DEPTH_TEST)
 
     const nebulaSize = 6000
-    const dist = 0.5
+    const dist = 0.1
 
     p.noStroke()
 
@@ -242,9 +270,10 @@ export const sketch = (p: p5) => {
     systems.forEach((system) => {
       system.draw(selector)
     })
-    spaceShips.forEach((spaceShip) => {
-      spaceShip.draw()
-    })
+
+    for (let i = 0; i < spaceShipsToRender; i++) {
+      spaceShips[i]?.draw()
+    }
 
     moveCamOnKeyPressed()
   }
@@ -277,6 +306,28 @@ export const sketch = (p: p5) => {
       }
       raycastClickOnElements()
     }
+  }
+
+  // @ts-expect-error touchStarted not defined in types/p5 1.7.7
+  p.touchStarted = () => {
+    console.log(p.touches)
+    if (hasFocus) {
+      isMiddleDragging = true
+      lastMX = p.mouseX
+      lastMY = p.mouseY
+      raycastClickOnElements()
+    }
+  }
+  // @ts-expect-error touchStarted not defined in types/p5 1.7.7
+  p.touchMoved = () => {
+    if (hasFocus) {
+      raycastClickOnElements()
+    }
+  }
+
+  // @ts-expect-error touchStarted not defined in types/p5 1.7.7
+  p.touchEnded = () => {
+    isMiddleDragging = false
   }
 
   p.mouseMoved = () => {
@@ -344,8 +395,8 @@ export const sketch = (p: p5) => {
         if (selectedSystemRef.value) {
           const speed = (0.2 * 10) / p.frameRate()
           camPosX = p.lerp(camPosX, selectedSystemRef.value.sun!.x, speed)
-          camPosY = p.lerp(camPosY, selectedSystemRef.value.sun!.y + 1000, speed)
-          camPosZ = p.lerp(camPosZ, selectedSystemRef.value.sun!.z, speed)
+          camPosY = p.lerp(camPosY, selectedSystemRef.value.sun!.y + 1000 + camDist, speed)
+          camPosZ = p.lerp(camPosZ, selectedSystemRef.value.sun!.z + camDist / 2, speed)
 
           camInMovement = true
         }
@@ -407,9 +458,10 @@ export const sketch = (p: p5) => {
 
     const objectClicked = (obj: SpaceObject) => {
       const screenPos = p.worldToScreen(obj.x, obj.y, 0)
+      const offset = useDevice().size < MediaQuery.sm ? 5 / 10 : 1
       return (
         distSq(screenPos, new p5.Vector(p.mouseX, p.mouseY, 0)) <
-        distSq(screenPos, p.worldToScreen(obj.x + obj.size, obj.y, 0))
+        distSq(screenPos, p.worldToScreen(obj.x + obj.size + obj.size * offset, obj.y, 0))
       )
     }
 

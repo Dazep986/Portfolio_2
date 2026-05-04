@@ -28,12 +28,12 @@ This allows flexible content rendering without hardcoding layout.
 <script setup lang="ts">
 //Local translation
 import { LocalTranslator } from '@/composables/UseLocalTranslator'
-import { type ObjectData } from '@/types/objectData'
+import { type ProjectData } from '@/types/objectData'
 import { path } from '@/composables/usePublicImagePath'
 import FullscreenableImage from '../FullscreenableImage.vue'
 
 const props = defineProps<{
-  data: ObjectData
+  data: ProjectData
   pageindex?: number
 }>()
 

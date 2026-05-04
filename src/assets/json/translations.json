@@ -9,15 +9,20 @@
     "loadingtext_07": "Modules initialisés.",
     "loadingtext_08": "Système prêt.",
 
-    "secondarytitle": "En bref",
-
-    "projectsmenutitle": "Voyager à travers les systèmes",
+    "secondarytitle": "Creative Developer (Web & Real-time 3D)",
+    "projectsmenutitle": "Systèmes planétaires",
 
     "welcomewindowtitle": "Bienvenue à bord !",
     "welcomewindowtext_01": "Bienvenue dans mon portfolio interactif !",
-    "welcomewindowtext_02": "Les differents systèmes représentent mes centres d'interêt. Cliquez sur les planètes pour découvrir mes projets.",
+    "welcomewindowtext_02": "Les differents systèmes planétaires représentent mes centres d'interêt. Cliquez sur les différentes planètes de chaque système planétaire afin de découvrir mes projets.",
     "welcomewindowtext_03": "Utilisez <img src='/ui/ZQSD_Touches.svg' style='width: 50px; height: 50px; display: inline-block; margin-left: 4px; margin-right: 4px'/> ou <img src='/ui/Mouse_click.svg' style='width: 30px; height: 50px; display: inline-block; margin-left: 4px; margin-right: 4px'/> pour naviguer dans l'espace. La molette permet également de zoomer.",
     "welcomewindowtext_04": "Enfin, utilisez le panneau de navigation à votre droite pour changer de système.",
+    "welcomewindowtext_05": "Pour une meilleure experience, il est fortement recommandé de visiter ce site sur PC",
+    "centerofinterest": "Centre d'intérêt",
+    "project": "Projet",
+    "concept": "Concept",
+    "navigation": "Navigation",
+    "warning": "Avertissement",
 
     "carouselview": "Gallerie du projet",
 
@@ -30,7 +35,12 @@
     "send": "Envoyer",
 
     "techStack": "Tech Stack",
-    "library": "Bibliothèques"
+    "library": "Bibliothèques",
+
+    "description": "Description",
+    "inthissystem": "Dans ce système planétaire",
+    "see": "Voir",
+    "additionalcontent": "Contenus additionnels"
   },
   "en": {
     "loadingtext_01": "loading...",
@@ -42,15 +52,21 @@
     "loadingtext_07": "Modules initialized.",
     "loadingtext_08": "System ready.",
 
-    "secondarytitle": "In a nutshell",
+    "secondarytitle": "Creative Developer (Web & Real-time 3D)",
 
-    "projectsmenutitle": "Travel through systems",
+    "projectsmenutitle": "Travel through planetary systems",
 
     "welcomewindowtitle": "Welcome aboard!",
     "welcomewindowtext_01": "Welcome to my interactive portfolio!",
     "welcomewindowtext_02": "The different systems represent my areas of interest. Click on the planets to discover my projects.",
     "welcomewindowtext_03": "Use <img src='/ui/ZQSD_Touches.svg' style='width: 50px; height: 50px; display: inline-block; margin-left: 4px; margin-right: 4px'/> or <img src='/ui/Mouse_click.svg' style='width: 30px; height: 50px; display: inline-block; margin-left: 4px; margin-right: 4px'/> to navigate through space. The mouse wheel also allows you to zoom.",
     "welcomewindowtext_04": "Finally, use the navigation panel on your right to switch between systems.",
+    "welcomewindowtext_05": "For a better experience, it is recommended to visit this site on a desktop computer",
+    "centerofinterest": "Center of interest",
+    "project": "Project",
+    "navigation": "Navigation",
+    "concept": "Concept",
+    "warning": "Warning",
 
     "carouselview": "Project gallery",
 
@@ -59,6 +75,11 @@
     "showcode": "Show portfolio code",
 
     "techStack": "Tech Stack",
-    "library": "Libraries"
+    "library": "Libraries",
+
+    "description": "Description",
+    "inthissystem": "In this planetary system",
+    "see": "See",
+    "additionalcontent": "Additional content"
   }
 }

@@ -6,7 +6,7 @@ Le site étant inaccessible sans javascript, voici une version compilée de tout
 
 ## CATEGORY: Interaction et UI
 
-Les planètes de ce système représentent les projets d'animation 2D/3D, incluant des courts métrages, des animations web et des effets visuels.
+Les planètes de ce système représentent mes projets d'interface WEB, incluant mes portfolio ainsi que d'autres sites que j'ai pu réaliser.
 
 ## PROJECT: Portfolio interactif
 
@@ -30,7 +30,6 @@ LIBRARIES:
 - Color-convert | https://github.com/Qix-/color-convert
 - EmailJS | https://www.npmjs.com/package/@emailjs/browser
 - Highlightjs | https://highlightjs.org/
-- Vue3 Compare Image | https://vue3-compare-image.vercel.app/
 
 MAIN CONTENT:
 
@@ -120,6 +119,7 @@ Retours techniques (contexte actuel)
 Le projet utilise aujourd’hui une stack datée (Vue 2, PHP sans framework moderne). Une refonte serait nécessaire pour une mise en production actuelle.Sur le plan sécurité, l’ancienne version ne comportait pas de protection contre les injections SQL ni de sanitation des contenus HTML dynamiques. Dans une version moderne, cela serait corrigé via librairie de sanitization type DOMPurify.La version actuelle sert uniquement de démonstration statique et ne repose plus sur son backend.
 
 LINKS:
+- https://github.com/Dazep986/OldPortfolio?tab=readme-ov-file
 - /demos/portfolio
 
 ---
@@ -140,7 +140,11 @@ STACK:
 MAIN CONTENT:
 
 Contexte
-Le "BOSS" est un projet qui faisait parti d'un partiel de 2 jours consécutif dont le but était de réaliser un site vitrine de A à Z.Le premier jour consistait en une étape de maquettage et design. Il fallait donc réflechir à la structure, l'expérience utilisateur et l'impacte visuel du site en allant à l'essentiel afin de tenir les délais. Le second jour était consacré à l'intégration du site sur le framwork Vuejs. Dans un soucis du respect du temps imparti, j'ai décidé d'uitliser bootstrap ce qui m'a permis d'optimiser le temps de création de l'interface et du design responsive.
+Le "BOSS" est un projet qui faisait parti d'un partiel de 2 jours consécutif dont le but était de réaliser un site vitrine de A à Z.
+
+Le premier jour consistait en une étape de maquettage et design. Il fallait donc réflechir à la structure, l'expérience utilisateur et l'impacte visuel du site en allant à l'essentiel afin de tenir les délais. 
+
+Le second jour était consacré à l'intégration du site sur le framwork Vuejs. Dans un soucis du respect du temps imparti, j'ai décidé d'uitliser bootstrap ce qui m'a permis d'optimiser le temps de création de l'interface et du design responsive.
 
 PAGES:
 
@@ -218,7 +222,41 @@ Cela a permis de **faciliter la gestion des statuts** et **fluidifier le suivi**
 
 PAGES:
 
-### Processus de production
+### Compositing
+Mon rôle
+Le compositing a été fait dans after effects. Je suis intervenu sur beaucoup d'aspects, nottament la lumière, les ombrages, les effets de 3d et de parallaxe, les effets de particules, les retouches de couleurs et de texture, l'integration des FXs et les mouvements de camera.
+Estive
+Rôle
+- **Animation rough, Tie-down et clean**.
+- **Compositing**
+- **Organisation et création du Leadsheet**
+- **Organisation de la structure de fichiers** et mise en place des nomenclatures
+- **Technical Director**
+Mouvement
+Compréhension du **mouvement** et de la **hiérarchie visuelle** :
+
+Dans l’animation, rien n’est laissé au hasard. La lecture du mouvement, des silhouettes et des expressions est essentielle pour la **compréhension du spectateur**. Il faut anticiper les *centres d’attention* à l’image et le *message* (conscient et inconscient) que fait passer la scène.
+
+La trame narrative, élément fondateur de la compréhension, est d’abord conçue à travers une suite d'images (**storyboard / animatique**) qui évolue le plus possible en fonction des retours tests avant de commencer la production officielle du court-métrage.
+
+Ces itérations de pré-production se retrouvent également dans le **design des personnages**, de la **nature** et du **monde** qui enrobe l’histoire.
+Organisation et structure
+Dans un tel projet, il est important de maintenir des **règles d’organisation et de structuration** lors de la réalisation.
+Des **audits réguliers**, un **tracking du temps précis** et des **assignations claires** sont nécessaires livrer le film dans les **délais**.
+
+Pour assurer la qualité des scènes, des **retours** étaient donnés par le chef de secteur désigné afin de valider ou non le passage de la scène à la prochaine étape de production. Tant que la qualité requise n’était pas atteinte, la scène faisait l’objet d’une nouvelle itération à l’étape concernée.
+
+Chaque étape de production comporte donc l’un des statuts suivants : *A faire, En cours, À valider, Retake, Définitif ou En attente*.
+Diagrame de Gantt
+Leadsheet
+Développement d’outils et scripts
+Afin de **faciliter l’organisation** et d'améliorer le **temps de production**, j’ai développé quelques outils :
+Outil d’export rapide sur Toonboom Harmony
+Cet outil permet de **sélectionner plusieurs layers** simultanément et de cliquer sur un bouton pour ajouter un **node d’export**. Le nommage se fait automatiquement ainsi que le **formatage en séquence d’images PNG**. Cet outil a permis de **gagner beaucoup de temps** sur la phase d’animation du projet.
+Outil de synchronisation des cellules sur Google Sheet
+J’ai développé cet outil pour **synchroniser les cellules** entre différentes feuilles sur Google Sheet. Il prend en compte les modifications dans les deux sens, pour les chiffres comme pour les statuts.
+Il permet également de **valider automatiquement des statuts** en fonction de plusieurs autres statuts (par exemple, si les FXs **ET** l’animation **ET** le BG sont validés, alors la scène est validée).
+Cela a permis de **faciliter la gestion des statuts** et **fluidifier le suivi**, réduisant ainsi considérablement les efforts nécessaires.
 
 LINKS:
 - https://www.youtube.com/watch?v=3RXlBouHftk&t=21s
@@ -226,16 +264,73 @@ LINKS:
 ---
 
 
-## PROJECT: Ne tire pas sur le pianiste [WIP]
+## PROJECT: Ne tirez pas sur le pianiste
 
 slug: ne-tire-pas-sur-le-pianiste
-date: unknown
+date: 2022
 
 DESCRIPTION:
-**[WIP] Page de test, en travaux ! [WIP]**
+Court-métrage hybride 2D/3D réalisé en 1 mois, basé sur un shader toon dynamique piloté par la lumière.
 
-LINKS:
-- https://www.youtube.com/watch?v=3RXlBouHftk&t=21s
+STACK:
+- Animate
+- Blender
+- Photoshop
+- Premiere Pro
+
+MAIN CONTENT:
+
+Contexte
+**Court-métrage hybride 2D/3D réalisé en un mois**, avec une approche visuelle minimaliste centrée sur la lisibilité et le contraste.
+
+Le projet devait répondre aux contraintes techniques suivantes&nbsp;:
+- 30 s
+- 1080p
+- 24 fps
+- Format de rendu : H.264
+- Style simple
+Ne tirez pas sur le pianiste
+Rôle
+- Écriture, réalisation, documentation
+- **Character design & concept art**
+- **Animation (rough, tie-down, clean)**
+- **Modélisation 3D**
+- **Montage**
+- **FX & sound design**
+
+PAGES:
+
+### Aspect Technique
+Aspect Technique
+**Pipeline hybride combinant 3D et animation 2D**, utilisant Blender pour la modélisation et Animate pour l’animation.
+
+Un shader toon réactif à la lumière permet de générer le rendu final, en contrôlant précisément les contrastes afin de guider le regard du spectateur et renforcer la lisibilité des plans.
+Shader toon personnalisé piloté par la lumière de la scène, permettant de transformer un rendu 3D en image stylisée proche de la 2D.
+La scène de saloon a été volontairement modélisée de manière simple, afin de déléguer le détail visuel au shader et à l’éclairage, et ainsi garder un contrôle global sur l’ambiance et la lisibilité.
+Les personnages sont importés sous forme de séquences d’images projetées sur des plans 2D, eux-mêmes liés à des caméras spécifiques à chaque plan.
+
+Cette approche permet d’intégrer naturellement la 2D dans un environnement 3D, tout en exploitant les ombres et la lumière pour renforcer la cohérence visuelle et offrir une grande flexibilité de rendu.
+
+### Aspect Graphique
+Aspect Graphique
+**Direction artistique minimaliste basée sur la lisibilité et les contrastes**.
+
+Le projet a débuté par une phase de pré-production centrée sur la définition d’un langage visuel clair et efficace.
+
+Le temps de production limité a orienté le style vers une approche épurée, avec une palette restreinte proche du monochrome.
+Silhouettes.jpg
+Silhouettes des personnages
+Volumes.jpg
+Volumes des personnages
+Décors
+Le décor a été conçu en 3D dans Blender afin de faciliter la mise en scène et les mouvements de caméra.
+
+Les animations 2D ont ensuite été intégrées dans cet environnement via un shader toon, assurant une cohérence visuelle entre personnages et décors.
+
+L’ensemble repose sur un travail de contrastes forts et une palette limitée à deux couleurs, renforçant la lisibilité et l’impact visuel.
+Shot_11.jpg
+DSTP_02.jpg
+DSTP_05.jpg
 
 ---
 
@@ -321,12 +416,8 @@ Ce que j’ai appris sur ce projet
 - Animations (via state machine) du chat dans Unity avec support pour les accessoirs
 - Interaction avec les objets via collider
 
-PAGES:
-
-### Systeme de traduction
-
 LINKS:
-- https://drive.google.com/
+- https://drive.google.com/uc?export=download&id=1ZxeIExCVDwRZEKR9nfur3-XmxaCwcDiT
 
 ---
 
@@ -334,7 +425,7 @@ LINKS:
 ## PROJECT: Karna
 
 slug: karna
-date: 2018-2019
+date: 2019
 
 DESCRIPTION:
 Développement d’un moteur de jeu 2D en C++ avec gestion des collisions, de la physique et du rendu via SFML. Editeur de niveau intégré.
@@ -387,10 +478,8 @@ Gestion complète des niveaux, entités et paramètres via des fichiers structur
 Architecture
 Organisation reposant sur un fichier central et des fichiers dédiés aux mondes, avec un format extensible permettant de supporter de nouveaux comportements et des mécaniques dynamiques.
 
-### Problématique et rétrospectives
-
 LINKS:
-- https://drive.google.com/
+- https://drive.google.com/uc?export=download&id=1k4c-RoiC_IftULGHUA6Wr7nw0EXrHzAy
 
 ---
 
@@ -440,11 +529,61 @@ Cutter.gif
 Sécateur
 
 LINKS:
-- 
+- /demos/plants
 
 ---
 
 
 ## CATEGORY: À propos de moi
 
-Les planètes de ce système représentent les projets
+Les planètes de ce système planétaire vous en disent un peu plus à propos de moi
+
+## PROJECT: À propos de moi
+
+slug: aboutme
+date: 2026
+
+DESCRIPTION:
+Plus d'informations sur mon parcours et mes compétences.
+
+STACK:
+- Vue 3
+- Unity
+- Blender
+- Toonboom Harmony
+- Storyboard pro
+- Photoshop
+- After Effect
+- Premiere Pro
+- Substance Painter
+- Animate
+- P5.js
+- Google sheets
+
+MAIN CONTENT:
+
+À propos de moi
+Hello ! Je m’appelle Allan, développeur junior passionné par la programmation, les systèmes de jeux et l’animation ! 
+
+Toujours à la recherche de nouvelles idées et de nouvelles technos à apprendre, j’aime créer des systèmes interactifs en explorant des approches expérimentales tout en m’appuyant sur les standards de l’industrie.
+
+Issu d’un parcours mêlant développement et animation (DUT MMI puis bachelor 2D/3D),
+J’ai pendant ces années réalisé beaucoup de projets, avec des workflows intenses et structurés. 
+
+Je me suis notamment occupé de l’organisation technique de mon équipe ainsi que de la structuration sur plusieurs de ces projets.
+J’ai dernièrement participé à une introduction en animation 2D/3D (animation, compositing, 3D, FXs et rigging ) pour un documentaire visant à être diffusé par le groupe Canal+. 
+
+Aujourd’hui, je souhaite rejoindre une équipe pour contribuer à des productions mêlant technique et créativité.
+En bref
+Développeur interactif spécialisé en expériences temps réel (web / Unity), combinant programmation, animation et création d’outils.
+Ce que je sais faire concrètement :
+-Interactive web (Vue / WebGL / p5)
+- Unity (physique, comportement, UI overlay)
+- Pipeline 2D/3D (Blender → moteur)
+- Tools / scripting / automation
+- Data-driven systems
+
+LINKS:
+- /download/CV_Allan_Pinot_2026.pdf
+
+---

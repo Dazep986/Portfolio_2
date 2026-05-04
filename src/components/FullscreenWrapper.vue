@@ -56,8 +56,8 @@ function openFullscreen() {
                 onClick: close,
                 style: {
                   position: 'absolute',
-                  top: '2rem',
-                  right: '2rem',
+                  top: '1rem',
+                  right: '1rem',
                   fontSize: '2rem',
                   color: '#fff',
                   background: 'rgba(0,0,0,0.5)',

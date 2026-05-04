@@ -1,11 +1,10 @@
 import data from '@/assets/json/projectsData.json'
 import { System } from './solarSystem/system'
-import type { ObjectData } from '@/types/objectData'
+import type { ObjectData, ProjectData, CategoryData } from '@/types/objectData'
 import { LocalTranslator } from '@/composables/UseLocalTranslator'
-import { type Project } from '@/types/category'
 import type Context from './Context'
 
-type ProjectTranslations = Record<string, Project>
+type ProjectTranslations = Record<string, { categories: CategoryData[] }>
 //load data from json and translate to locale
 
 export default class dataLoader {
@@ -15,7 +14,7 @@ export default class dataLoader {
   // Looping from categories to systems and projects to planets
 
   generateSystemsFromData(systems: System[], ctx: Context): System[] {
-    const _data = data as ProjectTranslations
+    const _data = enrichData(data as unknown as RawData) as ProjectTranslations
     const localeData = _data[this.locale]
 
     if (!localeData) return systems // TypeScript sait que localeData existe
@@ -35,7 +34,7 @@ export default class dataLoader {
         }
       }
 
-      const castedSunData = category as ObjectData
+      const castedSunData = category as CategoryData
       castedSunData.ressourcespath = `${category.slug}/`
       system.setSunData(castedSunData)
 
@@ -44,4 +43,35 @@ export default class dataLoader {
 
     return systems
   }
+}
+
+type RawProject = Omit<ProjectData, 'type'>
+
+type RawCategory = Omit<CategoryData, 'type' | 'projects'> & {
+  projects: RawProject[]
+}
+
+type RawData = {
+  [lang: string]: {
+    categories: RawCategory[]
+  }
+}
+
+function enrichData(data: RawData): Record<string, { categories: CategoryData[] }> {
+  const result: Record<string, { categories: CategoryData[] }> = {}
+
+  for (const lang in data) {
+    result[lang] = {
+      categories: data[lang]!.categories.map((cat) => ({
+        ...cat,
+        type: 'CategoryData',
+        projects: cat.projects.map((proj) => ({
+          ...proj,
+          type: 'ProjectData',
+        })),
+      })),
+    }
+  }
+
+  return result
 }

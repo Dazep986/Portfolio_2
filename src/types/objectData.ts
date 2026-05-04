@@ -1,31 +1,39 @@
-export type ObjectData = {
+export type ObjectDataBase = {
+  type: string
   slug: string
   name: string
-  date?: string
   description: string
+  ressourcespath?: string
+}
+
+export type ProjectData = ObjectDataBase & {
+  type: 'ProjectData'
+  date?: string
   images?: string[]
   carousel?: string[]
   displaytext?: string
   tags?: string[]
   thumbnails?: string[]
   pages?: [{ slug: string; title: string; content: string }]
-  techstack?: [
-    {
-      thumbnail: string
-      name: string
-      url: string
-    },
-  ]
-  libraries?: [
-    {
-      thumbnail: string
-      name: string
-      url: string
-    },
-  ]
+  techstack?: Tech[]
+  libraries?: Tech[]
+
   endlinks?: {
     thumbnail: string
     url: string
+    isDownload?: boolean
   }[]
-  ressourcespath?: string
 }
+
+export type CategoryData = ObjectDataBase & {
+  type: 'CategoryData'
+  projects: ProjectData[]
+}
+
+export type Tech = {
+  thumbnail: string
+  name: string
+  url?: string
+}
+
+export type ObjectData = ProjectData | CategoryData

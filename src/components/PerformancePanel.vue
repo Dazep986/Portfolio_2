@@ -45,7 +45,7 @@ import PerformanceWatcher from '@/assets/space/PerformanceWatcher.ts'
         </div>
       </div>
       <div class="flex flex-col gap-2 items-center">
-        <div class="justify-self-center doto-text">
+        <div class="justify-self-center doto-text min-w-12">
           {{ Math.round(PerformanceWatcher.quality * 100) }}%
           <span
             v-if="Math.round(PerformanceWatcher.quality * 100) < 50"
@@ -54,7 +54,7 @@ import PerformanceWatcher from '@/assets/space/PerformanceWatcher.ts'
             ⚠
           </span>
         </div>
-        <div class="justify-self-center doto-text">
+        <div class="justify-self-center doto-text min-w-12">
           {{ Math.floor(PerformanceWatcher.frameRate) }}
           <span
             v-if="
@@ -70,7 +70,7 @@ import PerformanceWatcher from '@/assets/space/PerformanceWatcher.ts'
     </div>
 
     <div
-      class="text-white doto-text flex gap-2 mt-2 text-center mx-auto w-max"
+      class="text-white doto-text flex gap-2 mt-4 text-center mx-auto w-max"
       v-if="PerformanceWatcher.isUpdating"
     >
       <div

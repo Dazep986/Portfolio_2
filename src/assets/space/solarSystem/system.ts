@@ -2,12 +2,13 @@ import p5 from 'p5'
 import { Planet } from './planet'
 import { Sun } from './sun'
 import type { Selector } from './selector'
-import type { ObjectData } from '@/types/objectData'
+import type { ObjectData, CategoryData } from '@/types/objectData'
 import { Tag } from './tag'
 import { Poline, positionFunctions } from 'poline'
 import { StarCloud } from './starCloud'
 import convert from 'color-convert'
 import type Context from '../Context'
+import { useDevice, MediaQuery } from '@/composables/UseMediaQueries'
 
 export class System {
   planets?: Planet[] = []
@@ -21,6 +22,7 @@ export class System {
 
   private p: p5
   private ctx: Context
+  private deviceInfos = useDevice()
 
   constructor(index: number = 0, ctx: Context, name: string = 'Sun') {
     this.p = ctx.p
@@ -72,17 +74,20 @@ export class System {
       }
     }
 
+    const boostSize = this.deviceInfos.size < MediaQuery.sm ? 5 : 0
     this.planets?.forEach((planet) => {
       if (selector.selectedObject == planet || selector.preselectedObject == planet) {
         planet.draw(5, true)
       } else {
-        planet.draw()
+        planet.draw(boostSize)
       }
     })
 
     this.tag?.draw()
 
     this.starCloud?.draw()
+
+    this.showTuto()
   }
 
   //generate a basic system around the sun
@@ -125,7 +130,7 @@ export class System {
   }
 
   //Set the sun data
-  setSunData(data?: ObjectData) {
+  setSunData(data?: CategoryData) {
     if (data && this.sun) this.sun.data = data
   }
 
@@ -199,4 +204,7 @@ export class System {
 
     return `#${convert.hsl.hex(hsl)}`
   }
+
+  setupTuto() {}
+  showTuto() {}
 }

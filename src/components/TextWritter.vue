@@ -120,7 +120,7 @@ function startCursorBlink(textToShow: string) {
   clearInterval(cursorInterval)
 
   cursorInterval = setInterval(() => {
-    code.value = textToShow + (showCursor ? '▮' : '⠀')
+    code.value = textToShow + (showCursor ? '▮' : '<span style="color: transparent;">▮</span>')
     showCursor = !showCursor
   }, 500)
 }

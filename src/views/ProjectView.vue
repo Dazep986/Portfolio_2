@@ -4,57 +4,63 @@ import DraggableWindow from '@/components/DraggableWindow.vue'
 import type { SpaceObject } from '@/assets/space/solarSystem/spaceObject'
 import FullscreenableImage from '@/components/FullscreenableImage.vue'
 import StackComponent from '@/components/StackComponent.vue'
+import { useDevice, MediaQuery } from '@/composables/UseMediaQueries'
+import ProjectEndLink from '../components/ProjectEndLink.vue'
+import DraggableWindowDocker from '@/components/DraggableWindowDocker.vue'
 
 import resolveProjectComponent from '@/composables/useProjectLayoutResolver'
 
 //path to public images
 import { path } from '@/composables/usePublicImagePath'
 import { LocalTranslator } from '@/composables/UseLocalTranslator'
-import ProjectEndLink from '../components/ProjectEndLink.vue'
+import { Sun } from '@/assets/space/solarSystem/sun'
+import { type ProjectData } from '@/types/objectData'
 
 const props = defineProps<{
-  selectedObject: SpaceObject | null
+  selectedObject: SpaceObject
+  data: ProjectData
 }>()
 
 const t = (key: string) => LocalTranslator.getLT(key)
+const device = useDevice()
 </script>
 
 <template>
   <DraggableWindow
-    class="w-2/3 max-h-[80vh] flickAtStart"
+    class="w-2/3 max-h-[80vh] h-[600px] window flickAtStart"
+    :class="{ sm: device.size < MediaQuery.sm, md: device.size < MediaQuery.md }"
     :onClose="selectorDeselect"
-    :id="props.selectedObject?.data?.slug || ''"
-    :display-name="props.selectedObject?.name"
-    v-if="props.selectedObject != null"
-    center-at-start
-    dockable
-    dissmissable
+    :id="data.slug"
+    :display-name="props.selectedObject.name"
+    v-if="props.selectedObject != null && !(props.selectedObject instanceof Sun)"
+    :center-at-start="device.size > MediaQuery.sm"
+    :dockable="device.size > MediaQuery.sm"
+    fullscreenOnMobile
+    :dissmissable="device.size > MediaQuery.sm && false"
+    :fixed="device.size < MediaQuery.sm"
   >
     <template v-slot:title>
       <h2 class="doto-text text-xl text-white text-center content-center max-h-[20vh]">
-        {{ props.selectedObject?.name }}
+        {{ props.selectedObject.name }}
       </h2>
     </template>
-    <div class="overflow-y-auto space-scrollbar max-h-[60vh]">
+    <div class="view">
       <div class="content p-5">
         <div
           v-if="
-            (props.selectedObject?.data?.techstack &&
-              props.selectedObject?.data?.techstack.length > 0) ||
-            (props.selectedObject?.data?.thumbnails &&
-              props.selectedObject?.data?.thumbnails.length > 0) ||
-            (props.selectedObject?.data?.libraries &&
-              props.selectedObject?.data?.libraries.length > 0)
+            (props.data.techstack && props.data.techstack.length > 0) ||
+            (props.data.thumbnails && props.data.thumbnails.length > 0) ||
+            (props.data.libraries && props.data.libraries.length > 0)
           "
-          class="flex flex-col items-center flex-[1] min-w-0"
+          class="flex flex-col items-center flex-[1] min-w-0 min-height-0"
         >
-          <div class="self-start" v-if="props.selectedObject?.data">
+          <div class="self-start" v-if="props.selectedObject.data">
             <h2 class="title">{{ props.selectedObject.name }}</h2>
-            <span class="block">{{ props.selectedObject.data.date }}</span>
+            <span class="block">{{ props.data.date }}</span>
           </div>
 
           <FullscreenableImage
-            v-for="(thumbnail, index) in props.selectedObject?.data?.thumbnails"
+            v-for="(thumbnail, index) in props.data.thumbnails"
             :key="index"
             :src="path() + thumbnail"
             :alt="'Portfolio thumnail' + thumbnail"
@@ -63,46 +69,56 @@ const t = (key: string) => LocalTranslator.getLT(key)
 
           <div class="tech-stack self-start funnel-text w-full">
             <StackComponent
-              v-if="props.selectedObject?.data?.techstack"
+              v-if="props.data.techstack"
               :title="t('techStack')"
-              :elements="props.selectedObject?.data?.techstack"
+              :elements="props.data.techstack"
             />
 
             <StackComponent
-              v-if="props.selectedObject?.data?.libraries"
+              v-if="props.data.libraries"
               :title="t('library')"
-              :elements="props.selectedObject?.data?.libraries"
+              :elements="props.data.libraries"
             />
           </div>
         </div>
 
-        <div class="flex-[5] min-w-0">
+        <div class="flex-[5] min-w-0 min-height-0">
           <component
             v-if="
-              props.selectedObject?.data?.displaytext &&
-              props.selectedObject?.data?.displaytext[0] == '@' &&
-              resolveProjectComponent(props.selectedObject?.data?.displaytext.slice(1))
+              typeof props.data.displaytext === 'string' &&
+              props.data.displaytext[0] == '@' &&
+              resolveProjectComponent(props.data.displaytext.slice(1))
             "
-            :is="resolveProjectComponent(props.selectedObject?.data?.displaytext.slice(1))"
+            :is="resolveProjectComponent(props.data.displaytext.slice(1))"
             :data="props.selectedObject.data"
           ></component>
           <span
             v-else
-            v-html="props.selectedObject?.data?.displaytext"
+            v-html="props.data.displaytext"
             class="funnel-text text-white flickAtStart-2"
           >
           </span>
         </div>
       </div>
     </div>
-    <div class="border-t-2 p-2 flex justify-end" v-if="props.selectedObject?.data?.endlinks">
-      <ProjectEndLink
-        v-for="(link, index) in props.selectedObject?.data?.endlinks"
-        :key="index"
-        :url="link.url"
-        :thumbnail="link.thumbnail"
-      />
-    </div>
+    <template v-slot:footer>
+      <div class="flex flex-col">
+        <div
+          class="border-t-2 p-1 h-full items-center my-auto flex justify-end"
+          v-if="props.data.endlinks"
+        >
+          <ProjectEndLink
+            class="min-width: 0"
+            v-for="(link, index) in props.data.endlinks"
+            :key="index"
+            :url="link.url"
+            :thumbnail="link.thumbnail"
+            :isDownload="link.isDownload"
+          />
+        </div>
+        <DraggableWindowDocker v-if="device.size < MediaQuery.sm"></DraggableWindowDocker>
+      </div>
+    </template>
   </DraggableWindow>
 </template>
 
@@ -126,4 +142,36 @@ const t = (key: string) => LocalTranslator.getLT(key)
   gap: 3rem;
   margin-top: 1rem;
 }
+
+.sm h2 {
+  height: unset;
+  max-height: unset;
+}
+.md .content {
+  flex-direction: column;
+  align-items: center;
+}
+
+/*
+.sm {
+  width: 100%;
+  height: 100vh;
+  max-height: unset;
+  background-color: black;
+}
+.sm .view {
+  height: 80vh;
+  max-height: unset;
+}
+.sm .footer {
+  height: 15vh;
+  padding: 0;
+  align-items: center;
+}
+.sm .content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}*/
 </style>

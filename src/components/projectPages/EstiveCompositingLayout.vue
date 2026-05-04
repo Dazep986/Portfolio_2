@@ -28,15 +28,15 @@ const t = (key: string) => LocalTranslator.getLT(key, props.data.slug, 'composit
 
       <FullscreenWrapper>
         <VideoCompare
-          :left-src="path() + 'AUT_CP_SC006_V01_COMP.mp4'"
-          :right-src="path() + 'AUT_CP_SC006_V01_NOCOMP.mp4'"
+          :left-src="path() + 'AUT_CP_SC006_V01_NOCOMP.mp4'"
+          :right-src="path() + 'AUT_CP_SC006_V01_COMP.mp4'"
         />
       </FullscreenWrapper>
       <FullscreenableImage :src="path() + 'Estive_SC006_3D.png'" />
       <FullscreenWrapper>
         <VideoCompare
-          :left-src="path() + 'AUT_CP_032_COMP.mp4'"
-          :right-src="path() + 'AUT_CP_032_NOCOMP.mp4'"
+          :left-src="path() + 'AUT_CP_032_NOCOMP.mp4'"
+          :right-src="path() + 'AUT_CP_032_COMP.mp4'"
         />
       </FullscreenWrapper>
 

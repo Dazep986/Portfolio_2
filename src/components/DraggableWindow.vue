@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount, computed, watch } from 'vue'
 import { useWindowZIndexStore } from '@/stores/draggableWindowsStore'
+import { useDevice, MediaQuery } from '@/composables/UseMediaQueries'
+const device = useDevice()
 
 const props = defineProps<{
   id: string
@@ -13,6 +15,7 @@ const props = defineProps<{
   initX?: number
   initY?: number
   centerAtStart?: boolean
+  fullscreenOnMobile?: boolean
 }>()
 
 const windowStore = useWindowZIndexStore()
@@ -135,11 +138,13 @@ onMounted(() => {
         toDrag.value.style.left = `50%`
       }
     } else {
-      if (props.initX != null && props.initX != undefined) {
-        toDrag.value.style.left = `${props.initX}px`
-      }
-      if (props.initY != null && props.initY != undefined) {
-        toDrag.value.style.top = `${props.initY}px`
+      if (!(props.fullscreenOnMobile && device.size < MediaQuery.sm)) {
+        if (props.initX) {
+          toDrag.value.style.left = `${props.initX}px`
+        }
+        if (props.initY) {
+          toDrag.value.style.top = `${props.initY}px`
+        }
       }
     }
   }
@@ -169,8 +174,12 @@ function focus() {
 
 <template>
   <div
-    class="draggable-window glass-effect"
-    :class="{ Docked: useWindowZIndexStore().windows[props.id]?.docked }"
+    class="draggable-window glass-effect flex flex-col"
+    :class="{
+      docked: useWindowZIndexStore().windows[props.id]?.docked,
+      mobile: device.size < MediaQuery.sm && props.fullscreenOnMobile,
+      minifiedwindow: minify,
+    }"
     ref="toDrag"
     @touchstart="
       (e) => {
@@ -185,7 +194,7 @@ function focus() {
     :style="{ zIndex: zIndex }"
   >
     <div
-      class="Header"
+      class="Header h-[10%]"
       ref="handle"
       @touchstart="
         (e) => {
@@ -199,49 +208,56 @@ function focus() {
       "
     >
       <div class="Header-title"><slot name="title" /></div>
-      <div class="Header-actions">
-        <button
-          class="Header-action"
-          v-if="dockable"
-          @click="
-            () => {
-              useWindowZIndexStore().toggleDocked(props.id)
-            }
-          "
-        >
-          {{
-            useWindowZIndexStore().windows[props.id]?.docked
-              ? 'Je ne devrais pas être là'
-              : 'Docker'
-          }}
-        </button>
-        <button
-          class="Header-action"
-          @click="
-            () => {
-              minify = !minify
-              correctPosition()
-            }
-          "
-          v-if="dissmissable"
-        >
-          {{ minify ? '🗔' : '―' }}
-        </button>
-        <button
-          v-if="props.onClose"
-          class="Header-action"
-          @click="
-            () => {
-              if (props.onClose) props.onClose()
-            }
-          "
-        >
-          ✕
-        </button>
+      <div class="">
+        <div class="flex flex-row items-center">
+          <button
+            class="Header-action"
+            v-if="dockable"
+            @click="
+              () => {
+                useWindowZIndexStore().toggleDocked(props.id)
+              }
+            "
+          >
+            <img
+              v-if="device.size > MediaQuery.sm"
+              class="w-7 self-center"
+              src="/public/ui/dock_button.svg"
+              alt=""
+            />
+            <span v-else>✕</span>
+          </button>
+          <button
+            class="Header-action"
+            @click="
+              () => {
+                minify = !minify
+                correctPosition()
+              }
+            "
+            v-if="dissmissable"
+          >
+            {{ minify ? '🗔' : '―' }}
+          </button>
+          <button
+            v-if="props.onClose"
+            class="Header-action"
+            @click="
+              () => {
+                if (props.onClose) props.onClose()
+              }
+            "
+          >
+            ✕
+          </button>
+        </div>
       </div>
     </div>
-    <div class="Box h-full" :class="{ Minimify: minify }">
+    <div v-if="!minify" class="box flex-1 min-h-0 overflow-y-auto space-scrollbar">
       <slot></slot>
+    </div>
+    <div v-if="$slots.footer && !minify" class="shrink-0">
+      <slot name="footer" />
     </div>
   </div>
 </template>
@@ -269,24 +285,28 @@ function focus() {
   box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.8);
 }
 
-.Box {
+.minifiedwindow {
+  height: min-content !important;
+}
+
+.box {
   min-width: 300px;
   min-height: 200px;
   transition: all 1s ease;
-  overflow: hidden;
-}
-
-.Minimify {
-  height: 0px;
-  min-height: 0px;
-  transition: all 0.1s ease;
 }
 
 .Header-action {
   margin: 0 0.4rem;
 }
 
-.Docked {
+.docked {
   display: none;
+}
+
+.mobile {
+  width: 100%;
+  height: 100dvh;
+  max-height: unset;
+  background-color: black;
 }
 </style>

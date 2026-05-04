@@ -17,7 +17,10 @@ const restoreWindow = (windowId: string) => {
 </script>
 
 <template>
-  <div class="window-dock glass-effect" v-if="dockedWindows.length > 0">
+  <div
+    class="window-dock glass-effect overflow-auto space-scrollbar"
+    v-if="dockedWindows.length > 0"
+  >
     <!--<h3 class="doto-text text-lg text-white text-center block border-b-2 w-full pb-[30px]">
       [ Docker ]
     </h3>-->
@@ -46,7 +49,6 @@ const restoreWindow = (windowId: string) => {
   /*border-color: white;
   background-color: black;
   border-width: 2px;*/
-  overflow-y: scroll;
 }
 
 .dock-button {

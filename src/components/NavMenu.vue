@@ -17,7 +17,7 @@ const device = useDevice()
       <div v-if="device.size > MediaQuery.xs" class="frame-cutout cutout-left"></div>
       <draggableWindowDocker
         v-if="device.size <= MediaQuery.xs"
-        class="space-scrollbar"
+        class="space-scrollbar draggableWindowDocker"
       ></draggableWindowDocker>
       <div
         v-if="!useWindowZIndexStore().isAnyWindowDocked || device.size > MediaQuery.xs"
@@ -25,13 +25,13 @@ const device = useDevice()
         class="w-72 p-4 glass-effect relative"
       >
         <h3
-          class="doto-text text-xl text-white text-center content-center h-1/6"
+          class="doto-text text-xl mb-3 text-white text-center content-center h-1/6"
           :data-text="t('projectsmenutitle')"
         >
-          [ {{ t('projectsmenutitle') }} ]
+          {{ t('projectsmenutitle') }}
         </h3>
 
-        <div class="flex flex-col w-full h-5/6 gap-2 p-4" v-if="p5Ready">
+        <div class="menu-buttons space-scrollbar" v-if="p5Ready">
           <button
             v-for="(system, index) in systemsRef"
             :key="index"
@@ -88,6 +88,14 @@ button:hover {
   background-size: cover;
   left: -10px;
 }
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  height: 83.333333%;
+  padding: 4px;
+}
 
 .mobile {
   display: absolute;
@@ -96,10 +104,28 @@ button:hover {
   bottom: 0;
 }
 .mobile > #menu {
-  overflow-y: auto;
   width: 100%;
 }
 .mobile > #menu > div > button {
   padding: 0.5rem;
+}
+.mobile .menu-buttons {
+  flex-direction: row;
+  overflow: auto;
+  padding-bottom: 1rem;
+}
+.mobile .menu-buttons button {
+  flex-shrink: 0;
+  width: fit-content;
+  height: auto;
+}
+.mobile h3 {
+  font-size: 1rem /* 20px */;
+  line-height: 1.5rem /* 28px */;
+  margin-bottom: 1rem;
+}
+.mobile .draggableWindowDocker {
+  height: 15vh;
+  max-height: unset;
 }
 </style>

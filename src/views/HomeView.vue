@@ -20,6 +20,7 @@ import ProjectView from '@/views/ProjectView.vue'
 import NavMenu from '@/components/NavMenu.vue'
 import ProjectsPagesViewer from '@/components/ProjectsPagesViewer.vue'
 import PerformancePanel from '../components/PerformancePanel.vue'
+import SunView from './SunView.vue'
 
 const device = useDevice()
 
@@ -44,8 +45,8 @@ watch(selectorUpdated, () => {
   preselectedObject.value = selector.preselectedObject
 })
 
-useP5Canvas(canvasContainer, sketch)
 //useP5Canvas(canvasContainer2, sketch2)
+useP5Canvas(canvasContainer, sketch)
 
 onMounted(() => {
   // Crée une instance p5 et l’attache au conteneur
@@ -61,7 +62,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <main class="relative z-0 overflow-hidden h-full">
+  <main
+    class="relative z-0 overflow-hidden h-full"
+    :class="{ mobile: device.size < MediaQuery.sm }"
+  >
     <div class="fixed block h-full w-full pointer-events-none left-0 right-0 top-0">
       <div class="grid-render w-full h-full fixed -z-10 flickAtStart-2"></div>
       <div class="grid-better w-full h-full fixed -z-10 flickAtStart-2"></div>
@@ -74,23 +78,20 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="grid grid-cols-12 grid-rows-12 fixed left-0 top-0 w-full h-full">
-      <div
-        class="col-start-11 col-end-13 row-start-1 row-end-3 p-5 mr-10 mt-10 justify-end items-end"
-      >
+      <div class="fixed top-20 right-20" v-if="device.size > MediaQuery.sm">
+        <PerformancePanel> </PerformancePanel>
         <TextWritter
-          v-if="device.size > MediaQuery.sm"
-          datatext="C://SYSTEMS_FILES/IO/</br>/PORTFOLIO.EXE</br>///PROTOCOL CHECKED</br>--ACCESS GRANTED--"
+          datatext="C://SYSTEMS_FILES/IO/</br>/PORTFOLIO.EXE</br>///QUALITY PROFILED</br>--OPTIMIZED REDERING--"
           :showCursor="true"
           :timedelay="1"
           :speed="50"
-          class="text-left text-white font-bold text-sm mb-2"
+          class="text-left text-white font-bold text-sm mb-2 mx-auto"
         ></TextWritter>
-        <PerformancePanel> </PerformancePanel>
       </div>
 
       <NavMenu />
 
-      <div class="fixed bottom-16 left-16 flex">
+      <div class="fixed bottom-16 left-16 flex" v-if="device.size > MediaQuery.sm">
         <button
           class="contact-button min-w-[150px] min-h-[50px] text-lg doto-text uppercase"
           :class="{ calltoaction: isActiveGlitch }"
@@ -127,23 +128,13 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </div>
-    <div class="fixed top-0 left-0 bg-black w-1/4 h-1/4 blur-3xl"></div>
+    <div class="fixed top-0 left-0 bg-black w-2/6 h-1/4 blur-3xl"></div>
     <div
       class="flex flex-col pl-[5%] pt-[5vh] z-3 absolute"
       :class="{ mobiletitleblock: device.size < MediaQuery.sm }"
     >
       <h1
-        v-if="device.size > MediaQuery.sm"
-        class="title"
-        :class="{ glitch: isActiveGlitch }"
-        data-text="Allan Pinot"
-        ref="name"
-      >
-        Allan Pinot
-      </h1>
-      <h1
-        v-else
-        class="title"
+        class="title m-auto md:m-0 w-max md:w-max"
         :class="{ glitch: isActiveGlitch, mobile: device.size < MediaQuery.sm }"
         data-text="Allan Pinot"
         ref="name"
@@ -151,7 +142,7 @@ onBeforeUnmount(() => {
         Allan Pinot
       </h1>
       <span
-        class="doto-text text-xl text-white"
+        class="doto-text md:text-xl text-white"
         :class="{ dotoglitch: isActiveGlitch }"
         :data-text="LocalTranslator.getLT('secondarytitle')"
         >[ {{ LocalTranslator.getLT('secondarytitle') }} ]</span
@@ -160,21 +151,28 @@ onBeforeUnmount(() => {
 
     <!-- Image draggable windows -->
     <DraggableImageGallery
-      v-if="selectedObject != null"
-      :images="selectedObject?.data?.images || []"
-      :path="selectedObject?.data?.ressourcespath || ''"
-      class="flickAtStart"
+      v-if="selectedObject != null && selectedObject.data?.type === 'ProjectData'"
+      :images="selectedObject.data.images || []"
+      :path="selectedObject.data.ressourcespath || ''"
+      class="flickAtStart draggable-image-gallery"
       dissmissable
     ></DraggableImageGallery>
 
     <DraggableWindow
       id="carousel"
-      v-if="selectedObject?.data?.carousel && selectedObject?.data?.carousel.length > 0"
+      v-if="
+        selectedObject?.data?.type === 'ProjectData' &&
+        selectedObject.data.carousel &&
+        selectedObject.data.ressourcespath &&
+        selectedObject.data.carousel.length > 0
+      "
       :display-name="LocalTranslator.getLT('carouselview')"
       class="flickAtStart-3"
       docked
-      dissmissable
+      :fixed="device.size < MediaQuery.sm"
+      :dissmissable="device.size > MediaQuery.sm"
       dockable
+      fullscreenOnMobile
     >
       <template v-slot:title
         ><h2 class="doto-text text-xl text-white text-center content-center h-1/6">
@@ -184,24 +182,35 @@ onBeforeUnmount(() => {
       <div class="p-5">
         <ImageCarousel
           :images="selectedObject.data.carousel"
-          :path="selectedObject.data.ressourcespath || ''"
+          :path="selectedObject.data.ressourcespath"
         >
         </ImageCarousel>
       </div>
     </DraggableWindow>
 
-    <ProjectView :selectedObject="selectedObject" v-if="selectedObject"></ProjectView>
-    <ProjectsPagesViewer v-if="selectedObject?.data" :data="selectedObject?.data" />
+    <ProjectView
+      :selectedObject="selectedObject"
+      :data="selectedObject.data"
+      v-if="selectedObject?.data?.type === 'ProjectData'"
+    ></ProjectView>
+    <SunView
+      :selectedObject="selectedObject"
+      :data="selectedObject.data"
+      v-if="selectedObject?.data?.type === 'CategoryData'"
+    ></SunView>
+    <ProjectsPagesViewer
+      v-if="selectedObject?.data?.type === 'ProjectData'"
+      :data="selectedObject.data"
+    />
 
     <DraggableWindow
       v-if="showInfoModal"
-      class="flickAtStart"
+      class="flickAtStart menu"
       style="min-width: 200px; max-width: 800px"
       :onClose="() => (showInfoModal = false)"
       :display-name="LocalTranslator.getLT('welcomewindowtitle')"
-      id="menu"
       center-at-start
-      :fixed="device.size < MediaQuery.sm"
+      id="menu"
     >
       <template v-slot:title>
         <h2 class="doto-text text-xl text-white text-center content-center h-1/6">
@@ -211,35 +220,77 @@ onBeforeUnmount(() => {
 
       <div class="p-5">
         <TextWritter
-          class="pointer-events-none max-h-[200px] mx-5 m-2"
+          class="pointer-events-none max-h-[200px] mb-4"
           :datatext="LocalTranslator.getLT('welcomewindowtext_01')"
           :showCursor="false"
           :timedelay="500"
         ></TextWritter>
-        <TextWritter
-          class="pointer-events-none max-h-[200px] mx-5 m-2"
-          :datatext="LocalTranslator.getLT('welcomewindowtext_02')"
-          :showCursor="false"
-          :timedelay="1000"
-        ></TextWritter>
-        <TextWritter
-          class="pointer-events-none max-h-[200px] mx-5 m-2"
-          :datatext="LocalTranslator.getLT('welcomewindowtext_03')"
-          :showCursor="false"
-          :timedelay="1500"
-          v-if="device.size > MediaQuery.sm"
-        ></TextWritter>
-        <TextWritter
-          class="pointer-events-none max-h-[200px] mx-5 m-2"
-          :datatext="LocalTranslator.getLT('welcomewindowtext_04')"
-          :showCursor="true"
-          :timedelay="2000"
-          v-if="device.size > MediaQuery.sm"
-        ></TextWritter>
+        <div class="md:grid xl:grid-cols-2 items-center">
+          <div class="col-span-1 border rounded-md mr-5 min-w-0 flickAtStart-2">
+            <div class="text-black bg-white rounded-md w-min p-1 m-2">
+              {{ LocalTranslator.getLT('concept') }}
+            </div>
+            <TextWritter
+              class="pointer-events-none max-h-[200px] m-2"
+              :datatext="LocalTranslator.getLT('welcomewindowtext_02')"
+              :showCursor="false"
+              :timedelay="1000"
+            ></TextWritter>
+          </div>
+          <div class="flex flex-row items-center mx-auto w-full justify-center flickAtStart-3">
+            <div class="p-1 rounded-md border-2">
+              <div class="p-2 border-b-8 rounded-md min-w-min text-center md:min-w-max">
+                {{ LocalTranslator.getLT('centerofinterest') }}
+              </div>
+            </div>
+            <img
+              class="max-w-80 min-w-0 flex-grow"
+              src="/ui/System_explain.svg"
+              alt="System explanation"
+            />
+            <div class="p-1 rounded-md border-2 self-end">
+              <div class="p-2 border-b-8 rounded-md min-w-min text-center md:min-w-max">
+                {{ LocalTranslator.getLT('project') }}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-md border mt-5 flickAtStart-2">
+          <div
+            v-if="device.size > MediaQuery.xs"
+            class="text-black bg-white rounded-md w-min p-1 m-2"
+          >
+            {{ LocalTranslator.getLT('navigation') }}
+          </div>
+          <div v-else class="text-black bg-red-300 rounded-md w-min p-1 m-2">
+            {{ LocalTranslator.getLT('warning') }}
+          </div>
+          <TextWritter
+            class="pointer-events-none max-h-[200px] m-2"
+            :datatext="LocalTranslator.getLT('welcomewindowtext_03')"
+            :showCursor="false"
+            :timedelay="1500"
+            v-if="device.size > MediaQuery.xs"
+          ></TextWritter>
+          <TextWritter
+            class="pointer-events-none max-h-[200px] m-2"
+            :datatext="LocalTranslator.getLT('welcomewindowtext_04')"
+            :showCursor="true"
+            :timedelay="2000"
+            v-if="device.size > MediaQuery.xs"
+          ></TextWritter>
+          <TextWritter
+            class="pointer-events-none max-h-[200px] m-2 mt-4"
+            :datatext="LocalTranslator.getLT('welcomewindowtext_05')"
+            :showCursor="false"
+            :timedelay="1500"
+            v-if="device.size < MediaQuery.sm"
+          ></TextWritter>
+        </div>
       </div>
     </DraggableWindow>
 
-    <div class="selectors"></div>
+    <div class="selectors" v-if="device.size > MediaQuery.sm"></div>
 
     <contactForm
       v-if="showContactForm"
@@ -254,17 +305,8 @@ onBeforeUnmount(() => {
     <mousePointer
       style="z-index: 10000"
       v-if="device.size > MediaQuery.sm"
-      :label="mouseTag != '' ? mouseTag : preselectedObject ? preselectedObject?.name : null"
-      :description="preselectedObject?.data?.description"
-      :thumbnail="
-        preselectedObject?.data?.thumbnails && preselectedObject?.data?.thumbnails.length > 0
-          ? 'project_images/' +
-            preselectedObject?.data?.ressourcespath +
-            preselectedObject?.data?.thumbnails[0]
-          : undefined
-      "
-      :tags="preselectedObject?.data?.tags"
-      :date="preselectedObject?.data?.date"
+      :label="mouseTag != '' ? mouseTag : null"
+      :data="preselectedObject?.data"
     ></mousePointer>
     <div v-if="device.size > MediaQuery.sm" class="frame-cutout cutout-left"></div>
     <div v-if="device.size > MediaQuery.sm" class="frame-cutout cutout-right"></div>
@@ -290,10 +332,17 @@ onBeforeUnmount(() => {
 main {
   background-color: black;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   display: block;
 }
-
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+.mobile .fixed {
+  position: absolute;
+}
 .title {
   color: white;
   font-size: 4rem;
@@ -396,17 +445,8 @@ main {
 }
 
 @media (max-width: 640px) {
-  #menu {
-    grid-column-start: 1;
-    grid-column-end: 13;
-    grid-row-start: 9;
-    grid-row-end: 13;
-    margin: 0;
-  }
-
-  #darkboxTitle {
-    grid-column-end: 5;
-    grid-row-end: 4;
+  .menu {
+    width: 90%;
   }
 }
 
@@ -455,6 +495,9 @@ button:hover {
   height: 30px;
   width: 40%;
   transform: translate(-50%, 0);
+}
+.mobile .cutout-top {
+  background: url('/public/ui/frame_border_Top.svg') no-repeat center center / 100% 40%;
 }
 
 .cutout-bottom {
@@ -661,5 +704,9 @@ button:hover {
 
   border-bottom: black solid 2px;
   border-left: black solid 2px;
+}
+
+.sci-fi {
+  border-image: linear-gradient(90deg, #ffffff00 0%, #ffffff00 80%, #ffffffff 81%, #ffffffff 100%) 1;
 }
 </style>

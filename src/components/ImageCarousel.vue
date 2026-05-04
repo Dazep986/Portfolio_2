@@ -4,7 +4,7 @@ import FullscreenableImage from '@/components/FullscreenableImage.vue'
 
 const props = defineProps<{
   images: string[]
-  path: string | undefined
+  path: string
 }>()
 
 const currentIndex = ref(0)

@@ -134,7 +134,7 @@ for category in projects_data:
 # SAVE
 # -----------------------------
 
-output_path = "public/portfolio_structure.md"
+output_path = "public/llm.txt"
 
 with open(output_path, "w", encoding="utf-8") as f:
     f.write("\n".join(output))

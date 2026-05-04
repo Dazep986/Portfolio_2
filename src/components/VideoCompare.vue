@@ -3,8 +3,8 @@
     <div class="wrapper" ref="container">
       <video
         ref="video1"
-        class="video video-left"
-        :src="props.leftSrc"
+        class="video video-right"
+        :src="props.rightSrc"
         muted
         playsinline
         loading="lazy"
@@ -13,8 +13,8 @@
       <div class="video-overlay" :style="overlayStyle">
         <video
           ref="video2"
-          class="video video-right"
-          :src="props.rightSrc"
+          class="video video-left"
+          :src="props.leftSrc"
           muted
           playsinline
           loading="lazy"
@@ -169,7 +169,7 @@ onBeforeUnmount(() => {
   pointer-events: none;
 }
 
-.video-right {
+.video-left {
   height: 100%;
   width: auto;
   object-position: left;

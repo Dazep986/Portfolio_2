@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import LabelTaggedComponent from '@/components/LabelTagged.vue'
+import { type Tech } from '@/types/objectData'
 
 const props = defineProps<{
   title: string
-  elements: [{ thumbnail: string; name: string; url?: string }]
+  elements: Tech[]
 }>()
 </script>
 

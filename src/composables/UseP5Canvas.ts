@@ -5,14 +5,19 @@ export let hasFocus = false
 
 export function useP5Canvas(container: Ref<HTMLElement | null>, sketchFn: (p: p5) => void) {
   let instance: p5 | null = null
+  let canvas = undefined
 
   onMounted(() => {
     if (!container.value) return
     instance = new p5(sketchFn, container.value)
 
-    window.addEventListener('resize', () => {
-      instance?.resizeCanvas(window.innerWidth, window.innerHeight)
-    })
+    setTimeout(() => {
+      canvas = document.getElementById('mainCanvas')
+      console.log(canvas)
+      canvas?.addEventListener('webglcontextlost', retrieveContext)
+    }, 1000)
+
+    window.addEventListener('resize', onResize)
     const canvasClick = document.querySelector(
       '#app > main > div.grid.grid-cols-12.grid-rows-12.fixed.left-0.top-0.w-full.h-full',
     )
@@ -23,9 +28,7 @@ export function useP5Canvas(container: Ref<HTMLElement | null>, sketchFn: (p: p5
   })
 
   onBeforeUnmount(() => {
-    window.removeEventListener('resize', () => {
-      instance?.resizeCanvas(window.innerWidth, window.innerHeight)
-    })
+    window.removeEventListener('resize', onResize)
     const canvasClick = document.querySelector(
       '#app > main > div.grid.grid-cols-12.grid-rows-12.fixed.left-0.top-0.w-full.h-full',
     )
@@ -36,6 +39,17 @@ export function useP5Canvas(container: Ref<HTMLElement | null>, sketchFn: (p: p5
     instance?.remove()
     instance = null
   })
+
+  const onResize = () => {
+    instance?.resizeCanvas(window.innerWidth, window.innerHeight)
+  }
+
+  const retrieveContext = () => {
+    console.warn('WebGL LOST - Recreating Skecth')
+    instance?.remove()
+    if (!container.value) return
+    instance = new p5(sketchFn, container.value)
+  }
 
   return { instance }
 }

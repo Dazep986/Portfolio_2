@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import DraggableWindow from '@/components/DraggableWindow.vue'
-import { type ObjectData } from '@/types/objectData'
+import { type ProjectData } from '@/types/objectData'
 import resolveProjectComponent from '@/composables/useProjectLayoutResolver'
 
 const props = defineProps<{
-  data: ObjectData
+  data: ProjectData
 }>()
 
 const winX = window.innerWidth
@@ -22,14 +22,15 @@ const winY = window.innerHeight
       :display-name="value.title"
       docked
       dockable
-      class="w-2/6 max-h-[80vh] flickAtStart bg-black bg-opacity-80"
+      fullscreenOnMobile
+      class="w-3/6 max-h-[70vh] flickAtStart bg-black bg-opacity-80"
     >
       <template v-slot:title>
         <h2 class="doto-text text-xl text-white text-center content-center h-1/6">
           [ {{ value.title }} ]
         </h2>
       </template>
-      <div class="overflow-y-auto space-scrollbar max-h-[60vh]">
+      <div class="overflow-y-auto space-scrollbar">
         <component
           v-if="
             value.content &&

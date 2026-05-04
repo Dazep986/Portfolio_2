@@ -59,9 +59,9 @@ function openFullscreen() {
               {
                 style: {
                   position: 'absolute',
-                  top: '2em',
-                  right: '2em',
-                  fontSize: '2em',
+                  top: '1rem',
+                  right: '1rem',
+                  fontSize: '2rem',
                   color: '#fff',
                   background: 'rgba(0,0,0,0.5)',
                   border: 'none',

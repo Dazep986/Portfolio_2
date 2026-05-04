@@ -54,7 +54,7 @@ export class Tag extends SpaceObject {
     this.p.smooth()
     this.p.stroke(this.color)
     this.p.strokeWeight(2)
-    this.p.translate(this.x, this.y, 0)
+    this.p.translate(this.x, this.y, this.z)
     this.p.rotateX(-45)
     this.p.line(0, 0, SlideW, -SlideH)
     if (this.font) {
