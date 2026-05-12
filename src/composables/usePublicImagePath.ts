@@ -1,4 +1,4 @@
-import { selector } from '@/stores/spaceStore'
+import { useProjectStore } from '@/stores/projectStore'
 export const path = () => {
-  return '/project_images/' + selector.selectedObject?.data?.ressourcespath
+  return '/project_images/' + useProjectStore().selectedData?.ressourcespath
 }

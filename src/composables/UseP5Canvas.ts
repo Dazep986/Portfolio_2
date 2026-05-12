@@ -13,7 +13,6 @@ export function useP5Canvas(container: Ref<HTMLElement | null>, sketchFn: (p: p5
 
     setTimeout(() => {
       canvas = document.getElementById('mainCanvas')
-      console.log(canvas)
       canvas?.addEventListener('webglcontextlost', retrieveContext)
     }, 1000)
 

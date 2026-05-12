@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import DraggableWindow from '@/components/DraggableWindow.vue'
 import { type ProjectData } from '@/types/objectData'
-import resolveProjectComponent from '@/composables/useProjectLayoutResolver'
+import resolveProjectComponent from '@/composables/UseProjectLayoutResolver'
 
 const props = defineProps<{
   data: ProjectData
+  fullscreen?: boolean
 }>()
 
 const winX = window.innerWidth
@@ -22,6 +23,8 @@ const winY = window.innerHeight
       :display-name="value.title"
       docked
       dockable
+      fullscreenable
+      :fullscreen="fullscreen"
       fullscreenOnMobile
       class="w-3/6 max-h-[70vh] flickAtStart bg-black bg-opacity-80"
     >

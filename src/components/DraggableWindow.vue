@@ -9,16 +9,43 @@ const props = defineProps<{
   displayName?: string
   docked?: boolean
   dockable?: boolean
-  fixed?: boolean
   dissmissable?: boolean
+  fullscreenable?: boolean
+  fixed?: boolean
   onClose?: () => void
   initX?: number
   initY?: number
   centerAtStart?: boolean
   fullscreenOnMobile?: boolean
+  fullscreen?: boolean
 }>()
 
 const windowStore = useWindowZIndexStore()
+
+let lastX: string = '0px'
+let lastY: string = '0px'
+
+//Tell if the window should be shown in full screen, depend of mobile, forced fullscreen or toggle fullscreen
+const isInFullscreen = ref<boolean>(false)
+
+//Toogle for fullscreen on window's commands
+const fullscreenToggle = ref<boolean>(false)
+
+watch(fullscreenToggle, () => {
+  if (fullscreenToggle.value && toDrag.value) {
+    lastX = toDrag.value.style.left
+    lastY = toDrag.value.style.top
+    toDrag.value.style.left = '0px'
+    toDrag.value.style.top = '0px'
+  } else if (toDrag.value) {
+    toDrag.value.style.left = lastX
+    toDrag.value.style.top = lastY
+  }
+  isInFullscreen.value =
+    props.fullscreen ||
+    (props.fullscreenOnMobile && device.size < MediaQuery.sm) ||
+    fullscreenToggle.value
+})
 
 const toDrag = ref(<HTMLElement | null>null)
 const handle = ref(<HTMLElement | null>null)
@@ -26,7 +53,7 @@ let containerRect: DOMRect
 let offsetX = 0
 let offsetY = 0
 
-const minify = ref(<boolean>false)
+const minify = ref<boolean>(false)
 
 let precedentID = ''
 
@@ -35,14 +62,14 @@ watch(
   () => props.displayName && props.id,
   () => {
     windowStore.unregister(precedentID)
-    windowStore.register(props.id, props.displayName ? props.displayName : 'window', props.docked)
+    windowStore.register(props.id, props.displayName ? props.displayName : '', props.docked)
     precedentID = props.id
     minify.value = false
   },
 )
 
 const drag = (e: MouseEvent | TouchEvent) => {
-  if (!props.fixed) {
+  if (!props.fixed && !isInFullscreen.value) {
     if (toDrag.value == null || handle.value == null) return
 
     const handleRect = handle.value.getBoundingClientRect()
@@ -126,11 +153,11 @@ const dragOff = () => {
 }
 
 onMounted(() => {
-  windowStore.register(props.id, props.displayName ? props.displayName : 'window', props.docked)
+  windowStore.register(props.id, props.displayName ? props.displayName : '', props.docked)
   precedentID = props.id
 
   if (toDrag.value != null) {
-    if (props.centerAtStart) {
+    if (props.centerAtStart && !isInFullscreen.value) {
       if (toDrag.value) {
         toDrag.value.style.transform = `translate(-50%, -50%)`
         toDrag.value.style.transform = `translate(-50%, -50%)`
@@ -138,7 +165,7 @@ onMounted(() => {
         toDrag.value.style.left = `50%`
       }
     } else {
-      if (!(props.fullscreenOnMobile && device.size < MediaQuery.sm)) {
+      if (!isInFullscreen.value) {
         if (props.initX) {
           toDrag.value.style.left = `${props.initX}px`
         }
@@ -150,6 +177,7 @@ onMounted(() => {
   }
 
   correctPosition()
+  focus()
 })
 
 onBeforeUnmount(() => {
@@ -177,8 +205,9 @@ function focus() {
     class="draggable-window glass-effect flex flex-col"
     :class="{
       docked: useWindowZIndexStore().windows[props.id]?.docked,
-      mobile: device.size < MediaQuery.sm && props.fullscreenOnMobile,
+      mobile: (device.size < MediaQuery.sm && props.fullscreenOnMobile) || props.fullscreen,
       minifiedwindow: minify,
+      fullscreen: isInFullscreen,
     }"
     ref="toDrag"
     @touchstart="
@@ -212,6 +241,18 @@ function focus() {
         <div class="flex flex-row items-center">
           <button
             class="Header-action"
+            @click="
+              () => {
+                minify = !minify
+                correctPosition()
+              }
+            "
+            v-if="dissmissable && false"
+          >
+            {{ minify ? 'Show' : 'Hide' }}
+          </button>
+          <button
+            class="Header-action"
             v-if="dockable"
             @click="
               () => {
@@ -219,25 +260,20 @@ function focus() {
               }
             "
           >
-            <img
-              v-if="device.size > MediaQuery.sm"
-              class="w-7 self-center"
-              src="/public/ui/dock_button.svg"
-              alt=""
-            />
+            <span v-if="device.size > MediaQuery.sm">━</span>
             <span v-else>✕</span>
           </button>
           <button
             class="Header-action"
             @click="
               () => {
-                minify = !minify
+                fullscreenToggle = !fullscreenToggle
                 correctPosition()
               }
             "
-            v-if="dissmissable"
+            v-if="fullscreenable"
           >
-            {{ minify ? '🗔' : '―' }}
+            {{ fullscreenToggle ? '🗗' : '▢' }}
           </button>
           <button
             v-if="props.onClose"
@@ -277,10 +313,6 @@ function focus() {
 
 .draggable-window {
   position: absolute;
-  /*
-  border: solid;
-  background-color: black;
-  border: 2px solid white;*/
   color: white;
   box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.8);
 }
@@ -308,5 +340,16 @@ function focus() {
   height: 100dvh;
   max-height: unset;
   background-color: black;
+}
+
+.fullscreen {
+  width: 100%;
+  height: 100dvh;
+  max-height: unset !important;
+  max-width: unset !important;
+  top: 0 !important;
+  left: 0 !important;
+  background-color: black;
+  transform: translate(0, 0) !important;
 }
 </style>

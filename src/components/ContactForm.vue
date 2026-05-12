@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import emailjs from '@emailjs/browser'
 import DraggableWindow from '@/components/DraggableWindow.vue'
 import { LocalTranslator } from '@/composables/UseLocalTranslator'
+import { useDevice, MediaQuery } from '@/composables/UseMediaQueries'
 
 const props = defineProps<{
   onClose?: () => void
@@ -56,12 +57,13 @@ const t = (s: string) => LocalTranslator.getLT(s)
 
 <template>
   <DraggableWindow
-    class="w-2/3 max-h-[80vh] flickAtStart"
+    class="w-2/3 min-w-[calc(238px+4rem)] max-h-[80vh] flickAtStart"
     :onClose="props.onClose"
     id="contactWindow"
     :display-name="t('contactbutton')"
     center-at-start
-    dockable
+    fullscreenable
+    :dockable="useDevice().size > MediaQuery.sm"
   >
     <template v-slot:title>
       <h2 class="doto-text text-xl text-white text-center content-center max-h-[20vh]">

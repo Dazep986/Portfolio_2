@@ -1,24 +1,23 @@
 <script setup lang="ts">
 import { selectorDeselect } from '@/stores/spaceStore'
+import { useProjectStore } from '@/stores/projectStore'
 import DraggableWindow from '@/components/DraggableWindow.vue'
-import type { SpaceObject } from '@/assets/space/solarSystem/spaceObject'
-import FullscreenableImage from '@/components/FullscreenableImage.vue'
+import FullscreenableImage from '@/components/elements/FullscreenableImage.vue'
 import StackComponent from '@/components/StackComponent.vue'
 import { useDevice, MediaQuery } from '@/composables/UseMediaQueries'
-import ProjectEndLink from '../components/ProjectEndLink.vue'
+import ProjectEndLink from '../components/elements/ProjectEndLink.vue'
 import DraggableWindowDocker from '@/components/DraggableWindowDocker.vue'
 
-import resolveProjectComponent from '@/composables/useProjectLayoutResolver'
+import resolveProjectComponent from '@/composables/UseProjectLayoutResolver'
 
 //path to public images
-import { path } from '@/composables/usePublicImagePath'
+import { path } from '@/composables/UsePublicImagePath'
 import { LocalTranslator } from '@/composables/UseLocalTranslator'
-import { Sun } from '@/assets/space/solarSystem/sun'
 import { type ProjectData } from '@/types/objectData'
 
 const props = defineProps<{
-  selectedObject: SpaceObject
   data: ProjectData
+  fullscreen?: boolean
 }>()
 
 const t = (key: string) => LocalTranslator.getLT(key)
@@ -29,19 +28,25 @@ const device = useDevice()
   <DraggableWindow
     class="w-2/3 max-h-[80vh] h-[600px] window flickAtStart"
     :class="{ sm: device.size < MediaQuery.sm, md: device.size < MediaQuery.md }"
-    :onClose="selectorDeselect"
+    :onClose="
+      () => {
+        useProjectStore().selectProject()
+        selectorDeselect()
+      }
+    "
     :id="data.slug"
-    :display-name="props.selectedObject.name"
-    v-if="props.selectedObject != null && !(props.selectedObject instanceof Sun)"
+    :display-name="props.data.name"
     :center-at-start="device.size > MediaQuery.sm"
     :dockable="device.size > MediaQuery.sm"
     fullscreenOnMobile
+    fullscreenable
+    :fullscreen="props.fullscreen"
     :dissmissable="device.size > MediaQuery.sm && false"
     :fixed="device.size < MediaQuery.sm"
   >
     <template v-slot:title>
       <h2 class="doto-text text-xl text-white text-center content-center max-h-[20vh]">
-        {{ props.selectedObject.name }}
+        {{ props.data.name }}
       </h2>
     </template>
     <div class="view">
@@ -54,8 +59,8 @@ const device = useDevice()
           "
           class="flex flex-col items-center flex-[1] min-w-0 min-height-0"
         >
-          <div class="self-start" v-if="props.selectedObject.data">
-            <h2 class="title">{{ props.selectedObject.name }}</h2>
+          <div class="self-start" v-if="props.data">
+            <h2 class="title">{{ props.data.name }}</h2>
             <span class="block">{{ props.data.date }}</span>
           </div>
 
@@ -90,7 +95,7 @@ const device = useDevice()
               resolveProjectComponent(props.data.displaytext.slice(1))
             "
             :is="resolveProjectComponent(props.data.displaytext.slice(1))"
-            :data="props.selectedObject.data"
+            :data="props.data"
           ></component>
           <span
             v-else
@@ -151,27 +156,4 @@ const device = useDevice()
   flex-direction: column;
   align-items: center;
 }
-
-/*
-.sm {
-  width: 100%;
-  height: 100vh;
-  max-height: unset;
-  background-color: black;
-}
-.sm .view {
-  height: 80vh;
-  max-height: unset;
-}
-.sm .footer {
-  height: 15vh;
-  padding: 0;
-  align-items: center;
-}
-.sm .content {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  align-items: center;
-}*/
 </style>

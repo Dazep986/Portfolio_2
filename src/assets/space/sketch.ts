@@ -2,15 +2,10 @@ import p5 from 'p5'
 import { System } from './solarSystem/system'
 import { SpaceShip, SpaceShipBehavior } from './solarSystem/spaceship'
 import { Planet } from './solarSystem/planet'
-import {
-  p5Ready,
-  selectedSystemRef,
-  selector,
-  systemsRef,
-  middleMouseclickAppened,
-} from '@/stores/spaceStore'
-import { updateSelector } from '@/stores/spaceStore'
-import dataLoader from './dataLoader'
+import { p5Ready, selectedSystemRef, selector, systemsRef } from '@/stores/spaceStore'
+import { useProjectStore } from '@/stores/projectStore'
+import { middleMouseclickAppened } from '@/stores/globalStore'
+import dataLoader from './DataLoader.ts'
 import type { SpaceObject } from './solarSystem/spaceObject'
 import { Poline } from 'poline'
 import convert from 'color-convert'
@@ -489,10 +484,15 @@ export const sketch = (p: p5) => {
       }
     }
 
+    useProjectStore().preselectedData = hovered?.data
     selector.preselectedObject = hovered
-    if (clicked) selector.selectedObject = clicked
-
-    updateSelector()
+    if (clicked) {
+      selector.selectedObject = clicked
+      useProjectStore().selectProject(
+        clicked?.data?.ressourcespath?.slice(0, -1).split('/')[0],
+        clicked?.data?.ressourcespath?.slice(0, -1).split('/')[1],
+      )
+    }
   }
 
   function clampHexColor(hex: string, min = 0, max = 255) {

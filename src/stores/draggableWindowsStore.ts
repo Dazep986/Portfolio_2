@@ -40,8 +40,6 @@ export const useWindowZIndexStore = defineStore('window', {
       this.windows[id].docked = !this.windows[id].docked
 
       this._checkIfDockedWindows()
-
-      console.log('this.isAnyWindowDocked = ' + this.isAnyWindowDocked)
     },
 
     _checkIfDockedWindows() {

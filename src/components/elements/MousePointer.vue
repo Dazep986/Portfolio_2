@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref } from 'vue'
-import TagComponent from '@/components/TagComponent.vue'
+import TagComponent from '@/components/elements/TagComponent.vue'
 import type { ProjectData, CategoryData } from '@/types/objectData'
 
 const mouseX = ref(0)

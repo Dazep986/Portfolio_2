@@ -2,7 +2,7 @@ import p5 from 'p5'
 import { Planet } from './planet'
 import { Sun } from './sun'
 import type { Selector } from './selector'
-import type { ObjectData, CategoryData } from '@/types/objectData'
+import type { ProjectData, CategoryData } from '@/types/objectData'
 import { Tag } from './tag'
 import { Poline, positionFunctions } from 'poline'
 import { StarCloud } from './starCloud'
@@ -98,7 +98,7 @@ export class System {
   }
 
   //Push a new planet in the system and add it the project's data
-  push(planetData?: ObjectData) {
+  push(planetData?: ProjectData) {
     if (this.planets === undefined) {
       this.planets = []
     }

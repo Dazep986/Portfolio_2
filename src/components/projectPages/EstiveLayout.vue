@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { path } from '@/composables/usePublicImagePath'
-import FullscreenableImage from '../FullscreenableImage.vue'
+import { path } from '@/composables/UsePublicImagePath'
+import FullscreenableImage from '../elements/FullscreenableImage.vue'
 
 //Local translation
 import { LocalTranslator } from '@/composables/UseLocalTranslator'
@@ -15,15 +15,15 @@ const t = (key: string) => LocalTranslator.getLT(key, props.data.slug)
 <template>
   <section class="p-5">
     <div class="project-description">
-      <div class="flex flex-row items-center">
-        <div class="mr-10">
+      <div class="flex xl:flex-row flex-col items-center w-full">
+        <div class="mr-10 xl:w-1/2">
           <h2 class="title">{{ t('contexttitle') }}</h2>
 
           <p class="funnel-text" v-html="t('contextcontent')"></p>
         </div>
-        <div class="m-auto col-span-1">
+        <div class="m-auto col-span-1 mt-10 xl:my-auto xl:w-1/2">
           <iframe
-            width="560"
+            width="50%"
             height="315"
             src="https://www.youtube-nocookie.com/embed/3RXlBouHftk?si=INRulQwyhxT62803;controls=0"
             title="YouTube video player"
@@ -86,7 +86,7 @@ strong {
   font-weight: 900 !important;
 }
 
-h2,
+h2:not:first-of-type,
 h3 {
   margin-top: 1.5rem;
 }
@@ -158,5 +158,10 @@ h3 {
 
 strong {
   font-weight: bolder;
+}
+iframe {
+  aspect-ratio: 16 / 9;
+  height: 100%;
+  width: 100%;
 }
 </style>

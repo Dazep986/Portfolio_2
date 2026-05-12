@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DraggableWindow from '@/components/DraggableWindow.vue'
-import FullscreenableImage from '@/components/FullscreenableImage.vue'
+import FullscreenableImage from '@/components/elements/FullscreenableImage.vue'
 
 const props = defineProps<{
   images: string[]
@@ -23,6 +23,7 @@ const winY = window.innerHeight
       :initY="100 + index * ((winY / 2 - 200) / props.images.length)"
       :display-name="value.replaceAll('_', ' ').slice(0, value.indexOf('.'))"
       docked
+      fullscreenable
       dockable
     >
       <template v-slot:title>

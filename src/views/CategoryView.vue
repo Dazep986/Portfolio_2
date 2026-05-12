@@ -1,17 +1,15 @@
 <script setup lang="ts">
 import { selectorDeselect } from '@/stores/spaceStore'
+import { useProjectStore } from '@/stores/projectStore'
 import DraggableWindow from '@/components/DraggableWindow.vue'
-import type { SpaceObject } from '@/assets/space/solarSystem/spaceObject'
 import { useDevice, MediaQuery } from '@/composables/UseMediaQueries'
 
-//path to public images
 import { LocalTranslator } from '@/composables/UseLocalTranslator'
 import type { CategoryData } from '@/types/objectData'
-import FullscreenableImage from '@/components/FullscreenableImage.vue'
-import TagComponent from '@/components/TagComponent.vue'
+import FullscreenableImage from '@/components/elements/FullscreenableImage.vue'
+import TagComponent from '@/components/elements/TagComponent.vue'
 
 const props = defineProps<{
-  selectedObject: SpaceObject | null
   data: CategoryData
 }>()
 
@@ -23,24 +21,29 @@ const device = useDevice()
   <DraggableWindow
     class="w-2/3 max-h-[80vh] h-[600px] window flickAtStart"
     :class="{ sm: device.size < MediaQuery.sm, md: device.size < MediaQuery.md }"
-    :onClose="selectorDeselect"
+    :onClose="
+      () => {
+        selectorDeselect()
+        useProjectStore().selectProject()
+      }
+    "
     :id="props.data.slug || ''"
-    :display-name="props.selectedObject?.name"
-    v-if="props.selectedObject != null && props.data.type === 'CategoryData'"
+    :display-name="props.data.name"
     :center-at-start="device.size > MediaQuery.sm"
     :dockable="device.size > MediaQuery.sm"
     fullscreenOnMobile
+    fullscreenable
     :dissmissable="device.size > MediaQuery.sm"
     :fixed="device.size < MediaQuery.sm"
   >
     <template v-slot:title>
       <h2 class="doto-text text-xl text-white text-center content-center max-h-[20vh]">
-        {{ props.selectedObject?.name }}
+        {{ props.data.name }}
       </h2>
     </template>
     <div class="view p-4">
       <h3 class="title mb-2">{{ t('description') }}</h3>
-      <p class="" v-html="props.selectedObject.data?.description" />
+      <p class="" v-html="props.data.description" />
       <h3 class="title mt-5 mb-2">{{ t('inthissystem') }}</h3>
       <div class="mt-2" v-for="(project, index) in props.data.projects" :key="index">
         <h2 class="title-2 inline">{{ project.name }}</h2>

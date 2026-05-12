@@ -1,10 +1,10 @@
 import data from '@/assets/json/projectsData.json'
 import { System } from './solarSystem/system'
-import type { ObjectData, ProjectData, CategoryData } from '@/types/objectData'
+import type { RawData, TypedData } from '@/types/objectData'
 import { LocalTranslator } from '@/composables/UseLocalTranslator'
+import { useProjectStore } from '@/stores/projectStore'
 import type Context from './Context'
 
-type ProjectTranslations = Record<string, { categories: CategoryData[] }>
 //load data from json and translate to locale
 
 export default class dataLoader {
@@ -14,28 +14,27 @@ export default class dataLoader {
   // Looping from categories to systems and projects to planets
 
   generateSystemsFromData(systems: System[], ctx: Context): System[] {
-    const _data = enrichData(data as unknown as RawData) as ProjectTranslations
+    this.loadData()
+
+    const _data = enrichData(data as unknown as RawData) as TypedData
     const localeData = _data[this.locale]
 
-    if (!localeData) return systems // TypeScript sait que localeData existe
+    if (!localeData) return systems
 
     for (let i = 0; i < localeData.categories.length; i++) {
       const category = localeData.categories[i]
-      if (!category) continue // TS sait que category existe ensuite
+      if (!category) continue
 
       const system = new System(i, ctx, category.name)
       system.name = category.name || 'Error while loading category name'
 
       if (category.projects) {
         for (const projData of Object.values(category.projects)) {
-          const castedData = projData as ObjectData
-          castedData.ressourcespath = `${category.slug}/${castedData.slug}/`
-          system.push(castedData)
+          system.push(projData)
         }
       }
 
-      const castedSunData = category as CategoryData
-      castedSunData.ressourcespath = `${category.slug}/`
+      const castedSunData = category
       system.setSunData(castedSunData)
 
       systems.push(system)
@@ -43,31 +42,26 @@ export default class dataLoader {
 
     return systems
   }
-}
 
-type RawProject = Omit<ProjectData, 'type'>
-
-type RawCategory = Omit<CategoryData, 'type' | 'projects'> & {
-  projects: RawProject[]
-}
-
-type RawData = {
-  [lang: string]: {
-    categories: RawCategory[]
+  loadData() {
+    const _data = enrichData(data as RawData) as TypedData
+    useProjectStore().registerProjects(_data)
   }
 }
 
-function enrichData(data: RawData): Record<string, { categories: CategoryData[] }> {
-  const result: Record<string, { categories: CategoryData[] }> = {}
+export function enrichData(data: RawData): TypedData {
+  const result: TypedData = {}
 
   for (const lang in data) {
     result[lang] = {
       categories: data[lang]!.categories.map((cat) => ({
         ...cat,
         type: 'CategoryData',
+        ressourcespath: `${cat.slug}/`,
         projects: cat.projects.map((proj) => ({
           ...proj,
           type: 'ProjectData',
+          ressourcespath: `${cat.slug}/${proj.slug}/`,
         })),
       })),
     }

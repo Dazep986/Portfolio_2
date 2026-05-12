@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { path } from '@/composables/usePublicImagePath'
+import { path } from '@/composables/UsePublicImagePath'
 
 const githubPath = import.meta.env.VITE_GITHUB_PATH
 </script>

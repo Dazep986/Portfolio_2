@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import TextWritter from '@/components/TextWritter.vue'
-import { path } from '@/composables/usePublicImagePath'
-import FullscreenableImage from '../FullscreenableImage.vue'
+import TextWritter from '@/components/elements/TextWritter.vue'
+import { path } from '@/composables/UsePublicImagePath'
+import FullscreenableImage from '../elements/FullscreenableImage.vue'
 
 //Local translation
 import { LocalTranslator } from '@/composables/UseLocalTranslator'

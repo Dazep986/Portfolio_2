@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { path } from '@/composables/usePublicImagePath'
-import VideoCompare from '../VideoCompare.vue'
+import { path } from '@/composables/UsePublicImagePath'
+import VideoCompare from '../elements/VideoCompare.vue'
 
 //Local translation
 import { LocalTranslator } from '@/composables/UseLocalTranslator'
 import { type ObjectData } from '@/types/objectData'
-import FullscreenWrapper from '../FullscreenWrapper.vue'
-import FullscreenableImage from '../FullscreenableImage.vue'
+import FullscreenWrapper from '../elements/FullscreenWrapper.vue'
+import FullscreenableImage from '../elements/FullscreenableImage.vue'
 
 const props = defineProps<{
   data: ObjectData

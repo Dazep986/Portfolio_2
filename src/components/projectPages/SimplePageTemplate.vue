@@ -29,8 +29,8 @@ This allows flexible content rendering without hardcoding layout.
 //Local translation
 import { LocalTranslator } from '@/composables/UseLocalTranslator'
 import { type ProjectData } from '@/types/objectData'
-import { path } from '@/composables/usePublicImagePath'
-import FullscreenableImage from '../FullscreenableImage.vue'
+import { path } from '@/composables/UsePublicImagePath'
+import FullscreenableImage from '../elements/FullscreenableImage.vue'
 
 const props = defineProps<{
   data: ProjectData

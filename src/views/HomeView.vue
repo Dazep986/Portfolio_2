@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import { onMounted, ref, onBeforeUnmount, watch } from 'vue'
+import { onMounted, ref, onBeforeUnmount, watchEffect } from 'vue'
 import { sketch } from '@/assets/space/sketch.js'
-//import { sketch2 } from '@/assets/space/sketch2.js'
-import FakeCode from '@/components/FakeCode.vue'
+import FakeCode from '@/components/elements/FakeCode.vue'
 import DraggableWindow from '@/components/DraggableWindow.vue'
-import TextWritter from '@/components/TextWritter.vue'
-import mousePointer from '@/components/MousePointer.vue'
-import { selectorUpdated, selector, resetStore, middleMouseclickAppened } from '@/stores/spaceStore'
+import TextWritter from '@/components/elements/TextWritter.vue'
+import mousePointer from '@/components/elements/MousePointer.vue'
+import { selector, resetStore } from '@/stores/spaceStore'
+import { useProjectStore } from '@/stores/projectStore'
 import { LocalTranslator } from '@/composables/UseLocalTranslator'
 import { useRandomToggle } from '@/composables/UseRandomToggle'
 import DraggableImageGallery from '@/components/DraggableImageGallery.vue'
 import { useP5Canvas } from '@/composables/UseP5Canvas'
 import { useDevice, MediaQuery } from '@/composables/UseMediaQueries'
-import ImageCarousel from '@/components/ImageCarousel.vue'
+import ImageCarousel from '@/components/elements/ImageCarousel.vue'
 import { useWindowZIndexStore } from '@/stores/draggableWindowsStore'
 import ContactForm from '@/components/ContactForm.vue'
 import draggableWindowDocker from '@/components/DraggableWindowDocker.vue'
@@ -20,42 +20,58 @@ import ProjectView from '@/views/ProjectView.vue'
 import NavMenu from '@/components/NavMenu.vue'
 import ProjectsPagesViewer from '@/components/ProjectsPagesViewer.vue'
 import PerformancePanel from '../components/PerformancePanel.vue'
-import SunView from './SunView.vue'
-
-const device = useDevice()
-
-const canvasContainer = ref<HTMLDivElement | null>(null)
-//const canvasContainer2 = ref<HTMLDivElement | null>(null)
-
-const showInfoModal = ref(false)
-
-const isActiveGlitch = useRandomToggle(500, 4000)
-
-const selectedObject = ref(selector.selectedObject)
-const preselectedObject = ref(selector.preselectedObject)
-
-const showContactForm = ref(false)
-
-const mouseTag = ref('')
+import CategoryView from './CategoryView.vue'
+import CookiesPopup from '../components/CookiesPopup.vue'
+import CookiesAsk from '@/components/CookiesAsk.vue'
+import { checkCookiesConsent, middleMouseclickAppened, tutoShowed } from '@/stores/globalStore'
+import WelcomeWindow from './WelcomeWindow.vue'
 
 const githubLink = import.meta.env.VITE_GITHUB_PATH as string
+const device = useDevice()
+const projectStore = useProjectStore()
 
-watch(selectorUpdated, () => {
-  selectedObject.value = selector.selectedObject
-  preselectedObject.value = selector.preselectedObject
-})
+//Visual glitch toggle for the call to action button
+const isActiveGlitch = useRandomToggle(500, 4000)
 
-//useP5Canvas(canvasContainer2, sketch2)
+//Component Toggles
+const showInfoModal = ref<boolean>(false)
+const hideInfoModal = () => {
+  showInfoModal.value = false
+  if (checkCookiesConsent() === 'prompt') {
+    setTimeout(() => {
+      showCookiesModal.value = true
+    }, 3000)
+  }
+}
+const showContactForm = ref(false)
+const showCookiesModal = ref<boolean>(false)
+
+//Infos to display on mouse pointer
+const mouseTag = ref('')
+
+const canvasContainer = ref<HTMLDivElement | null>(null)
 useP5Canvas(canvasContainer, sketch)
 
 onMounted(() => {
-  // Crée une instance p5 et l’attache au conteneur
+  if (!tutoShowed.value) {
+    setTimeout(() => {
+      showInfoModal.value = true
+      tutoShowed.value = true
+    }, 2000)
+  }
 
-  setTimeout(() => {
-    showInfoModal.value = true
-  }, 2000)
+  useP5Canvas(canvasContainer, sketch)
 })
 
+//Reset the visual selectr of the 3D view if route as changed
+watchEffect(() => {
+  const route = projectStore.resolveProjectFromQuery()
+  if (route === undefined) {
+    selector.selectedObject = null
+  }
+})
+
+//Reset spaceStore
 onBeforeUnmount(() => {
   resetStore()
 })
@@ -91,7 +107,7 @@ onBeforeUnmount(() => {
 
       <NavMenu />
 
-      <div class="fixed bottom-16 left-16 flex" v-if="device.size > MediaQuery.sm">
+      <div class="fixed bottom-16 left-16 flex justify-center" v-if="device.size > MediaQuery.sm">
         <button
           class="contact-button min-w-[150px] min-h-[50px] text-lg doto-text uppercase"
           :class="{ calltoaction: isActiveGlitch }"
@@ -99,14 +115,26 @@ onBeforeUnmount(() => {
         >
           {{ LocalTranslator.getLT('contactbutton') }}
         </button>
+        <button
+          class="space-button min-h-[50px] block text-xs doto-text uppercase ml-5 p-2"
+          id="simplified-button"
+          @click="
+            () => {
+              $router.push({ name: 'simplified', query: $router.currentRoute.value.query })
+            }
+          "
+        >
+          {{ LocalTranslator.getLT('simplifiedpage') }}
+        </button>
         <a
           :href="githubLink + 'Portfolio_2'"
           target="_blank"
           @mouseover="mouseTag = LocalTranslator.getLT('showcode')"
           @mouseleave="mouseTag = ''"
-          class="space-button min-h-[50px] block text-lg doto-text uppercase ml-5 p-2"
+          class="space-button min-h-[50px] text-lg doto-text uppercase ml-5 p-2 flex items-center justify-center"
         >
-          &lt;/&gt;
+          <!--&lt;/&gt;-->
+          <img src="/tags/github.svg" alt="GitHub" class="w-7" />
         </a>
       </div>
 
@@ -149,11 +177,12 @@ onBeforeUnmount(() => {
       >
     </div>
 
+    <CookiesPopup />
     <!-- Image draggable windows -->
     <DraggableImageGallery
-      v-if="selectedObject != null && selectedObject.data?.type === 'ProjectData'"
-      :images="selectedObject.data.images || []"
-      :path="selectedObject.data.ressourcespath || ''"
+      v-if="projectStore.selectedData && projectStore.selectedData.type === 'ProjectData'"
+      :images="projectStore.selectedData.images || []"
+      :path="projectStore.selectedData.ressourcespath || ''"
       class="flickAtStart draggable-image-gallery"
       dissmissable
     ></DraggableImageGallery>
@@ -161,10 +190,10 @@ onBeforeUnmount(() => {
     <DraggableWindow
       id="carousel"
       v-if="
-        selectedObject?.data?.type === 'ProjectData' &&
-        selectedObject.data.carousel &&
-        selectedObject.data.ressourcespath &&
-        selectedObject.data.carousel.length > 0
+        projectStore.selectedData?.type === 'ProjectData' &&
+        projectStore.selectedData.carousel &&
+        projectStore.selectedData.ressourcespath &&
+        projectStore.selectedData.carousel.length > 0
       "
       :display-name="LocalTranslator.getLT('carouselview')"
       class="flickAtStart-3"
@@ -173,125 +202,39 @@ onBeforeUnmount(() => {
       :dissmissable="device.size > MediaQuery.sm"
       dockable
       fullscreenOnMobile
+      fullscreenable
     >
       <template v-slot:title
         ><h2 class="doto-text text-xl text-white text-center content-center h-1/6">
           [ {{ LocalTranslator.getLT('carouselview') }} ]
         </h2></template
       >
-      <div class="p-5">
+      <div class="p-5 w-full">
         <ImageCarousel
-          :images="selectedObject.data.carousel"
-          :path="selectedObject.data.ressourcespath"
+          :images="projectStore.selectedData.carousel"
+          :path="projectStore.selectedData.ressourcespath"
         >
         </ImageCarousel>
       </div>
     </DraggableWindow>
 
     <ProjectView
-      :selectedObject="selectedObject"
-      :data="selectedObject.data"
-      v-if="selectedObject?.data?.type === 'ProjectData'"
+      :data="projectStore.selectedData"
+      v-if="projectStore.selectedData?.type === 'ProjectData'"
     ></ProjectView>
-    <SunView
-      :selectedObject="selectedObject"
-      :data="selectedObject.data"
-      v-if="selectedObject?.data?.type === 'CategoryData'"
-    ></SunView>
+    <CategoryView
+      :data="projectStore.selectedData"
+      v-if="projectStore.selectedData?.type === 'CategoryData'"
+    ></CategoryView>
     <ProjectsPagesViewer
-      v-if="selectedObject?.data?.type === 'ProjectData'"
-      :data="selectedObject.data"
+      :data="projectStore.selectedData"
+      v-if="projectStore.selectedData?.type === 'ProjectData'"
     />
 
-    <DraggableWindow
-      v-if="showInfoModal"
-      class="flickAtStart menu"
-      style="min-width: 200px; max-width: 800px"
-      :onClose="() => (showInfoModal = false)"
-      :display-name="LocalTranslator.getLT('welcomewindowtitle')"
-      center-at-start
-      id="menu"
-    >
-      <template v-slot:title>
-        <h2 class="doto-text text-xl text-white text-center content-center h-1/6">
-          [ {{ LocalTranslator.getLT('welcomewindowtitle') }} ]
-        </h2>
-      </template>
+    <!-- Welcome dialogue -->
+    <WelcomeWindow v-if="showInfoModal" :on-close="hideInfoModal" />
 
-      <div class="p-5">
-        <TextWritter
-          class="pointer-events-none max-h-[200px] mb-4"
-          :datatext="LocalTranslator.getLT('welcomewindowtext_01')"
-          :showCursor="false"
-          :timedelay="500"
-        ></TextWritter>
-        <div class="md:grid xl:grid-cols-2 items-center">
-          <div class="col-span-1 border rounded-md mr-5 min-w-0 flickAtStart-2">
-            <div class="text-black bg-white rounded-md w-min p-1 m-2">
-              {{ LocalTranslator.getLT('concept') }}
-            </div>
-            <TextWritter
-              class="pointer-events-none max-h-[200px] m-2"
-              :datatext="LocalTranslator.getLT('welcomewindowtext_02')"
-              :showCursor="false"
-              :timedelay="1000"
-            ></TextWritter>
-          </div>
-          <div class="flex flex-row items-center mx-auto w-full justify-center flickAtStart-3">
-            <div class="p-1 rounded-md border-2">
-              <div class="p-2 border-b-8 rounded-md min-w-min text-center md:min-w-max">
-                {{ LocalTranslator.getLT('centerofinterest') }}
-              </div>
-            </div>
-            <img
-              class="max-w-80 min-w-0 flex-grow"
-              src="/ui/System_explain.svg"
-              alt="System explanation"
-            />
-            <div class="p-1 rounded-md border-2 self-end">
-              <div class="p-2 border-b-8 rounded-md min-w-min text-center md:min-w-max">
-                {{ LocalTranslator.getLT('project') }}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="rounded-md border mt-5 flickAtStart-2">
-          <div
-            v-if="device.size > MediaQuery.xs"
-            class="text-black bg-white rounded-md w-min p-1 m-2"
-          >
-            {{ LocalTranslator.getLT('navigation') }}
-          </div>
-          <div v-else class="text-black bg-red-300 rounded-md w-min p-1 m-2">
-            {{ LocalTranslator.getLT('warning') }}
-          </div>
-          <TextWritter
-            class="pointer-events-none max-h-[200px] m-2"
-            :datatext="LocalTranslator.getLT('welcomewindowtext_03')"
-            :showCursor="false"
-            :timedelay="1500"
-            v-if="device.size > MediaQuery.xs"
-          ></TextWritter>
-          <TextWritter
-            class="pointer-events-none max-h-[200px] m-2"
-            :datatext="LocalTranslator.getLT('welcomewindowtext_04')"
-            :showCursor="true"
-            :timedelay="2000"
-            v-if="device.size > MediaQuery.xs"
-          ></TextWritter>
-          <TextWritter
-            class="pointer-events-none max-h-[200px] m-2 mt-4"
-            :datatext="LocalTranslator.getLT('welcomewindowtext_05')"
-            :showCursor="false"
-            :timedelay="1500"
-            v-if="device.size < MediaQuery.sm"
-          ></TextWritter>
-        </div>
-      </div>
-    </DraggableWindow>
-
-    <div class="selectors" v-if="device.size > MediaQuery.sm"></div>
-
+    <!--Contact Window -->
     <contactForm
       v-if="showContactForm"
       :onClose="
@@ -306,20 +249,43 @@ onBeforeUnmount(() => {
       style="z-index: 10000"
       v-if="device.size > MediaQuery.sm"
       :label="mouseTag != '' ? mouseTag : null"
-      :data="preselectedObject?.data"
+      :data="projectStore.preselectedData"
     ></mousePointer>
+
+    <!-- Bottom Framing Dynamic Pannel -->
+    <div class="notification" v-if="device.size > MediaQuery.sm">
+      <div class="cutout-bottom text-center">
+        <span class="orbitron-text text-xl font-black" v-if="!showCookiesModal">{{
+          LocalTranslator.getLT('dock')
+        }}</span>
+        <span class="orbitron-text text-xl font-black" v-else>{{
+          LocalTranslator.getLT('notification')
+        }}</span>
+      </div>
+      <div
+        class="notification-container"
+        :class="{ show: useWindowZIndexStore().isAnyWindowDocked || showCookiesModal }"
+      >
+        <draggableWindowDocker class="space-scrollbar" />
+        <CookiesAsk
+          v-show="showCookiesModal"
+          class="show max-h-0"
+          :onClose="
+            () => {
+              showCookiesModal = false
+              console.log('close')
+            }
+          "
+        />
+      </div>
+    </div>
+
+    <!-- Decorative Elements -->
+    <div class="selectors" v-if="device.size > MediaQuery.sm"></div>
+    <!-- Framing around the canvas -->
     <div v-if="device.size > MediaQuery.sm" class="frame-cutout cutout-left"></div>
     <div v-if="device.size > MediaQuery.sm" class="frame-cutout cutout-right"></div>
     <div class="frame-cutout cutout-top"></div>
-    <div class="notification" v-if="device.size > MediaQuery.sm">
-      <div class="cutout-bottom text-center orbitron-text text-xl font-black">DOCK</div>
-      <div
-        class="notification-container"
-        :class="{ show: useWindowZIndexStore().isAnyWindowDocked }"
-      >
-        <draggableWindowDocker class="space-scrollbar" />
-      </div>
-    </div>
     <div class="w-full h-full absolute frame-box top-0 left-0"></div>
     <div class="cornerTL"></div>
     <div class="cornerTR"></div>
@@ -524,6 +490,7 @@ button:hover {
 }
 .show {
   max-height: 500px; /* Hauteur maximale estimée du contenu */
+  transition: all 2s ease;
 }
 .show:before {
   border-radius: 100px 100px 0px 0px;
@@ -590,15 +557,6 @@ button:hover {
   position: absolute;
 }
 
-.contact-button {
-  -webkit-clip-path: polygon(12% 0, 100% 0, 100% 67%, 84% 100%, 0 100%, 0 35%);
-  clip-path: polygon(12% 0, 100% 0, 100% 67%, 88% 100%, 0 100%, 0 35%);
-  background: white;
-  color: black;
-  border: none;
-  transition: all 200ms;
-  position: relative;
-}
 .calltoaction {
   animation: pulse 5s 0s ease-in-out infinite;
 }
@@ -665,45 +623,6 @@ button:hover {
   39% {
     transform: skew(0deg);
   }
-}
-
-.contact-button::before,
-.contact-button::after {
-  width: 10px;
-  height: 10px;
-  content: '';
-  position: absolute;
-  transition: all 200ms;
-}
-.contact-button::before {
-  top: 5px;
-  right: 5px;
-  border-top: black solid 2px;
-  border-right: black solid 2px;
-}
-.contact-button::after {
-  bottom: 5px;
-  left: 5px;
-  border-bottom: black solid 2px;
-  border-left: black solid 2px;
-}
-
-.contact-button:hover::before {
-  width: 20px;
-  height: 20px;
-  top: 1px;
-  right: 1px;
-  border-top: black solid 2px;
-  border-right: black solid 2px;
-}
-.contact-button:hover::after {
-  width: 20px;
-  height: 20px;
-  bottom: 1px;
-  left: 1px;
-
-  border-bottom: black solid 2px;
-  border-left: black solid 2px;
 }
 
 .sci-fi {

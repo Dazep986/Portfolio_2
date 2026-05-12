@@ -18,7 +18,7 @@ export type DeviceInfo = {
 }
 
 const calcSize = (width: number): MediaQuery => {
-  if (width < 640) return MediaQuery.xs
+  if (width < 768) return MediaQuery.xs
   if (width < 1024) return MediaQuery.sm
   if (width < 1280) return MediaQuery.md
   if (width < 2048) return MediaQuery.lg

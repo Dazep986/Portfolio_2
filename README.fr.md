@@ -1,6 +1,6 @@
 ## Portfolio V02
 
-[![en](https://img.shields.io/badge/lang-en-blue.svg)](https://github.com/Dazep986/Portfolio_2/blob/public_main)
+[![en](https://img.shields.io/badge/lang-en-blue.svg)](https://github.com/Dazep986/Portfolio_2/blob/public_main/README.md)
 
 ![Image du portfolio](https://github.com/Dazep986/Portfolio_2/blob/public_main/assets/Portfolio.jpeg)
 

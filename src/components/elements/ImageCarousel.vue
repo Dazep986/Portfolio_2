@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import FullscreenableImage from '@/components/FullscreenableImage.vue'
+import FullscreenableImage from '@/components/elements/FullscreenableImage.vue'
 
 const props = defineProps<{
   images: string[]
@@ -62,13 +62,13 @@ const onImgLoad = (e: Event) => {
 
 .carousel-slide {
   width: 100%;
-  max-width: 600px;
+  max-width: 800px;
 }
 
 .carousel-slide img.horizontal {
   width: 100%;
   height: auto;
-  max-width: 800px;
+  max-width: 900px;
   border-radius: 8px;
   cursor: pointer;
 }
@@ -76,7 +76,7 @@ const onImgLoad = (e: Event) => {
 .carousel-slide img.vertical {
   width: auto;
   height: 100%;
-  max-height: 500px;
+  max-height: 800px;
   border-radius: 8px;
   cursor: pointer;
   margin: auto;

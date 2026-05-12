@@ -79,6 +79,54 @@
   height: 100% !important;
 }
 
+.contact-button {
+  -webkit-clip-path: polygon(12% 0, 100% 0, 100% 67%, 84% 100%, 0 100%, 0 35%);
+  clip-path: polygon(12% 0, 100% 0, 100% 67%, 88% 100%, 0 100%, 0 35%);
+  background: white;
+  color: black;
+  border: none;
+  transition: all 200ms;
+  position: relative;
+}
+.contact-button::before,
+.contact-button::after {
+  width: 10px;
+  height: 10px;
+  content: '';
+  position: absolute;
+  transition: all 200ms;
+}
+.contact-button::before {
+  top: 5px;
+  right: 5px;
+  border-top: black solid 2px;
+  border-right: black solid 2px;
+}
+.contact-button::after {
+  bottom: 5px;
+  left: 5px;
+  border-bottom: black solid 2px;
+  border-left: black solid 2px;
+}
+
+.contact-button:hover::before {
+  width: 20px;
+  height: 20px;
+  top: 1px;
+  right: 1px;
+  border-top: black solid 2px;
+  border-right: black solid 2px;
+}
+.contact-button:hover::after {
+  width: 20px;
+  height: 20px;
+  bottom: 1px;
+  left: 1px;
+
+  border-bottom: black solid 2px;
+  border-left: black solid 2px;
+}
+
 /* ---------------------------------------------------------------------------------- Effects and animations */
 
 /* Entrance animation */

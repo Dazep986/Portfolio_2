@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import LabelTaggedComponent from '@/components/LabelTagged.vue'
+import LabelTaggedComponent from '@/components/elements/LabelTagged.vue'
 import { type Tech } from '@/types/objectData'
 
 const props = defineProps<{

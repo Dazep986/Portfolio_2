@@ -15,6 +15,7 @@ const device = useDevice()
     <div :class="{ mobile: device.size < MediaQuery.sm }" class="fixed bottom-10 right-20">
       <div v-if="device.size > MediaQuery.xs" class="frame-cutout cutout-right"></div>
       <div v-if="device.size > MediaQuery.xs" class="frame-cutout cutout-left"></div>
+
       <draggableWindowDocker
         v-if="device.size <= MediaQuery.xs"
         class="space-scrollbar draggableWindowDocker"
@@ -61,6 +62,19 @@ const device = useDevice()
             {{ system.name }}
           </button>
         </div>
+        <!--Simplified version button for mobile only-->
+        <button
+          class="space-button block text-xs doto-text uppercase ml-auto mt-2 p-2"
+          id="simplified-button"
+          v-if="device.size < MediaQuery.sm"
+          @click="
+            () => {
+              $router.push({ name: 'simplified', query: $router.currentRoute.value.query })
+            }
+          "
+        >
+          {{ LocalTranslator.getLT('simplifiedpage') }}
+        </button>
       </div>
     </div>
   </div>

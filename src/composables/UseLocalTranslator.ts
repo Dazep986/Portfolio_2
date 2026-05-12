@@ -44,7 +44,7 @@ export class LocalTranslator {
     const fallback = (translations as Translations)['en']?.[key]
 
     if (!local && !fallback) {
-      console.warn('[!] Missing translation:', key)
+      //console.warn('[!] Missing translation:', key)
     } else if (!local && fallback) {
       console.warn('[!] Missing translation, falling back to "en" for:', key)
     }

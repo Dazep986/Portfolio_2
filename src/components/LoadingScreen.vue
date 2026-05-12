@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { LocalTranslator } from '@/composables/UseLocalTranslator'
-import FakeCode from '@/components/FakeCode.vue'
-import TextWritter from '@/components/TextWritter.vue'
+import FakeCode from '@/components/elements/FakeCode.vue'
+import TextWritter from '@/components/elements/TextWritter.vue'
 
 import { useDevice, MediaQuery } from '@/composables/UseMediaQueries'
 const device = useDevice()

@@ -37,3 +37,17 @@ export type Tech = {
 }
 
 export type ObjectData = ProjectData | CategoryData
+
+export type RawProject = Omit<ProjectData, 'type'>
+
+export type RawCategory = Omit<CategoryData, 'type' | 'projects'> & {
+  projects: RawProject[]
+}
+
+export type RawData = {
+  [lang: string]: {
+    categories: RawCategory[]
+  }
+}
+
+export type TypedData = Record<string, { categories: CategoryData[] }>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import TextWritter from '@/components/TextWritter.vue'
+import TextWritter from '@/components/elements/TextWritter.vue'
 
 //Local translation
 import { LocalTranslator } from '@/composables/UseLocalTranslator'

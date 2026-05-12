@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { LocalTranslator } from '@/composables/UseLocalTranslator'
 import type { ObjectData } from '@/types/objectData'
-import TextWritter from '../TextWritter.vue'
+import TextWritter from '../elements/TextWritter.vue'
 
 const props = defineProps<{
   data: ObjectData
